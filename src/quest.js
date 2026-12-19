@@ -1,0 +1,120 @@
+// Hệ thống nhiệm vụ (Quest) lưu bằng localStorage (1 key JSON duy nhất)
+const QUEST_KEY = 'trai-cheo-quests-v1';
+
+const todayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+export const MILESTONE_QUESTS = [
+  { id: 'm_pet', type: 'milestone', event: 'pet', title: 'Chăm sóc Chẻo', desc: 'Vuốt ve bé Chẻo 5 lần', goal: 5, reward: 40 },
+  { id: 'm_fetch', type: 'milestone', event: 'fetch', title: 'Ném bóng vui vẻ', desc: 'Ném bóng cho Chẻo nhặt về 2 lần', goal: 2, reward: 50 },
+  { id: 'm_harvest', type: 'milestone', event: 'harvest', title: 'Người làm vườn', desc: 'Hái hoa tươi trong vườn 2 lần', goal: 2, reward: 60 },
+  { id: 'm_talk', type: 'milestone', event: 'talk', title: 'Chuyện trò quanh trại', desc: 'Trò chuyện với NPC 3 lần', goal: 3, reward: 40 },
+  { id: 'm_shop', type: 'milestone', event: 'buy_item', title: 'Khách quen cửa hàng', desc: 'Mua 1 món đồ uống hoặc bánh', goal: 1, reward: 45 },
+  { id: 'm_travel', type: 'milestone', event: 'visit', title: 'Du lịch bằng tàu', desc: 'Đi tàu sang Nhật, Pháp hoặc Hàn', goal: 1, reward: 80 },
+  { id: 'm_dog', type: 'milestone', event: 'buy_dog', title: 'Đón bé Chẻo thứ 2', desc: 'Nhận nuôi thêm 1 bé Chẻo (400 Xu)', goal: 1, reward: 120 },
+];
+
+export const DAILY_QUESTS = [
+  { id: 'd_pet', type: 'daily', event: 'pet', title: 'Vuốt ve hằng ngày', desc: 'Vuốt ve bé Chẻo 3 lần', goal: 3, reward: 30 },
+  { id: 'd_talk', type: 'daily', event: 'talk', title: 'Hỏi thăm mọi người', desc: 'Nói chuyện với NPC 2 lần', goal: 2, reward: 25 },
+  { id: 'd_fetch', type: 'daily', event: 'fetch', title: 'Chơi ném bóng', desc: 'Chẻo nhặt bóng về 1 lần', goal: 1, reward: 35 },
+];
+
+const ALL_QUESTS = [...DAILY_QUESTS, ...MILESTONE_QUESTS];
+
+class QuestManager {
+  constructor() {
+    this.data = this.load();
+    this.listeners = new Set();
+    this.completeListeners = new Set();
+    this.ensureDaily();
+  }
+  defaultData() {
+    return { day: todayKey(), prog: {}, claimed: {} };
+  }
+  load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(QUEST_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return this.defaultData();
+      return {
+        day: typeof raw.day === 'string' ? raw.day : todayKey(),
+        prog: raw.prog && typeof raw.prog === 'object' ? { ...raw.prog } : {},
+        claimed: raw.claimed && typeof raw.claimed === 'object' ? { ...raw.claimed } : {},
+      };
+    } catch {
+      return this.defaultData();
+    }
+  }
+  save() {
+    try { localStorage.setItem(QUEST_KEY, JSON.stringify(this.data)); } catch { /* bỏ qua nếu trình duyệt chặn */ }
+    for (const fn of this.listeners) fn(this.data);
+  }
+  ensureDaily() {
+    const today = todayKey();
+    if (this.data.day !== today) {
+      this.data.day = today;
+      for (const q of DAILY_QUESTS) {
+        delete this.data.prog[q.id];
+        delete this.data.claimed[q.id];
+      }
+      this.save();
+    }
+  }
+  onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
+  onComplete(fn) { this.completeListeners.add(fn); return () => this.completeListeners.delete(fn); }
+
+  progress(event, amount = 1) {
+    this.ensureDaily();
+    let changed = false;
+    const newlyDone = [];
+    for (const q of ALL_QUESTS) {
+      if (q.event !== event || this.data.claimed[q.id]) continue;
+      const prev = this.data.prog[q.id] || 0;
+      if (prev >= q.goal) continue;
+      const next = Math.min(q.goal, prev + amount);
+      this.data.prog[q.id] = next;
+      changed = true;
+      if (prev < q.goal && next >= q.goal) newlyDone.push(q);
+    }
+    if (changed) this.save();
+    for (const q of newlyDone) {
+      for (const fn of this.completeListeners) fn(q);
+    }
+  }
+
+  claim(id) {
+    this.ensureDaily();
+    const q = ALL_QUESTS.find(x => x.id === id);
+    if (!q) return { ok: false, msg: 'Không tìm thấy nhiệm vụ.' };
+    if (this.data.claimed[id]) return { ok: false, msg: 'Nhiệm vụ này đã nhận thưởng rồi.' };
+    const cur = this.data.prog[id] || 0;
+    if (cur < q.goal) return { ok: false, msg: 'Nhiệm vụ chưa hoàn thành.' };
+    this.data.claimed[id] = true;
+    this.save();
+    return { ok: true, quest: q, reward: q.reward, msg: `Nhận thưởng "${q.title}" (+${q.reward} Xu)!` };
+  }
+
+  list(type) {
+    this.ensureDaily();
+    const src = type === 'daily' ? DAILY_QUESTS : MILESTONE_QUESTS;
+    return src.map(q => {
+      const cur = Math.min(q.goal, this.data.prog[q.id] || 0);
+      const claimed = !!this.data.claimed[q.id];
+      const done = cur >= q.goal;
+      return { ...q, cur, done, claimed };
+    });
+  }
+
+  claimableCount() {
+    this.ensureDaily();
+    let n = 0;
+    for (const q of ALL_QUESTS) {
+      if (!this.data.claimed[q.id] && (this.data.prog[q.id] || 0) >= q.goal) n++;
+    }
+    return n;
+  }
+}
+
+export const Quests = new QuestManager();

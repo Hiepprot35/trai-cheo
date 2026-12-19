@@ -1,0 +1,13 @@
+{
+  "name": "trai-cun-phaser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "phaser": "^3.90.0"
+  }
+}
