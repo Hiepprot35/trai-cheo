@@ -13,6 +13,9 @@ export const MILESTONE_QUESTS = [
   { id: 'm_talk', type: 'milestone', event: 'talk', title: 'Chuyện trò quanh trại', desc: 'Trò chuyện với NPC 3 lần', goal: 3, reward: 40 },
   { id: 'm_shop', type: 'milestone', event: 'buy_item', title: 'Khách quen cửa hàng', desc: 'Mua 1 món đồ uống hoặc bánh', goal: 1, reward: 45 },
   { id: 'm_travel', type: 'milestone', event: 'visit', title: 'Du lịch bằng tàu', desc: 'Đi tàu sang Nhật, Pháp hoặc Hàn', goal: 1, reward: 80 },
+  { id: 'm_checkin_3', type: 'milestone', event: 'office_checkin', title: 'Nhân viên chăm chỉ', desc: 'Chấm công vào ca ở văn phòng 3 lần', goal: 3, reward: 80 },
+  { id: 'm_work_5', type: 'milestone', event: 'office_work', title: 'Bàn tay vàng KPI', desc: 'Hoàn thành công việc tại bàn 5 lần', goal: 5, reward: 110 },
+  { id: 'm_office_talk', type: 'milestone', event: 'office_talk', title: 'Kết nối đồng nghiệp', desc: 'Trò chuyện với đồng nghiệp ở văn phòng 3 lần', goal: 3, reward: 50 },
   { id: 'm_dog', type: 'milestone', event: 'buy_dog', title: 'Đón bé Chẻo thứ 2', desc: 'Nhận nuôi thêm 1 bé Chẻo (400 Xu)', goal: 1, reward: 120 },
 ];
 
@@ -20,6 +23,10 @@ export const DAILY_QUESTS = [
   { id: 'd_pet', type: 'daily', event: 'pet', title: 'Vuốt ve hằng ngày', desc: 'Vuốt ve bé Chẻo 3 lần', goal: 3, reward: 30 },
   { id: 'd_talk', type: 'daily', event: 'talk', title: 'Hỏi thăm mọi người', desc: 'Nói chuyện với NPC 2 lần', goal: 2, reward: 25 },
   { id: 'd_fetch', type: 'daily', event: 'fetch', title: 'Chơi ném bóng', desc: 'Chẻo nhặt bóng về 1 lần', goal: 1, reward: 35 },
+  { id: 'd_office_visit', type: 'daily', event: 'office_visit', title: 'Đi làm đúng giờ', desc: 'Đi tàu tới Văn phòng 1 lần', goal: 1, reward: 25 },
+  { id: 'd_checkin', type: 'daily', event: 'office_checkin', title: 'Chấm công vào ca', desc: 'Quẹt thẻ ở máy chấm công cạnh cửa', goal: 1, reward: 30 },
+  { id: 'd_work', type: 'daily', event: 'office_work', title: 'Hoàn thành công việc', desc: 'Làm việc tại bàn của bạn ở văn phòng', goal: 1, reward: 45 },
+  { id: 'd_checkout', type: 'daily', event: 'office_checkout', title: 'Tan ca về nhà', desc: 'Chấm công ra sau khi hoàn thành việc', goal: 1, reward: 30 },
 ];
 
 const ALL_QUESTS = [...DAILY_QUESTS, ...MILESTONE_QUESTS];

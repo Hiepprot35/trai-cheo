@@ -17,12 +17,13 @@ export function syncCoinsUI() {
   if ($('hubCoins')) $('hubCoins').textContent = txt;
   if ($('menuCoins')) $('menuCoins').textContent = txt;
   if ($('bagCoins')) $('bagCoins').textContent = txt;
+  if ($('bagDrawerCoins')) $('bagDrawerCoins').textContent = txt;
   if ($('hsCoins')) $('hsCoins').textContent = txt;
 }
 
 let sayTimer = 0;
 export function say(msg, ms = 2400) { const s = $('say'); s.textContent = msg; s.classList.add('on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => s.classList.remove('on'), ms); }
-export function flash(kind) { const i = { pet: 0, ball: 1, call: 2 }[kind]; const el = document.querySelectorAll('.slot')[i]; if (!el) return; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 220); }
+export function flash(kind) { const idx = { pet: 0, ball: 1, call: 2 }[kind]; if (idx === undefined) return; const el = $('bar')?.querySelectorAll('.slot.act')[idx]; if (!el) return; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 220); }
 export function setUse(label) { const b = $('enter'); if (label) { b.textContent = label; b.style.display = 'block'; } else b.style.display = 'none'; }
 export function fade(mid, ms = 280) { const f = $('fade'); f.style.opacity = 1; setTimeout(() => { mid(); f.style.opacity = 0; }, ms); }
 
@@ -60,6 +61,86 @@ export function updateComic(scene) {
   const py = Math.max(76, Math.min(innerHeight - 96, sy));
   box.style.left = Math.round(px) + 'px';
   box.style.top = Math.round(py) + 'px';
+}
+
+/* ---------- hộp hội thoại RPG có chân dung nhân vật theo kịch bản ---------- */
+let dlgOpen = false, dlgScript = [], dlgIdx = 0, dlgFull = '', dlgPos = 0, dlgTimer = 0, dlgDone = null;
+const PORT_BG = {
+  chairman: '#3c2e4d',
+  deptHead: '#27425c',
+  hrm: '#5c2c40',
+  lead: '#234c49',
+  guy: '#2d3f5e',
+  glasses: '#4f3a2e',
+  player: '#3a3052',
+};
+function drawDlgPortrait(spriteKind) {
+  const cvs = $('dlgPortrait'); if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, 48, 48);
+  // nền khung chân dung màu đậm hài hòa với hộp thoại
+  ctx.fillStyle = PORT_BG[spriteKind] || '#223052';
+  ctx.fillRect(0, 0, 48, 48);
+  ctx.fillStyle = 'rgba(255,255,255,.07)';
+  ctx.fillRect(0, 0, 48, 12);
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.fillRect(0, 38, 48, 10);
+  const spr = spriteKind === 'player' ? girl('down', 0, G.outfit) : guestSprite(spriteKind);
+  // zoom cận mặt/ngực từ sprite 22x36 lên 48x48 sắc nét
+  ctx.drawImage(spr, 2, 2, 18, 22, 2, 6, 44, 52);
+}
+function stopDlgTimer() { if (dlgTimer) { clearInterval(dlgTimer); dlgTimer = 0; } }
+function showDlgTurn() {
+  const turn = dlgScript[dlgIdx];
+  if (!turn) return closeDialogue(true);
+  stopDlgTimer();
+  $('dlgName').textContent = (turn.speaker || 'NPC') + ':';
+  $('dlgStep').textContent = `${dlgIdx + 1}/${dlgScript.length}`;
+  drawDlgPortrait(turn.sprite || 'player');
+  dlgFull = turn.text || '';
+  dlgPos = 0;
+  $('dlgText').textContent = '';
+  $('dlgNext').classList.remove('on');
+  dlgTimer = setInterval(() => {
+    dlgPos += 2;
+    if (dlgPos >= dlgFull.length) {
+      $('dlgText').textContent = dlgFull;
+      stopDlgTimer();
+      $('dlgNext').classList.add('on');
+    } else {
+      $('dlgText').textContent = dlgFull.slice(0, dlgPos);
+    }
+  }, 24);
+}
+function advanceDialogue() {
+  if (!dlgOpen) return;
+  if (dlgPos < dlgFull.length) {
+    stopDlgTimer();
+    dlgPos = dlgFull.length;
+    $('dlgText').textContent = dlgFull;
+    $('dlgNext').classList.add('on');
+    return;
+  }
+  dlgIdx++;
+  if (dlgIdx >= dlgScript.length) closeDialogue(true);
+  else showDlgTurn();
+}
+export function openDialogue(script, onDone) {
+  if (!Array.isArray(script) || !script.length) return;
+  dlgOpen = true; dlgScript = script; dlgIdx = 0; dlgDone = onDone || null;
+  G.modal = true; hideComic(); keys.clear(); G.joy = { x: 0, y: 0 };
+  $('dlg').classList.add('on');
+  showDlgTurn();
+}
+export function closeDialogue(finished = false) {
+  if (!dlgOpen) return;
+  stopDlgTimer();
+  dlgOpen = false;
+  G.modal = false;
+  $('dlg').classList.remove('on');
+  const cb = dlgDone; dlgDone = null;
+  if (finished && cb) cb();
 }
 
 /* ---------- màn hình chờ tàu khi đi giữa các ga ---------- */
@@ -440,30 +521,217 @@ export function openDogShop(onBuy) {
 
 export function closeMenu() { if (!menuOpen) return; menuOpen = false; G.modal = false; setMenuMode(false); $('menu').classList.remove('on'); }
 
-/* ---------- Túi đồ trong Hub ESC ---------- */
-function renderBag() {
-  syncCoinsUI();
-  const list = $('bagList'); if (!list) return;
-  list.textContent = '';
+/* ---------- Túi đồ dạng ô trượt từ dưới lên (dùng chung cho Drawer & Hub ESC) ---------- */
+const BAG_SLOTS = 64;
+const ITEM_ICONS = {
+  flower: '🌸',
+  cf_sua: '☕',
+  tra_dao: '🧋',
+  choco: '🍫',
+  banh_mi: '🥖',
+  flan: '🍮',
+  ramen: '🍜',
+  gyoza: '🥟',
+  matcha: '🍵',
+  mochi: '🍡',
+  croissant: '🥐',
+  macaron: '🧁',
+  espresso: '☕',
+  tteokbokki: '🌶️',
+  bingsu: '🍧',
+  honey_tea: '🍯',
+};
+let bagOpen = false, selectedBagId = null, selectedBarIdx = -1;
+
+function drawBagIconCanvas(cvs) {
+  cvs.width = 16; cvs.height = 16;
+  const g = cvs.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  // quai túi
+  g.fillStyle = '#4a2a12'; g.fillRect(5, 2, 6, 3);
+  g.fillStyle = '#e0a96d'; g.fillRect(6, 3, 4, 2);
+  // thân túi pixel
+  g.fillStyle = '#4a2a12'; g.fillRect(2, 4, 12, 10);
+  g.fillStyle = '#b96d38'; g.fillRect(3, 5, 10, 8);
+  g.fillStyle = '#d4864a'; g.fillRect(3, 5, 10, 4);
+  // nắp & khóa vàng
+  g.fillStyle = '#4a2a12'; g.fillRect(3, 8, 10, 1);
+  g.fillStyle = '#ffe07a'; g.fillRect(7, 7, 2, 3);
+  g.fillStyle = '#4a2a12'; g.fillRect(7, 10, 2, 1);
+}
+
+function renderBagView(gridId, detailId, capId) {
+  const grid = $(gridId), detail = $(detailId), cap = $(capId);
+  if (!grid || !detail) return;
   const items = Economy.bagItems();
-  if (!items.length) {
-    list.appendChild(el('div', 'bagEmpty', 'Túi đồ đang trống. Vuốt ve Chẻo, hái hoa hoặc ghé tiệm mua vài món nhé!'));
+  const totalSlots = Math.max(BAG_SLOTS, Math.ceil(items.length / 8) * 8);
+  if (cap) cap.textContent = `${items.length}/${totalSlots} ô`;
+
+  if (selectedBagId && !items.some(x => x.id === selectedBagId)) {
+    selectedBagId = items[0]?.id || null;
+  } else if (!selectedBagId && items.length) {
+    selectedBagId = items[0].id;
+  }
+
+  grid.textContent = '';
+  for (let i = 0; i < totalSlots; i++) {
+    const it = items[i];
+    const slot = el('div', 'bagSlot' + (it ? '' : ' empty') + (it && it.id === selectedBagId ? ' on' : ''));
+    if (it) {
+      slot.title = `${it.name} (×${it.qty})`;
+      slot.append(el('span', 'bagIcon', ITEM_ICONS[it.id] || '📦'));
+      if (it.qty > 1) slot.append(el('span', 'bagQty', `×${it.qty}`));
+      slot.onclick = () => { selectedBagId = it.id; renderBag(); };
+    } else {
+      slot.title = `Ô trống ${i + 1}`;
+      slot.onclick = () => { selectedBagId = null; renderBag(); };
+    }
+    grid.appendChild(slot);
+  }
+
+  detail.textContent = '';
+  const sel = items.find(x => x.id === selectedBagId);
+  if (!sel) {
+    const msg = items.length
+      ? 'Chạm vào một ô có đồ để xem chi tiết hoặc bán.'
+      : 'Ô trống — vuốt ve Chẻo, hái hoa hoặc ghé tiệm mua đồ để cất vào túi nhé!';
+    detail.appendChild(el('div', 'bagEmptyTxt', msg));
     return;
   }
-  for (const it of items) {
-    const row = el('div', 'bagItem');
-    const left = el('div');
-    left.append(el('b', '', `${it.name} × ${it.qty}`), el('small', '', `${it.desc} · Giá bán ${it.sell} Xu`));
-    const sellBtn = el('button', 'btn', `Bán +${it.sell} Xu`);
-    sellBtn.onclick = () => {
-      const res = Economy.sell(it.id);
-      say(res.msg, 2200);
-      renderBag();
-      syncHubStats();
-    };
-    row.append(left, sellBtn);
-    list.appendChild(row);
+  const left = el('div', 'bagDetailLeft');
+  const ico = el('div', 'bagDetailIco', ITEM_ICONS[sel.id] || '📦');
+  const info = el('div', 'bagDetailInfo');
+  info.append(
+    el('b', '', `${sel.name} × ${sel.qty}`),
+    el('small', '', `${sel.desc} · Giá bán ${sel.sell} Xu`)
+  );
+  left.append(ico, info);
+  const sellBtn = el('button', 'btn', `Bán +${sel.sell} Xu`);
+  sellBtn.onclick = () => {
+    const res = Economy.sell(sel.id);
+    say(res.msg, 2200);
+    renderBag();
+    syncHubStats();
+  };
+  detail.append(left, sellBtn);
+}
+
+function renderBarTip(items) {
+  const tip = $('barTip'); if (!tip) return;
+  const it = selectedBarIdx >= 0 ? items[selectedBarIdx] : null;
+  if (!it || G.modal) { tip.classList.remove('on'); tip.textContent = ''; return; }
+  tip.textContent = '';
+  const info = el('div', 'btInfo');
+  info.append(
+    el('b', '', `${it.name} × ${it.qty}`),
+    el('small', '', `${it.desc} · Bán ${it.sell} Xu`)
+  );
+  const sellBtn = el('button', 'btn', `Bán +${it.sell}`);
+  sellBtn.onclick = e => {
+    e.stopPropagation();
+    const res = Economy.sell(it.id);
+    say(res.msg, 2200);
+    renderBag();
+    syncHubStats();
+  };
+  const closeBtn = el('button', 'btn btClose', '×');
+  closeBtn.onclick = e => { e.stopPropagation(); selectedBarIdx = -1; renderHotbar(); };
+  tip.append(el('span', 'btIco', ITEM_ICONS[it.id] || '📦'), info, sellBtn, closeBtn);
+  tip.classList.add('on');
+}
+
+const HOTBAR_SLOTS = 6;
+const BAR_ACTS = [
+  { kind: 'pet', icon: 'hand', label: 'Vuốt ve', title: 'Vuốt ve (Space)' },
+  { kind: 'ball', icon: 'ball', label: 'Ném bóng', title: 'Ném bóng (B)' },
+  { kind: 'call', icon: 'bell', label: 'Gọi Chẻo', title: 'Gọi Chẻo (F)' },
+];
+
+function renderHotbar() {
+  const bar = $('bar'); if (!bar) return;
+  const items = Economy.bagItems();
+  if (selectedBarIdx >= HOTBAR_SLOTS || (selectedBarIdx >= 0 && !items[selectedBarIdx])) selectedBarIdx = -1;
+  bar.textContent = '';
+
+  // 3 nút hành động gọn bên trái
+  for (const a of BAR_ACTS) {
+    const s = el('div', 'slot act');
+    s.title = a.title;
+    const c = document.createElement('canvas');
+    const ic = icon(a.icon);
+    c.width = ic.width; c.height = ic.height;
+    c.getContext('2d').drawImage(ic, 0, 0);
+    s.append(c, a.label);
+    s.addEventListener('pointerdown', e => { e.preventDefault(); UI.act(a.kind); });
+    bar.appendChild(s);
   }
+
+  bar.appendChild(el('div', 'barSep'));
+
+  // 6 ô đồ gọn trên thanh
+  for (let i = 0; i < HOTBAR_SLOTS; i++) {
+    const it = items[i];
+    const slot = el('div', 'slot item' + (it ? '' : ' empty') + (i === selectedBarIdx ? ' on' : ''));
+    slot.append(el('i', '', String(i + 1)));
+    if (it) {
+      slot.title = `${it.name} (×${it.qty})`;
+      slot.append(el('span', 'sico', ITEM_ICONS[it.id] || '📦'));
+      if (it.qty > 1) slot.append(el('span', 'sqty', String(it.qty)));
+      slot.onclick = () => {
+        selectedBarIdx = selectedBarIdx === i ? -1 : i;
+        selectedBagId = it.id;
+        renderHotbar();
+      };
+    } else {
+      slot.title = `Ô trống ${i + 1}`;
+      slot.onclick = () => { selectedBarIdx = -1; renderHotbar(); };
+    }
+    bar.appendChild(slot);
+  }
+
+  // Nút mở lưới túi đồ 64 ô đầy đủ
+  const bagBtn = el('div', 'slot bagBtn' + (bagOpen ? ' on' : ''));
+  bagBtn.title = `Mở túi đồ đầy đủ (${items.length}/${BAG_SLOTS} ô) — phím I`;
+  const bc = document.createElement('canvas');
+  drawBagIconCanvas(bc);
+  bagBtn.append(el('i', '', 'I'), bc, 'Túi đồ');
+  if (items.length > HOTBAR_SLOTS) bagBtn.append(el('span', 'sqty', `+${items.length - HOTBAR_SLOTS}`));
+  bagBtn.addEventListener('pointerdown', e => { e.preventDefault(); toggleBag(); });
+  bar.appendChild(bagBtn);
+
+  renderBarTip(items);
+}
+
+function selectBarSlot(idx) {
+  const items = Economy.bagItems();
+  if (idx < 0 || idx >= HOTBAR_SLOTS) return;
+  if (!items[idx]) { selectedBarIdx = -1; renderHotbar(); return; }
+  selectedBarIdx = selectedBarIdx === idx ? -1 : idx;
+  selectedBagId = items[idx].id;
+  renderHotbar();
+}
+
+function renderBag() {
+  syncCoinsUI();
+  renderHotbar();
+  renderBagView('bagGrid', 'bagDetail', 'bagCap');
+  renderBagView('hubBagGrid', 'hubBagDetail', 'hubBagCap');
+}
+
+export function openBag() {
+  if (bagOpen || G.modal) return;
+  bagOpen = true; G.modal = true; hideComic(); keys.clear(); G.joy = { x: 0, y: 0 };
+  renderBag();
+  if ($('bagDrawer')) $('bagDrawer').classList.add('on');
+}
+export function closeBag() {
+  if (!bagOpen) return;
+  bagOpen = false; G.modal = false;
+  if ($('bagDrawer')) $('bagDrawer').classList.remove('on');
+}
+export function toggleBag() {
+  if (bagOpen) closeBag();
+  else openBag();
 }
 
 /* ---------- Nhiệm vụ (Quest) trong Hub ESC ---------- */
@@ -572,10 +840,11 @@ export function initUI() {
   fitUI(); addEventListener('resize', fitUI);
   syncCoinsUI();
   syncQuestBadge();
-  Economy.onChange(() => syncCoinsUI());
+  Economy.onChange(() => { syncCoinsUI(); renderHotbar(); if (bagOpen || hubOpen) { renderBagView('bagGrid', 'bagDetail', 'bagCap'); renderBagView('hubBagGrid', 'hubBagDetail', 'hubBagCap'); } });
   Quests.onChange(() => { syncQuestBadge(); if (hubOpen) renderQuests(); });
   Quests.onComplete(q => say(`Hoàn thành: ${q.title}! Mở ESC → Nhiệm vụ để nhận +${q.reward} Xu`, 3800));
-  document.querySelectorAll('.slot').forEach((el, i) => el.addEventListener('pointerdown', e => { e.preventDefault(); UI.act(['pet', 'ball', 'call'][i]); }));
+  renderHotbar();
+  if ($('bar')) $('bar').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('bar').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   $('enter').addEventListener('pointerdown', e => { e.preventDefault(); UI.act('use'); });
   $('slider').addEventListener('input', e => { G.h = +e.target.value; G.real = false; $('real').classList.remove('on'); });
   $('real').addEventListener('click', e => { G.real = !G.real; e.target.classList.toggle('on', G.real); });
@@ -602,6 +871,8 @@ export function initUI() {
   });
   $('hubNotes').addEventListener('click', () => { closeHub(); openNotes(); });
   if ($('hubAdopt')) $('hubAdopt').addEventListener('click', () => { closeHub(); UI.openDogShop(); });
+  if ($('bagClose')) $('bagClose').addEventListener('click', closeBag);
+  if ($('bagAdopt')) $('bagAdopt').addEventListener('click', () => { closeBag(); UI.openDogShop(); });
   $('hubWeatherBtn').addEventListener('click', () => { UI.nextWeather(); syncHubStats(); });
   $('hubMusic').addEventListener('click', () => { $('music').click(); syncHubStats(); });
   $('hubReal').addEventListener('click', () => { $('real').click(); syncHubStats(); });
@@ -642,6 +913,7 @@ export function initUI() {
   });
   $('menu').addEventListener('click', e => { if (e.target.id === 'menu') closeMenu(); });
   $('view').addEventListener('click', e => { if (e.target.id === 'view') closeView(); });
+  if ($('dlg')) $('dlg').addEventListener('click', () => advanceDialogue());
   $('noteColors').append(...COLORS.map((c, i) => { const b = document.createElement('button'); b.className = 'chip' + (i ? '' : ' on'); b.style.background = c; b.onclick = () => { pickColor = c; [...$('noteColors').children].forEach(x => x.classList.remove('on')); b.classList.add('on'); }; return b; }));
   $('noteAdd').addEventListener('click', () => {
     const v = $('noteText').value.trim(); if (!v) return;
@@ -655,14 +927,26 @@ export function initUI() {
   checkReminders(); setInterval(checkReminders, 15000);
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      if (bagOpen) { closeBag(); return; }
       if (hubOpen) { closeHub(); return; }
+      if (dlgOpen) { closeDialogue(false); return; }
       if (G.modal) { closeNotes(); closeView(); closeMenu(); return; }
       openHub(); return;
     }
-    if (G.modal) { if (viewing && (e.key === 'e' || e.key === ' ')) closeView(); return; }
+    if (G.modal) {
+      if (bagOpen && e.key.toLowerCase() === 'i') { e.preventDefault(); closeBag(); return; }
+      if (dlgOpen && (e.key === 'e' || e.key === 'E' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); advanceDialogue(); return; }
+      if (viewing && (e.key === 'e' || e.key === ' ')) closeView();
+      return;
+    }
     const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     keys.add(k); if (e.repeat) return;
-    if (k === '1' || k === ' ') UI.act('pet'); else if (k === '2' || k === 'b') UI.act('ball'); else if (k === '3' || k === 'f') UI.act('call'); else if (k === 'e') UI.act('use');
+    if (k === ' ') UI.act('pet');
+    else if (k === 'b') UI.act('ball');
+    else if (k === 'f') UI.act('call');
+    else if (k === 'i') toggleBag();
+    else if (k === 'e') UI.act('use');
+    else if (k >= '1' && k <= '6') selectBarSlot(Number(k) - 1);
   });
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
@@ -673,5 +957,5 @@ export function initUI() {
   const end = () => { G.joy = { x: 0, y: 0 }; knob.style.transform = ''; };
   stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
   if (!('ontouchstart' in window) && innerWidth > 800) stick.style.display = 'none';
-  document.querySelectorAll('.slot canvas').forEach((c, i) => { const ic = icon(['hand', 'ball', 'bell'][i]); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); });
+
 }
