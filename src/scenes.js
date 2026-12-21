@@ -4,12 +4,12 @@ import { RAIL_Y, trainImg } from './station.js';
 import { JW, JH, JSTATION, JRAIL, JSHOPS, buildJapan } from './japan.js';
 import { FW, FH, FSTATION, FRAIL, FSHOPS, buildFrance } from './france.js';
 import { KW, KH, KSTATION, KRAIL, KSHOPS, buildKorea } from './korea.js';
-import { OW, OH, OSTATION, ORAIL, OSHOPS, buildOffice } from './office.js';
+import { OW, OH, OSTATION, ORAIL, OSHOPS, buildOffice, WorkLog, WORK_TASKS } from './office.js';
 import { PLOTS, SEEDS, Garden, plantCanvas } from './garden.js';
 import { Economy, SHOP_CATALOGS } from './economy.js';
 import { Quests } from './quest.js';
 import { buildNavGrid, findPath, lineClear } from './path.js';
-import { UI, say, flash, setUse, fade, hud, openNotes, openView, openMenu, openShop, openFashionShop, openDogShop, rideTransition, setWeatherLabel, showComic, updateComic, hideComic } from './ui.js';
+import { UI, say, flash, setUse, fade, hud, openNotes, openView, openMenu, openShop, openFashionShop, openDogShop, rideTransition, setWeatherLabel, showComic, updateComic, hideComic, openDialogue } from './ui.js';
 import { WeatherSystem } from './weather.js';
 
 let world, room, cafe, japan, france, korea, office, worldNav, roomNav, cafeNav;
@@ -107,11 +107,20 @@ class Base extends Phaser.Scene {
     return n.line || '';
   }
   talkNpc(n) {
-    const line = this.pickNpcLine(n);
-    if (!line) return;
     n.hop = .35;
     n.flip = this.me.x < n.x;
     n.saidAt = G.t;
+    if (Array.isArray(n.script) && n.script.length) {
+      this.burst(n.x, n.y - 6, 2);
+      Quests.progress('talk', 1);
+      openDialogue(n.script, () => {
+        Economy.earn(5);
+        say(`Đã hoàn tất trao đổi với ${speakerOf(n)} (+5 Xu)!`, 2400);
+      });
+      return;
+    }
+    const line = this.pickNpcLine(n);
+    if (!line) return;
     this.burst(n.x, n.y - 6, 2);
     Quests.progress('talk', 1);
     showComic(line, speakerOf(n), this, n, 4000);
@@ -1134,6 +1143,7 @@ class CountryScene extends Base {
     if (kind === 'use') {
       const sh = this.nearShop();
       if (sh) {
+        if (this.cfg.onShop && this.cfg.onShop(sh, this)) return;
         if (sh.id === 'fashion') return this.openFashion();
         const cat = this.cfg.shopCatalogs[sh.id];
         if (cat) return openShop(cat.title, cat.items);
@@ -1201,7 +1211,7 @@ class CountryScene extends Base {
     const dt = Math.min(.05, ms / 1000); G.t += dt; tickClock(dt);
     this.movePlayer(dt, this.map.solids, this.cfg.bounds);
     const sh = this.nearShop(), npc = this.nearNpc();
-    setUse(sh ? sh.label : npc ? 'Nói chuyện (E)' : this.nearStation() ? 'Đi tàu (E)' : null);
+    setUse(sh ? (sh.getLabel ? sh.getLabel() : sh.label) : npc ? 'Nói chuyện (E)' : this.nearStation() ? 'Đi tàu (E)' : null);
     for (const d of this.seats) d.happy = Math.max(0, d.happy - dt);
     this.drawMe();
     this.updateNpcs(dt);
@@ -1257,12 +1267,80 @@ export class OfficeScene extends CountryScene {
       key: 'Office', name: 'Văn phòng', stationName: 'Ga Văn phòng',
       w: OW, h: OH, bg: '#dcebfa', rail: ORAIL, station: OSTATION,
       bounds: { x0: 22, x1: OW - 22, y0: 128, y1: ORAIL - 4 },
-      shops: OSHOPS, fashionTitle: 'Văn phòng',
+      shops: OSHOPS.map(s => {
+        if (s.id === 'checkin') return {
+          ...s,
+          getLabel: () => {
+            const w = WorkLog.load();
+            if (!w.checkedIn) return 'Chấm công vào ca (E)';
+            if (!w.checkedOut) return 'Chấm công ra / Tan ca (E)';
+            return 'Xem bảng công hôm nay (E)';
+          },
+        };
+        if (s.id === 'workdesk') return {
+          ...s,
+          getLabel: () => {
+            const w = WorkLog.load();
+            if (!w.checkedIn) return 'Bàn làm việc — chưa chấm công (E)';
+            if (!w.worked) return 'Làm việc tại bàn (E)';
+            return 'Đã xong việc hôm nay (E)';
+          },
+        };
+        return s;
+      }),
+      fashionTitle: 'Văn phòng',
       shopCatalogs: {
         pantry: { title: 'Pantry cà phê Văn phòng', items: SHOP_CATALOGS.cafe },
       },
-      welcome: 'Chào mừng đến Văn phòng! Gặp Chủ tịch, Trưởng phòng, HRM & Team Lead nhé.',
+      onShop: (sh, scene) => {
+        if (sh.id === 'checkin') {
+          const w = WorkLog.load();
+          if (!w.checkedIn) {
+            const res = WorkLog.checkIn();
+            Economy.earn(15);
+            Quests.progress('office_checkin', 1);
+            scene.burst(sh.x, sh.y - 10, 4);
+            say(`Chấm công vào lúc ${res.state.inTime}! (+15 Xu) Giờ vào bàn làm việc nhé.`, 3400);
+          } else if (!w.checkedOut) {
+            const res = WorkLog.checkOut();
+            const bonus = res.state.worked ? 25 : 10;
+            Economy.earn(bonus);
+            Quests.progress('office_checkout', 1);
+            scene.burst(sh.x, sh.y - 10, 4);
+            say(res.state.worked
+              ? `Tan ca lúc ${res.state.outTime}! Hoàn thành ngày công thứ ${res.state.totalDays} (+${bonus} Xu).`
+              : `Đã chấm công ra lúc ${res.state.outTime} (+${bonus} Xu). Nhớ lần sau làm việc ở bàn trước nhé!`, 3600);
+          } else {
+            say(`Hôm nay đã chấm công đủ! Vào: ${w.inTime} • Ra: ${w.outTime} (Tổng ${w.totalDays} ngày đi làm)`, 3600);
+          }
+          return true;
+        }
+        if (sh.id === 'workdesk') {
+          const res = WorkLog.doWork();
+          if (!res.ok) {
+            if (res.reason === 'not_in') say('Bạn chưa chấm công! Ra máy chấm công cạnh cửa trước nhé.', 3000);
+            else say('Hôm nay đã hoàn thành việc tại bàn rồi! Ra máy chấm công để tan ca nhé.', 3000);
+            return true;
+          }
+          const msg = WORK_TASKS[Math.floor(Math.random() * WORK_TASKS.length)];
+          Economy.earn(30);
+          Quests.progress('office_work', 1);
+          scene.burst(scene.me.x, scene.me.y - 10, 5);
+          say(`${msg} (+30 Xu)`, 3600);
+          return true;
+        }
+        return false;
+      },
+      welcome: 'Chào mừng đến Văn phòng! Quẹt thẻ chấm công cạnh cửa rồi vào bàn làm việc nhé.',
       getMap: () => office,
     });
+  }
+  arrive() {
+    super.arrive();
+    Quests.progress('office_visit', 1);
+  }
+  talkNpc(n) {
+    Quests.progress('office_talk', 1);
+    super.talkNpc(n);
   }
 }

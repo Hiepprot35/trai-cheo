@@ -4,7 +4,78 @@ import { stationImg, drawRail, drawPlatform } from './station.js';
 export const OW = 56 * 16, OH = 38 * 16, OHZ = 104, ORAIL = 586;
 export const OSTATION = { x: 448, y: ORAIL - 14 };
 export const OSHOPS = [
+  { id: 'checkin', x: 382, y: 516, label: 'Máy chấm công (E)' },
+  { id: 'workdesk', x: 586, y: 356, label: 'Làm việc tại bàn (E)' },
   { id: 'pantry', x: 744, y: 454, label: 'Pantry cà phê (E)' },
+];
+
+const WORK_KEY = 'trai-cheo-work-v1';
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const nowHM = () => {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+
+export const WorkLog = {
+  load() {
+    const t = todayStr();
+    try {
+      const raw = JSON.parse(localStorage.getItem(WORK_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        if (raw.day !== t) {
+          return { day: t, checkedIn: false, inTime: '', worked: false, checkedOut: false, outTime: '', totalDays: raw.totalDays || 0 };
+        }
+        return {
+          day: t,
+          checkedIn: !!raw.checkedIn,
+          inTime: raw.inTime || '',
+          worked: !!raw.worked,
+          checkedOut: !!raw.checkedOut,
+          outTime: raw.outTime || '',
+          totalDays: raw.totalDays || 0,
+        };
+      }
+    } catch { /* bỏ qua */ }
+    return { day: t, checkedIn: false, inTime: '', worked: false, checkedOut: false, outTime: '', totalDays: 0 };
+  },
+  save(s) {
+    try { localStorage.setItem(WORK_KEY, JSON.stringify(s)); } catch { /* bỏ qua */ }
+    return s;
+  },
+  checkIn() {
+    const s = this.load();
+    if (s.checkedIn) return { ok: false, state: s };
+    s.checkedIn = true; s.inTime = nowHM();
+    this.save(s);
+    return { ok: true, state: s };
+  },
+  doWork() {
+    const s = this.load();
+    if (!s.checkedIn) return { ok: false, reason: 'not_in', state: s };
+    if (s.worked) return { ok: false, reason: 'done', state: s };
+    s.worked = true;
+    this.save(s);
+    return { ok: true, state: s };
+  },
+  checkOut() {
+    const s = this.load();
+    if (!s.checkedIn) return { ok: false, reason: 'not_in', state: s };
+    if (s.checkedOut) return { ok: false, reason: 'done', state: s };
+    s.checkedOut = true; s.outTime = nowHM();
+    s.totalDays = (s.totalDays || 0) + 1;
+    this.save(s);
+    return { ok: true, state: s };
+  },
+};
+
+export const WORK_TASKS = [
+  'Đã fix xong 3 bug, đẩy PR và cập nhật báo cáo KPI!',
+  'Đã hoàn thành API mới và test xanh lè cả bộ unit test!',
+  'Đã review PR cho team và chốt kế hoạch sprint tiếp theo!',
+  'Đã xử lý xong task ưu tiên và báo cáo tiến độ cho Trưởng phòng!',
 ];
 
 const OL = '#2e2622';
@@ -141,6 +212,8 @@ function officeFloorAndWalls(g) {
   sign('KHU LÀM VIỆC', 398, 106, '#2f5d58');
   sign('GÓC HRM', 56, 382, '#7d344e');
   sign('PANTRY & CAFÉ', 706, 382, '#735032');
+  sign('CHẤM CÔNG', 344, 464, '#246b57');
+  sign('BÀN CỦA BẠN', 554, 294, '#365f9e');
 }
 
 /* ---------- nội thất văn phòng ---------- */
@@ -331,6 +404,25 @@ function filingCab() {
   return outline(c, '#283038');
 }
 
+function timeClockKiosk() {
+  const [c, g] = mk(22, 42);
+  // chân đế & thân trụ
+  R(g, '#3e4a59', 5, 36, 12, 4);
+  R(g, '#58677a', 9, 20, 4, 16);
+  // hộp máy chấm công gắn trên trụ
+  R(g, '#2e3845', 3, 3, 16, 20);
+  R(g, '#4b5a6e', 4, 4, 14, 18);
+  // màn hình LED xanh lá
+  R(g, '#183d32', 5, 6, 12, 9);
+  R(g, '#5ce6a0', 6, 7, 10, 7);
+  R(g, '#183d32', 8, 9, 6, 1);
+  R(g, '#183d32', 8, 11, 4, 1);
+  // khe quẹt thẻ / vân tay sáng xanh dương
+  R(g, '#202630', 6, 16, 10, 4);
+  R(g, '#62c4ff', 9, 17, 4, 2);
+  return outline(c, '#1b222b');
+}
+
 export function buildOffice() {
   const [bg, g] = mk(OW, OH);
   citySky(g);
@@ -381,12 +473,15 @@ export function buildOffice() {
   add(pantryCounter(), 744, 446); solid(688, 412, 112, 32);
   add(officeSofa(), 744, 514); solid(712, 488, 64, 24);
 
+  // Máy chấm công đặt ngay cạnh cửa ra vào sảnh chính
+  add(timeClockKiosk(), 382, 514); solid(375, 504, 14, 10);
+
   // Cây cối văn phòng rải khắp không gian cho xanh mát
   const fig = officePlant('fig'), mon = officePlant('monstera'), palm = officePlant('palm');
   const plants = [
     [fig, 260, 158], [palm, 38, 250], [mon, 336, 158], [fig, 530, 158],
     [palm, 852, 158], [mon, 850, 250], [fig, 38, 360], [palm, 38, 514],
-    [mon, 376, 514], [fig, 520, 514], [palm, 852, 366], [mon, 852, 514],
+    [mon, 340, 514], [fig, 520, 514], [palm, 852, 366], [mon, 852, 514],
   ];
   for (const [img, px, py] of plants) {
     add(img, px, py);
@@ -410,62 +505,74 @@ export function buildOffice() {
   const npcs = [
     {
       name: 'Chủ tịch', sprite: 'chairman', x: 154, y: 222, action: 'wave',
-      ambientCd: 9, ambientDist: 62,
-      lines: [
-        'Chào mừng bạn ghé thăm tổng hành dinh! Thấy văn phòng rộng rãi chứ?',
-        'Quý này KPI tăng đẹp lắm, cả công ty cố gắng phát huy nhé!',
-        'Trưởng phòng đâu rồi? Nhắc anh ấy đi kiểm tra tiến độ dự án đi.',
-        'Nuôi bé Chẻo ở sảnh cũng giúp anh em giảm stress phết đấy.',
+      ambientCd: 11, ambientDist: 56,
+      lines: ['Lại đây trao đổi chút việc nhé! (Bấm E để mở hội thoại)'],
+      script: [
+        { speaker: 'Chủ tịch', sprite: 'chairman', text: 'Chào em! Mới bắt tàu từ Trại Chẻo lên tổng hành dinh à?' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Dạ vâng ạ! Văn phòng rộng rãi và nhiều cây xanh đẹp quá.' },
+        { speaker: 'Chủ tịch', sprite: 'chairman', text: 'Quý này KPI tăng đẹp lắm. Nghe nói dự án mới đang vào giai đoạn nước rút.' },
+        { speaker: 'Chủ tịch', sprite: 'chairman', text: 'Nhờ em xuống nhắc ông Trưởng phòng kiểm tra tiến độ giúp tôi nhé. Đừng để ổng lại than rụng tóc!' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Dạ rõ ạ, để em xuống bàn Trưởng phòng hỏi thăm ngay!' },
       ],
     },
     {
       name: 'Trưởng phòng', sprite: 'deptHead', x: 148, y: 348, action: 'chat',
-      ambientCd: 8, ambientDist: 62,
-      lines: [
-        'Deadline sát nút rồi mà code vẫn còn bug à… hói hết cả đầu rồi đây!',
-        'Tôi đeo kính soi kỹ từng dòng báo cáo đấy nhé, đừng qua mặt tôi.',
-        'Tháng này tóc rụng thêm mấy sợi vì vụ release tối qua…',
-        'Thôi được rồi, làm xong task sớm thì tôi duyệt cho về với Chẻo sớm!',
-        'Em nhắc Lead chuẩn bị slide họp 3 giờ chiều với Chủ tịch hộ tôi nhé.',
+      ambientCd: 10, ambientDist: 56,
+      lines: ['Deadline dí sát nút rồi… (Bấm E để nói chuyện)'],
+      script: [
+        { speaker: 'Trưởng phòng', sprite: 'deptHead', text: 'Ơi em ơi, Chủ tịch có hỏi gì tôi không? Hôm nay deadline dí sát quá…' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Chủ tịch dặn em hỏi thăm tiến độ dự án ạ. Mà anh có vẻ hơi mệt nha.' },
+        { speaker: 'Trưởng phòng', sprite: 'deptHead', text: 'Tháng này release mấy đợt liên tiếp, tóc tôi vốn đã ít nay lại rụng thêm mấy sợi rồi đây này!' },
+        { speaker: 'Trưởng phòng', sprite: 'deptHead', text: 'Đeo kính soi kỹ từng dòng báo cáo rồi mà bug cứ từ đâu nhảy ra…' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Thôi anh nghỉ tay uống ngụm cà phê đi, để em qua nhắc Team Lead hỗ trợ!' },
+        { speaker: 'Trưởng phòng', sprite: 'deptHead', text: 'Ừa, làm xong task sớm tôi duyệt cho anh em về chơi với Chẻo sớm luôn!' },
       ],
     },
     {
       name: 'HRM', sprite: 'hrm', x: 118, y: 478, action: 'wave',
-      ambientCd: 8, ambientDist: 64,
-      lines: [
-        'Chào bạn! Nhớ chấm công đầy đủ trước 9 giờ sáng nhé.',
-        'Tháng này công ty tổ chức team building ra Trại Chẻo chơi đấy!',
-        'Bạn cần đăng ký nghỉ phép hay hỏi về lương thưởng cứ gặp chị nha.',
-        'Bầu không khí văn phòng mình xanh mát dễ chịu quá ha!',
-        'Nhắc mọi người uống đủ nước và ra Pantry lấy bánh ăn nhẹ nhé.',
+      ambientCd: 10, ambientDist: 58,
+      lines: ['Nhớ chấm công nha! (Bấm E để trao đổi)'],
+      script: [
+        { speaker: 'HRM', sprite: 'hrm', text: 'Chào bạn! Sáng nay bạn đã quẹt thẻ chấm công trước 9 giờ chưa đấy?' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Dạ em vừa xuống tàu là chạy thẳng vào chấm công liền ạ!' },
+        { speaker: 'HRM', sprite: 'hrm', text: 'Tốt lắm nha! Chị có tin vui: cuối tháng công ty mình tổ chức team building ra Trại Chẻo chơi đấy.' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Ôi tuyệt quá! Mấy bé Chẻo ở trại béo tròn dễ thương lắm luôn.' },
+        { speaker: 'HRM', sprite: 'hrm', text: 'Có gì cần đăng ký nghỉ phép hay hỏi phúc lợi cứ ra góc này gặp chị nhé!' },
       ],
     },
     {
       name: 'Team Lead', sprite: 'lead', x: 356, y: 374, action: 'walk',
       path: [[246, 374], [462, 374], [462, 300], [560, 374]], speed: 15,
-      ambientCd: 8, ambientDist: 60,
-      lines: [
-        'Daily standup 5 phút nha anh em, hôm nay ai bị blocker gì không?',
-        'Task này dễ mà, chắc tầm 15 phút là xong… (chắc thế).',
-        'Để mình review PR cho xong rồi ra Pantry làm ly espresso.',
-        'Đừng đẩy thẳng code lên main nữa nha mấy ông thần!',
-        'Team mình làm xong sprint này là được thưởng thêm Xu đấy!',
+      ambientCd: 10, ambientDist: 54,
+      lines: ['Daily standup nào! (Bấm E để họp)'],
+      script: [
+        { speaker: 'Team Lead', sprite: 'lead', text: 'À vừa đúng lúc! Daily standup 5 phút nha, hôm nay có bị blocker gì không?' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Trưởng phòng đang hỏi slide báo cáo 3 giờ chiều với Chủ tịch đấy anh ơi.' },
+        { speaker: 'Team Lead', sprite: 'lead', text: 'Hả? 3 giờ chiều nay rồi á? Mình tưởng tuần sau… thôi xong!' },
+        { speaker: 'Team Lead', sprite: 'lead', text: 'Task này chắc sửa 15 phút là xong… (chắc thế). Xong mình review PR luôn.' },
+        { speaker: 'Team Lead', sprite: 'lead', text: 'À mà nhắc anh em đừng push thẳng code lên nhánh main nữa nhé!' },
       ],
     },
     {
       name: 'Anh Minh (Dev)', sprite: 'guy', x: 724, y: 242, action: 'chat',
-      ambientCd: 11, ambientDist: 52,
-      lines: [
-        'Đang ngồi phòng họp đợi Trưởng phòng soi chart KPI nè…',
-        'Máy cà phê ngoài Pantry hôm nay pha đậm vị ghê!',
+      ambientCd: 12, ambientDist: 50,
+      lines: ['Đang chờ họp… (Bấm E)'],
+      script: [
+        { speaker: 'Anh Minh (Dev)', sprite: 'guy', text: 'Chào bạn, ngồi xuống bàn họp đợi với mình chút nhé.' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Hôm nay phòng họp căng thẳng không anh?' },
+        { speaker: 'Anh Minh (Dev)', sprite: 'guy', text: 'Cột KPI xanh lè trên bảng trắng kìa nên chắc Chủ tịch vui thôi. Chứ anh Trưởng phòng thì vẫn soi từng pixel!' },
+        { speaker: 'Anh Minh (Dev)', sprite: 'guy', text: 'Tí họp xong ra Pantry làm ly espresso cho tỉnh táo nhé.' },
       ],
     },
     {
       name: 'Chị Hà (QA)', sprite: 'glasses', x: 644, y: 454, action: 'sip',
-      ambientCd: 11, ambientDist: 52,
-      lines: [
-        'Lại mới tìm thêm 3 con bug nhỏ ngay trước giờ nghỉ trưa…',
-        'Bé Chẻo ở góc Pantry béo tròn nhìn cưng xỉu luôn á!',
+      ambientCd: 12, ambientDist: 50,
+      lines: ['Lại lòi ra 3 bug… (Bấm E)'],
+      script: [
+        { speaker: 'Chị Hà (QA)', sprite: 'glasses', text: 'Suỵt… chị vừa test ra thêm 3 con bug nhỏ ngay trước giờ nghỉ trưa!' },
+        { speaker: 'Bạn', sprite: 'player', text: 'Trời ơi, Team Lead nghe được chắc xỉu luôn quá.' },
+        { speaker: 'Chị Hà (QA)', sprite: 'glasses', text: 'Thôi để chị uống xong cốc trà này rồi log ticket nhẹ nhàng cho team sửa.' },
+        { speaker: 'Chị Hà (QA)', sprite: 'glasses', text: 'May mà có bé Chẻo béo ở góc Pantry, nhìn cục bông đó là hết stress liền!' },
       ],
     },
   ];
@@ -474,6 +581,8 @@ export function buildOffice() {
     { x: 154, y: 170, r: 46, c: 0 },
     { x: 724, y: 196, r: 52, c: 0 },
     { x: 300, y: 344, r: 56, c: 1 },
+    { x: 382, y: 492, r: 22, c: 1 },
+    { x: 586, y: 334, r: 30, c: 1 },
     { x: 744, y: 432, r: 42, c: 0 },
   ];
   for (const lx of lanterns) glows.push({ x: OSTATION.x + lx, y: ORAIL - 30 - img.height + 30, r: 24, c: 2 });
