@@ -1,5 +1,8 @@
 """Ghép nhân vật từ ảnh bộ phận (assets/characters/chibi/parts) theo công thức trong characters.json.
 
+Chuyển động nằm trong animations.json: mỗi khung có bước chân, độ nhún và danh sách lớp vẽ theo thứ tự
+("body", tay, dụng cụ, bụi) kèm toạ độ góc trên trái. Nhìn trái là bản lật của nhìn phải.
+
 Ảnh bộ phận: ô 32x44, cột = nhìn xuống, nhìn phải, nhìn sau; nhìn trái là bản lật của nhìn phải.
 Riêng tóc có hai hàng: lớp sau lưng (vẽ trước quần áo) và lớp trước (vẽ sau mặt).
 Màu trong ảnh là màu khoá (bảng REF), khi ghép được đổi theo công thức.
@@ -9,7 +12,6 @@ from functools import lru_cache
 
 from PIL import Image
 
-import poses
 from base import INK, ROOT, outlined, rgb, shade
 
 ASSETS = ROOT / 'assets/characters/chibi'
@@ -19,7 +21,7 @@ PART_AT = (LEFT - 2, TOP - 6)           # góc ô bộ phận trong khung ghép
 DIRS = ('down', 'left', 'right', 'up')
 COLUMN = {'down': 0, 'right': 1, 'up': 2}
 
-# màu khoá dùng trong ảnh bộ phận và lưới tay
+# màu khoá dùng trong ảnh bộ phận và ảnh tay
 REF = {k: rgb(v) for k, v in {
     'A': '211c2e', 'B': '39324a', 'C': '584d72', 'D': '8c7fb0',          # tóc: tối -> sáng
     'S': 'fbd6b6', 's': 'e5a98c', 'P': 'f09d94', 'E': '43202c', 'e': 'ffffff',  # da, má, mắt
@@ -86,23 +88,6 @@ def blank():
     return Image.new('RGBA', (CELL, CELL))
 
 
-def paint(img, rows, dx=0, dy=0, flip=None):
-    """Vẽ các hàng (hàng, cột, pixel) bằng màu khoá; flip = trục đối xứng để vẽ thêm bản lật."""
-    px = img.load()
-    for y, x, run in rows:
-        for i, ch in enumerate(run):
-            if ch == '.':
-                continue
-            px[x + i + dx + LEFT, y + dy + TOP] = REF[ch]
-            if flip is not None:
-                px[flip - x - i + dx + LEFT, y + dy + TOP] = REF[ch]
-    return img
-
-
-def limb(c, rows, flip=None, dy=0):
-    return recolor(outlined(paint(blank(), rows, dy=dy, flip=flip), INK), arm_colours(c))
-
-
 def upper(c, direction, dy=0):
     """Thân trên không tay: tóc sau, quần áo, mặt, tóc trước, phụ kiện, mũ."""
     layers = [('hair', c['hair'], 0), ('outfit', c['outfit'], 0), ('face', c.get('face', 'normal'), 0),
@@ -135,29 +120,42 @@ def legs(c, direction, step):
     return img
 
 
-def body(c, direction, step=0, sink=0):
-    """Chân và thân trên; khi bước, thân nhún lên 1 px."""
+def body(c, direction, step, bob):
+    """Chân và thân trên; bob là độ nhún của thân trên (px)."""
     img = legs(c, direction, step)
-    img.alpha_composite(upper(c, direction, (-1 if step % 2 else 0) + sink))
+    img.alpha_composite(upper(c, direction, bob))
     return img
 
 
-def stack(*layers):
+@lru_cache(maxsize=None)
+def animations():
+    return json.loads((ASSETS / 'animations.json').read_text(encoding='utf-8'))
+
+
+@lru_cache(maxsize=None)
+def sprite(category, name):
+    return Image.open(ASSETS / 'parts' / category / f'{name}.png').convert('RGBA')
+
+
+def placed(category, name, at):
     img = blank()
-    for layer in layers:
-        img.alpha_composite(layer)
+    img.paste(sprite(category, name), (LEFT + at[0], TOP + at[1]))
     return img
 
 
 def frame(c, action, direction, i):
-    """Một khung 56x56. action: idle, walk, carry, hoe, chop."""
+    """Một khung 56x56 dựng theo animations.json."""
     if direction == 'left':
         return frame(c, action, 'right', i).transpose(Image.FLIP_LEFT_RIGHT)
-    if action in ('idle', 'walk'):
-        step, breathe = (i, 0) if action == 'walk' else (0, i)
-        base = body(c, direction, step, breathe)
-        arms = poses.hanging_arms(c, direction, step, breathe)
-        return stack(arms, base) if direction == 'up' else stack(base, arms)
-    if action == 'carry':
-        return poses.carry(c, body(c, direction, i), direction, i)
-    return poses.swing(c, body(c, direction), action, direction, i)
+    spec = animations()[action][direction][i]
+    img = blank()
+    for layer in spec['layers']:
+        if layer == 'body':
+            img.alpha_composite(body(c, direction, spec['step'], spec['bob']))
+        elif 'arm' in layer:  # tay được viền và đổi màu theo nhân vật
+            arm = outlined(placed('arms', layer['arm'], layer['at']), INK)
+            img.alpha_composite(recolor(arm, arm_colours(c)))
+        else:                 # dụng cụ và bụi giữ màu gốc
+            kind = 'tool' if 'tool' in layer else 'fx'
+            img.alpha_composite(placed(f'{kind}s' if kind == 'tool' else kind, layer[kind], layer['at']))
+    return img

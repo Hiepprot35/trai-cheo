@@ -3,6 +3,7 @@ import { CW, CH, buildCafe } from '../maps/cafe.js';
 import { RAIL_Y, trainImg } from '../maps/station.js';
 import { OW, OH, OSTATION, ORAIL, OSHOPS, buildOffice, WorkLog, WORK_TASKS, SALE_PROMPTS } from '../maps/office.js';
 import { YW, YH, YSTATION, YRAIL, YSHOPS, buildYep, YepLog, YEP_FORTUNES, buildPageantContest, queenCrownSprite } from '../maps/yep.js';
+import { JW, JH, JSTATION, JRAIL, JSHOPS } from '../maps/japan.js';
 import { SHOPS, SW, SH, SHOP_SPOT, SHOP_EXIT, buildShop } from '../maps/shops.js';
 import { SEEDS, Garden, plantCanvas, soilTile, dropIcon } from '../systems/garden.js';
 import { Economy, SHOP_CATALOGS, LIVESTOCK_TYPES } from '../systems/economy.js';
@@ -20,6 +21,7 @@ import {
   ambientFromWeather, RAIL_DESTS, findNearest, SPEAKER, speakerOf,
   glowCanvas, shadowCanvas, labelCanvas, zoomFor, rgbHex,
 } from './sceneBase.js';
+import { Tool } from '../systems/tools.js';
 
 const callAudio = new Audio(CALL);
 
@@ -53,7 +55,7 @@ class CountryScene extends Base {
         this.add.image(p.x, p.y, texKey(this, p.img)).setOrigin(0).setDepth(p.sy);
       }
     }
-    this.seasonGround = this.add.rectangle(0, 150, c.w, c.h - 150, 0xffffff, 0).setOrigin(0).setDepth(-9990);
+    this.seasonGround = this.add.rectangle(0, c.groundY ?? 150, c.w, c.h - (c.groundY ?? 150), 0xffffff, 0).setOrigin(0).setDepth(-9990);
     this.applySeasonGround = sk => {
       if (!this.seasonGround) return;
       const cfg = {
@@ -119,7 +121,9 @@ class CountryScene extends Base {
           rideTransition(this.cfg.stationName, it.name, () => { G.from = 'rail'; G.railTo = it; this.scene.switch('World'); });
         }, `Đi tàu từ ${this.cfg.stationName}`, 'Lên tàu');
       }
-      kind = 'pet';
+      const free = Tool.anywhereAct();
+      if (!free) return say(`Khu này không dùng được ${Tool.name()}`, 2000);
+      kind = free;
     }
     flash(kind);
     if (kind === 'pet') {
@@ -182,6 +186,24 @@ class CountryScene extends Base {
     this.updateLighting();
     this.updateComic();
     this.hudT += dt; if (this.hudT > .25) { this.hudT = 0; hud(); }
+  }
+}
+
+export class JapanScene extends CountryScene {
+  constructor() {
+    super('Japan', {
+      key: 'Japan', name: 'Nhật Bản', stationName: 'Ga Phú Sĩ', cover: true, groundY: 0,
+      w: JW, h: JH, bg: '#a9d3ee', rail: JRAIL, station: JSTATION,
+      bounds: { x0: 20, x1: JW - 20, y0: 196, y1: JH - 20 },
+      shops: JSHOPS,
+      fashionTitle: 'Tiệm thời trang Kyoto',
+      shopCatalogs: {
+        ramen: { title: 'Quán ramen', items: SHOP_CATALOGS.ramen },
+        tea: { title: 'Quán trà đạo', items: SHOP_CATALOGS.jp_tea },
+      },
+      welcome: 'Chào mừng đến Nhật Bản! Ngắm anh đào, ghé quán ramen, trà đạo và lên chùa ba tầng nhé.',
+      getMap: () => Assets.japan,
+    });
   }
 }
 

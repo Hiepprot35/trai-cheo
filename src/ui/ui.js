@@ -6,6 +6,7 @@ import { Economy, ITEMS, OUTFIT_PRICES, DOG_PRICE, DOG_TYPES, LIVESTOCK_TYPES } 
 import { Furniture, FURNITURE, FURN_CATS, FURN_MAP, drawFurnitureSprite } from '../systems/furniture.js';
 import { OutdoorDecor, OUTDOOR_ITEMS, OUTDOOR_CATS, OUTDOOR_MAP } from '../systems/outdoorDecor.js';
 import { Quests } from '../systems/quest.js';
+import { TOOLS, Tool } from '../systems/tools.js';
 import { SFX } from '../systems/sfx.js';
 const $ = id => document.getElementById(id);
 const track_ = (k, h) => track(k, h);
@@ -27,9 +28,8 @@ export function syncCoinsUI() {
 
 let sayTimer = 0;
 export function say(msg, ms = 2400) { const s = $('say'); s.textContent = msg; s.classList.add('on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => s.classList.remove('on'), ms); }
-export function flash(kind) { const idx = { pet: 0, ball: 1, call: 2, farm: 3 }[kind]; if (idx === undefined) return; const el = $('bar')?.querySelectorAll('.slot.act')[idx]; if (!el) return; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 220); }
-let useKind = 'use';
-export function setUse(label, kind = 'use') { useKind = kind || 'use'; const b = $('enter'); if (label) { b.textContent = label; b.style.display = 'block'; } else b.style.display = 'none'; }
+export function flash() { const el = $('bar')?.querySelector('.slot.act.on'); if (!el) return; el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 220); }
+export function setUse(label) { const b = $('enter'); if (label) { b.textContent = label; b.style.display = 'block'; } else b.style.display = 'none'; }
 export function setCapyStackBtn(show, stacked = false) {
   const b = $('capyStackBtn'), lbl = $('capyStackLbl');
   if (!b) return;
@@ -1268,6 +1268,7 @@ const WORLD_AREAS = [
   { key: 'World', name: 'Trại Chẻo', desc: 'Chuồng Chẻo, nhà tầng, quán cà phê, vườn hoa & phố đô thị' },
   { key: 'House', name: 'Nhà Chẻo', desc: 'Nhà 2 tầng ấm cúng, giường ngủ & nơi đặt nội thất' },
   { key: 'Cafe', name: 'Quán cà phê', desc: 'Cà phê nóng, bánh ngọt & các bé Chẻo ngồi chơi' },
+  { key: 'Japan', name: 'Nhật Bản', desc: 'Núi Phú Sĩ, anh đào, chùa, hồ koi, ramen & trà đạo' },
   { key: 'Office', name: 'Văn phòng', desc: 'Phòng Chủ tịch, Trưởng phòng, HRM, bàn làm việc & góc YEP' },
   { key: 'Yep', name: 'Tiệc Tết • YEP', desc: 'Lì xì, bốc thăm may mắn, buffet Tết & thi Queen 2026' },
   { key: 'SpiritedTown', name: 'Spirited Away', iconKey: 'area_spirited_town', desc: 'Nhà Tắm Dầu, Phố Chợ Linh Hồn, Ga Tàu Trên Nước & Phòng Lò Hơi' },
@@ -1874,34 +1875,31 @@ function renderBagView(gridId, detailId, capId) {
   detail.append(left, sellBtn);
 }
 
-const BAR_ACTS = [
-  { kind: 'pet', icon: 'hand', label: 'Vuốt ve', title: 'Vuốt ve (Space)' },
-  { kind: 'ball', icon: 'ball', label: 'Ném bóng', title: 'Ném bóng (B)' },
-  { kind: 'call', icon: 'bell', label: 'Gọi Chẻo', title: 'Gọi Chẻo (F)' },
-  { kind: 'farm', emoji: '⛏️', label: 'Cày cuốc', title: 'Cày cuốc / Nông trại / Chặt cây (Q)' },
-];
-
 function renderHotbar() {
   const bar = $('bar'); if (!bar) return;
   const items = Economy.bagItems();
   bar.textContent = '';
 
-  // 3 nút hành động gọn bên trái
-  for (const a of BAR_ACTS) {
-    const s = el('div', 'slot act');
-    s.title = a.title;
-    if (a.emoji) {
-      s.append(el('span', 'sico', a.emoji), a.label);
+  // ô công cụ: chạm để chọn, chạm lại ô đang chọn để dùng (cho màn cảm ứng)
+  TOOLS.forEach((t, i) => {
+    const s = el('div', 'slot act' + (t.id === Tool.current ? ' on' : ''));
+    s.title = `${t.label} (phím ${i + 1}), bấm E để dùng`;
+    s.append(el('i', '', String(i + 1)));
+    if (t.emoji) {
+      s.append(el('span', 'sico', t.emoji), t.label);
     } else {
       const c = document.createElement('canvas');
-      const ic = icon(a.icon);
+      const ic = icon(t.icon);
       c.width = ic.width; c.height = ic.height;
       c.getContext('2d').drawImage(ic, 0, 0);
-      s.append(c, a.label);
+      s.append(c, t.label);
     }
-    s.addEventListener('pointerdown', e => { e.preventDefault(); UI.act(a.kind); });
+    s.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (t.id === Tool.current) UI.act('use'); else Tool.select(t.id);
+    });
     bar.appendChild(s);
-  }
+  });
 
   bar.appendChild(el('div', 'barSep'));
 
@@ -2429,8 +2427,13 @@ export function initUI() {
     3800
   ));
   renderHotbar();
-  if ($('bar')) $('bar').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('bar').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
-  $('enter').addEventListener('pointerdown', e => { e.preventDefault(); UI.act(useKind); });
+  Tool.onChange = () => { renderHotbar(); SFX.play('click'); };
+  // lăn chuột đổi công cụ (trên bản đồ hoặc trên thanh ô)
+  addEventListener('wheel', e => {
+    if (G.modal || !(e.target.tagName === 'CANVAS' || e.target.closest?.('#bar'))) return;
+    Tool.step(e.deltaY > 0 ? 1 : -1);
+  }, { passive: true });
+  $('enter').addEventListener('pointerdown', e => { e.preventDefault(); UI.act('use'); });
   $('slider').addEventListener('input', e => { G.h = +e.target.value; G.real = false; $('real').classList.remove('on'); });
   $('real').addEventListener('click', e => { G.real = !G.real; e.target.classList.toggle('on', G.real); });
   $('music').addEventListener('click', () => {
@@ -2615,9 +2618,8 @@ export function initUI() {
     }
     const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     keys.add(k); if (e.repeat) return;
-    if (k === ' ') UI.act('pet');
-    else if (k === 'b') UI.act('ball');
-    else if (k === 'f') UI.act('call');
+    const slot = TOOLS[Number(k) - 1];
+    if (slot) Tool.select(slot.id);
     else if (k === 'i') toggleBag();
     else if (k === 't') UI.openTrain();
     else if (k === 'g') UI.openFurnitureShop();
@@ -2625,7 +2627,6 @@ export function initUI() {
     else if (k === 'c') { if (UI.toggleCapyStack) UI.toggleCapyStack(); }
     else if (k === 'r') { if (UI.rotateDecor) UI.rotateDecor(); }
     else if (k === 'e') UI.act('use');
-    else if (k === 'q') UI.act('farm');
   });
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());

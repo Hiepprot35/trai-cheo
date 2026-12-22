@@ -2,4 +2,4 @@
 export { ensureAssets, Assets, Actor, Base, BOUNDS, ClearedProps } from './sceneBase.js';
 export { WorldScene } from './world.js';
 export { HouseScene, CafeScene, ShopScene } from './interiors.js';
-export { OfficeScene, YepScene } from './countries.js';
+export { OfficeScene, YepScene, JapanScene } from './countries.js';

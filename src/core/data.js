@@ -1,5 +1,5 @@
 // hằng số, trạng thái dùng chung, bản đồ ngoài trời và trong nhà
-import { makeTerrain } from '../maps/terrain.js';
+import { makeTerrain, SEASON_PAL } from '../maps/terrain.js';
 import { SHOPS } from '../maps/shops.js';
 import { RAIL_Y, STATIONS, TORII, torii, drawRail, drawPlatform, stationImg } from '../maps/station.js';
 export const MW = 148, MH = 60, W = MW * 16, H = MH * 16, N = 79, IW = 26 * 16, IH = 16 * 16;
@@ -113,12 +113,6 @@ export function buildWorld() {
     { kind: 'capy', name: 'chuồng Capi', label: 'CAPI' },
   ].map((q, i) => { const x0 = PEN.x0 + i * (PEN_W + PEN_GAP), x1 = x0 + PEN_W; return { ...q, x0, x1, cx: Math.round((x0 + x1) / 2) }; });
   const at = (a, x, y) => x >= 0 && y >= 0 && x < MW && y < MH && a[y][x] ? 1 : 0;
-  const SEASON_PAL = {
-    spring: { base: '#84bd68', d: '#75ad5a', hi: '#9cd47f', speck: ['#f7c2d2', '#ffe88c', '#f5fff0'], pond: '#5ba8cc', pondR: '#79c2e0', pondE: '#3a7591', pondH: '#b8ecff', path: '#d4b282', pathD: '#b99464', pathH: '#e6c89c', pathE: '#7a593a', farmTrim: '#6ea352' },
-    summer: { base: '#6eb352', d: '#5ea042', hi: '#86c968', speck: ['#f5ffe8', '#bfe88b', '#ffe97a'], pond: '#4595c4', pondR: '#68b4de', pondE: '#2b668a', pondH: '#aee2ff', path: '#d9b784', pathD: '#bf9966', pathH: '#edd0a2', pathE: '#7d5a3b', farmTrim: '#5c9642' },
-    autumn: { base: '#c9a661', d: '#b89350', hi: '#dbbc79', speck: ['#db7939', '#f2bf52', '#ad572b'], pond: '#5e8ea6', pondR: '#82b0c7', pondE: '#3e6275', pondH: '#b8dae8', path: '#b88e5f', pathD: '#9c7348', pathH: '#cca678', pathE: '#63442a', farmTrim: '#ab8748' },
-    winter: { base: '#dce8f2', d: '#cfdeeb', hi: '#eff6fc', speck: ['#c1d4e6', '#ffffff', '#e6f0f8'], pond: '#7ab8d9', pondR: '#9ad0eb', pondE: '#4b7e99', pondH: '#e3f6ff', path: '#c9a882', pathD: '#b08c66', pathH: '#dec19e', pathE: '#6e523a', farmTrim: '#c5d7e6' },
-  };
   const renderSeasonGround = (sk) => {
     const [cv, cx] = mk(W, H);
     const pal = SEASON_PAL[sk] || SEASON_PAL.winter;

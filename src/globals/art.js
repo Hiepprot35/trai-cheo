@@ -721,35 +721,36 @@ function girl(dir, f, outfitId) {
   if (dir === 'up' || dir === 'side') return castFrame(name, dir, f & 3);
   return castFrame(name, 'idle', (typeof G !== 'undefined' ? Math.floor(G.t * 1.6) : 0) & 1);
 }
-/* ---------- người chơi: assets/characters/chibi/hero.png ----------
-   Ô 56x53. Hàng: 0 = đứng (2 frame), 1 = đi (4), 2 = cuốc (6), 3 = chặt (6).
-   Cột = hướng * 6 + khung; hướng: down, left, right, up. */
+/* ---------- người chơi: assets/characters/chibi/hero.png + hero.json ----------
+   Cỡ ô, hàng và số khung của từng động tác lấy từ HERO_ANIM (scripts/chibi/export.py sinh ra).
+   Cột = hướng * slots + khung. */
 let farmerHeroImg = null;
 const heroCache = {};
-const HERO_DIR_COL = { down: 0, left: 6, right: 12, side: 12, up: 18 };
-const HERO_ROWS = { idle: [0, 2], walk: [1, 4], run: [1, 4], hoe: [2, 6], chop: [3, 6] };
 function hero(dir, f, _outfitId, action = 'walk') {
-  const d = HERO_DIR_COL[dir] !== undefined ? dir : 'down';
-  const [row, count] = HERO_ROWS[action] || HERO_ROWS.walk;
+  const [cw, ch] = HERO_ANIM.cell;
+  const facing = dir === 'side' ? 'right' : HERO_ANIM.directions.includes(dir) ? dir : 'down';
+  const { row, count } = HERO_ANIM.rows[action] || HERO_ANIM.rows.walk; // 'run' dùng chung khung đi
   const fi = ((f | 0) % count + count) % count;
-  const key = `${row}:${d}:${fi}`;
+  const key = `${row}:${facing}:${fi}`;
   if (heroCache[key]) return heroCache[key];
-  const [c, x] = mk(56, 53);
-  x.drawImage(farmerHeroImg, (HERO_DIR_COL[d] + fi) * 56, row * 53, 56, 53, 0, 0, 56, 53);
+  const [c, x] = mk(cw, ch);
+  const col = HERO_ANIM.directions.indexOf(facing) * HERO_ANIM.slots + fi;
+  x.drawImage(farmerHeroImg, col * cw, row * ch, cw, ch, 0, 0, cw, ch);
   return heroCache[key] = c;
 }
 const heroSitCache = {};
 function heroSit(_outfitId) {
   if (heroSitCache.main) return heroSitCache.main;
   const base = hero('down', 0, null, 'idle');
-  const [c, x] = mk(56, 53);
-  // thân trên hạ xuống 4px cho dáng ngồi ghế, đôi ủng thả trước ghế
-  x.drawImage(base, 0, 0, 56, 45, 0, 4, 56, 45);
-  x.drawImage(base, 0, 48, 56, 5, 0, 48, 56, 5);
+  const { width: w, height: h } = base;
+  const [c, x] = mk(w, h);
+  // thân trên hạ xuống 4px cho dáng ngồi ghế, đôi ủng (5 hàng cuối) thả trước ghế
+  x.drawImage(base, 0, 0, w, h - 8, 0, 4, w, h - 8);
+  x.drawImage(base, 0, h - 5, w, 5, 0, h - 5, w, 5);
   return heroSitCache.main = c;
 }
 function girlHoe(dir, f, _outfitId, action = 'hoe') {
-  return hero(dir, Math.max(0, Math.min(5, f | 0)), null, action);
+  return hero(dir, f, null, action);
 }
 
 /* ---------- bé Chẻo: cắt từ ảnh thật rồi ép về bảng màu pixel (như bản cũ) ---------- */

@@ -42,6 +42,8 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 .slot.empty{background:#b8804a;box-shadow:inset 0 2px 4px rgba(58,31,12,.45);border-color:#6b4120}
 .slot:hover:not(.empty){background:#fff2c8}
 .slot.on{background:#fff6d6;border-color:#3b82c4;box-shadow:0 0 0 2px #fff2c8,inset 0 0 0 2px #3b82c4;transform:translateY(-2px)}
+.slot.act.hit{transform:translateY(-5px)}
+@media (max-width:520px){#bar{gap:2px;padding:3px}.slot,.slot.act{flex:0 0 39px;width:39px;font-size:8px}}
 .slot .sico{font-size:21px;line-height:1;pointer-events:none}
 .slot .sqty{position:absolute;right:2px;bottom:1px;font-size:9px;font-weight:bold;color:#fff;background:#4a2a12;padding:0 3px;border-radius:3px;line-height:1.2;pointer-events:none}
 .slot i{position:absolute;left:2px;top:0;font-style:normal;font-size:9px;font-weight:bold;opacity:.65;pointer-events:none}
@@ -608,15 +610,12 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
       <thead><tr><th style="width:140px">Phím</th><th>Chức năng</th></tr></thead>
       <tbody>
         <tr><td><kbd>WASD</kbd> / <kbd>↑↓←→</kbd></td><td>Di chuyển nhân vật quanh map</td></tr>
-        <tr><td><kbd>Space</kbd></td><td>Vuốt ve bé Chẻo ở gần (+3 Xu)</td></tr>
-        <tr><td><kbd>B</kbd></td><td>Ném bóng cho các bé chạy nhặt (+10 Xu)</td></tr>
-        <tr><td><kbd>F</kbd></td><td>Gọi các bé đang thức chạy lại gần</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>7</kbd> / lăn chuột</td><td>Chọn công cụ: Tay, Cuốc, Bình tưới, Hạt giống, Rìu, Bóng, Chuông</td></tr>
         <tr><td><kbd>I</kbd></td><td>Mở / đóng túi đồ (64 ô nhỏ)</td></tr>
         <tr><td><kbd>T</kbd></td><td>Mở nhanh menu lên tàu hoả</td></tr>
         <tr><td><kbd>G</kbd></td><td>Mở cửa hàng nội thất &amp; trang trí nhà</td></tr>
         <tr><td><kbd>M</kbd></td><td>Mở bản đồ khu vực hiện tại &amp; thế giới</td></tr>
-        <tr><td><kbd>E</kbd></td><td>Tương tác: vào/ra cửa, nói chuyện NPC, thuê Bác Tư, tiệm gia súc, mua bán, đi tàu, đặt đồ</td></tr>
-        <tr><td><kbd>Q</kbd></td><td>Cày cuốc &amp; nông trại: cuốc đất, gieo hạt, tưới nước, thu hoạch, múc nước, cho ăn, chặt cây/đá</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Đứng gần người, cửa, ga, quầy: nói chuyện, vào ra, mua bán, đi tàu. Còn lại: dùng công cụ đang cầm (Tay để vuốt ve, thu hoạch, cho ăn)</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Mở / đóng bảng Hub, Túi đồ hoặc đóng cửa sổ đang mở</td></tr>
       </tbody>
     </table>
@@ -693,6 +692,7 @@ const HOUSES = /*HOUSES*/;
 const UI_ICONS = /*UI_ICONS*/;
 const BGS = /*BGS*/;
 const FARMER_HERO = "/*FARMER_HERO*/";
+const HERO_ANIM = /*HERO_ANIM*/;
 const NPC_CAST = /*NPC_CAST*/;
 const NPC_AVATARS = /*NPC_AVATARS*/;
 const PROPS_SHEET = "/*PROPS_SHEET*/";

@@ -1,6 +1,6 @@
 # Trại Chẻo (Phaser 3)
 
-Game pixel 2D: nuôi bé Chẻo, cuốc đất trồng trọt, nuôi gia súc, mua sắm trong cửa hàng, kiếm xu, nhận nhiệm vụ, đi tàu tới văn phòng và tiệc YEP.
+Game pixel 2D: nuôi bé Chẻo, cuốc đất trồng trọt, nuôi gia súc, mua sắm trong cửa hàng, kiếm xu, nhận nhiệm vụ, đi tàu tới Nhật Bản, văn phòng và tiệc YEP.
 
 ## Chạy
 

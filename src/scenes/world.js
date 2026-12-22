@@ -20,6 +20,10 @@ import {
   ambientFromWeather, RAIL_DESTS, findNearest, SPEAKER, speakerOf,
   glowCanvas, shadowCanvas, labelCanvas, zoomFor, rgbHex,
 } from './sceneBase.js';
+import { Tool } from '../systems/tools.js';
+
+// công cụ cần cho từng việc trên ô đất
+const FARM_TOOL = { hoe: 'hoe', seed: 'seed', water: 'can', harvest: 'hand', grow: 'hand' };
 
 const DOOR_ACTIONS = {
   door: { label: 'Vào nhà tầng (E)', run: s => s.goHome() },
@@ -1817,11 +1821,11 @@ export class WorldScene extends Base {
     const stage = Garden.stageAt(tx, ty), tilled = Garden.isTilled(tx, ty);
     if (!tilled) {
       if (!Assets.world.canTill(tx, ty) || this.nearest(30) || this.hasOutdoorAtTile(tx, ty)) return null;
-      return { tx, ty, state: 'hoe', label: 'Cuốc đất (Q)' };
+      return { tx, ty, state: 'hoe', label: 'Cuốc đất (E)' };
     }
-    if (stage < 0) return { tx, ty, state: 'seed', label: 'Gieo hạt (Q) • Chuột phải vun lại' };
-    if (!Garden.get(tx, ty).watered) return { tx, ty, state: 'water', label: `Tưới nước (Q) [${Garden.waterLeft()}/${Garden.data.maxWater}]` };
-    if (stage === 2) return { tx, ty, state: 'harvest', label: 'Thu hoạch (Q)' };
+    if (stage < 0) return { tx, ty, state: 'seed', label: 'Gieo hạt (E) • Chuột phải vun lại' };
+    if (!Garden.get(tx, ty).watered) return { tx, ty, state: 'water', label: `Tưới nước (E) [${Garden.waterLeft()}/${Garden.data.maxWater}]` };
+    if (stage === 2) return { tx, ty, state: 'harvest', label: 'Thu hoạch (E)' };
     return { tx, ty, state: 'grow', label: `Đang lớn (${Garden.leftAt(tx, ty)}s)` };
   }
   playHoeAnim(x, y) { this.playWaterSplash(x, y); }
@@ -1847,12 +1851,12 @@ export class WorldScene extends Base {
         }
         if (!Economy.useItem('seed_' + sd.kind)) return;
         Garden.plant(tx, ty, sd.kind); SFX.play('plant'); this.refreshFarm();
-        say('Đã gieo hạt. Bấm Q để tưới nước nhé!', 2600);
+        say(`Đã gieo hạt. Đổi sang ${Tool.name('can')} rồi bấm E để tưới nhé!`, 2600);
       }, owned.length === 1 ? 'Hết hạt giống — chọn để vun lại' : 'Chọn hạt giống hoặc vun đất');
     }
     if (ft.state === 'water') {
       const res = Garden.waterAt(tx, ty);
-      if (!res.ok && res.reason === 'empty') return say('Bình tưới hết nước! Ra giếng hoặc đứng cạnh ao bấm Q để múc nước.', 3000);
+      if (!res.ok && res.reason === 'empty') return say('Bình tưới hết nước! Ra giếng hoặc đứng cạnh ao, giữ Bình tưới rồi bấm E để múc nước.', 3000);
       if (res.ok) { SFX.play('plant'); this.playWaterSplash(cx, cy); this.refreshFarm(); return say(`Đã tưới nước! Bình còn ${res.water}/${Garden.data.maxWater}.`, 2200); }
     }
     if (ft.state === 'harvest') {
@@ -2099,18 +2103,17 @@ export class WorldScene extends Base {
     const d = DOOR_ACTIONS[n];
     return d ? { kind: 'use', label: d.label, run: () => d.run(this) } : null;
   }
-  resolveInteract(n = this.near(), ft = this.farmTarget(), filterKind = null) {
-    const allow = k => !filterKind || k === filterKind;
+  resolveInteract(n = this.near(), ft = this.farmTarget(), tool = Tool.current) {
     const list = [
-      () => this.sittingBench && allow('use') && { kind: 'use', label: 'Đứng dậy (E)', run: () => this.standUpBench() },
-      () => allow('use') && this.nearLivestockShop() && {
+      () => this.sittingBench && { kind: 'use', label: 'Đứng dậy (E)', run: () => this.standUpBench() },
+      () => this.nearLivestockShop() && {
         kind: 'use',
         label: `Bác Sáu: Tiệm Gia Súc & Capi (E) [${(this.livestock || []).filter(a => a.kind === 'capy').length}/5]`,
         run: () => this.openLivestockShop(),
       },
-      () => allow('farm') && this.nearWell() && {
-        kind: 'farm',
-        label: `Múc nước tưới cây (Q) [${Garden.waterLeft()}/${Garden.data.maxWater}]`,
+      () => this.nearWell() && {
+        kind: 'farm', tool: 'can',
+        label: `Múc nước tưới cây (E) [${Garden.waterLeft()}/${Garden.data.maxWater}]`,
         run: () => {
           Garden.refillWater();
           this.playWaterSplash(Assets.world.well.x, Assets.world.well.y);
@@ -2118,50 +2121,44 @@ export class WorldScene extends Base {
           say(`Đã múc đầy bình tưới (${Garden.data.maxWater}/${Garden.data.maxWater} nước)!`, 2600);
         },
       },
-      () => allow('farm') && this.nearSilo() && {
-        kind: 'farm',
-        label: `Kho thóc (Q) [${Garden.grainCount()} Thóc]`,
+      () => this.nearSilo() && {
+        kind: 'farm', tool: 'hand',
+        label: `Kho thóc (E) [${Garden.grainCount()} Thóc]`,
         run: () => this.openSilo(),
       },
       () => {
-        if (!allow('farm')) return null;
         const tr = this.nearTrough();
-        return tr && { kind: 'farm', label: `Đổ thóc ${tr.name} (Q) [${Garden.grainCount()} Thóc]`, run: () => this.feedLivestock(null, tr) };
+        return tr && { kind: 'farm', tool: 'hand', label: `Đổ thóc ${tr.name} (E) [${Garden.grainCount()} Thóc]`, run: () => this.feedLivestock(null, tr) };
       },
-      () => allow('use') && this.nearCapyPen() && this.hasFiveCapys() && {
-        kind: 'use',
+      () => this.nearCapyPen() && this.hasFiveCapys() && {
+        kind: 'farm', tool: 'call',
         label: this.capyParadeOn !== false ? 'Cho 5 bé Capi về chuồng (E)' : 'Gọi 5 bé Capi đi theo (E)',
         run: () => this.toggleCapyParade(),
       },
       () => {
-        if (!allow('farm')) return null;
         const an = this.nearAnimal();
-        return an && { kind: 'farm', label: `Cho ${an.name} ăn (Q) [1 Thóc]`, run: () => this.feedLivestock(an) };
+        return an && { kind: 'farm', tool: 'hand', label: `Cho ${an.name} ăn (E) [1 Thóc]`, run: () => this.feedLivestock(an) };
       },
-      () => allow('use') && this.resolveDoor(n),
+      () => this.resolveDoor(n),
       () => {
-        if (!allow('use')) return null;
         const vis = this.nearVisitor();
         if (!vis) return null;
         const lbl = vis.name === 'Bác Tư' && vis.sprite === 'farmer' ? 'Thuê Bác Tư làm vườn (E)' : `Nói chuyện ${vis.name} (E)`;
         return { kind: 'use', label: lbl, run: () => this.talkNpc(vis) };
       },
       () => {
-        if (!allow('use')) return null;
         const bn = this.nearBench();
         return bn && { kind: 'use', label: 'Ngồi ghế (E)', run: () => this.sitBench(bn) };
       },
       () => {
-        if (!allow('use')) return null;
         const st = this.nearStation();
         return st && { kind: 'use', label: `Đi tàu tại ${st.name} (E)`, run: () => this.ride(st) };
       },
       () => {
-        if (!allow('farm')) return null;
         const pond = this.nearPond();
         return pond && {
-          kind: 'farm',
-          label: `Múc nước từ ao (Q) [${Garden.waterLeft()}/${Garden.data.maxWater}]`,
+          kind: 'farm', tool: 'can',
+          label: `Múc nước từ ao (E) [${Garden.waterLeft()}/${Garden.data.maxWater}]`,
           run: () => {
             Garden.refillWater();
             this.playWaterSplash(pond.x, pond.y);
@@ -2170,36 +2167,38 @@ export class WorldScene extends Base {
           },
         };
       },
-      () => allow('farm') && ft && { kind: 'farm', label: ft.label, run: () => this.farmAct(ft) },
+      () => ft && { kind: 'farm', tool: FARM_TOOL[ft.state], label: ft.label, run: () => this.farmAct(ft) },
       () => {
-        if (!allow('farm') || this.placingOutId || this.removingOut) return null;
+        if (this.placingOutId || this.removingOut) return null;
         const cp = this.nearClearableProp();
-        return cp && { kind: 'farm', label: cp.label, run: () => this.chopProp(cp) };
+        return cp && { kind: 'farm', tool: ['tree', 'stump', 'log'].includes(cp.kind) ? 'axe' : 'hoe', label: cp.label, run: () => this.chopProp(cp) };
       },
       () => {
-        if (!allow('use') || this.placingOutId || this.removingOut) return null;
+        if (this.placingOutId || this.removingOut) return null;
         const od = this.findOutdoorAt(this.me.x, this.me.y, 28);
         return od && {
-          kind: 'use',
+          kind: 'farm', tool: 'hand',
           label: `Thu hồi ${OUTDOOR_MAP[od.id]?.name || 'vật trang trí'} (E)`,
           run: () => this.removeOutdoorNear(this.me.x, this.me.y, 28),
         };
       },
     ];
+    // người, cửa, ga, quầy luôn được trước; không có gì thì mới dùng công cụ đang cầm
+    let other = null;
     for (const get of list) {
       const res = get();
-      if (res) return res;
+      if (res?.kind === 'use') return res;
+      if (res && !other && res.tool !== tool) other = res;
     }
-    return null;
+    for (const get of list) {
+      const res = get();
+      if (res?.tool === tool) return res;
+    }
+    // không khớp: trả việc đang cần công cụ khác để nhắc đổi ô (tool === null)
+    return tool === null ? other : null;
   }
   act(kind) {
     if (G.modal) return;
-    if (kind === 'farm') {
-      flash('farm');
-      const it = this.resolveInteract(this.near(), this.farmTarget(), 'farm');
-      if (it) return it.run();
-      return say('Chưa có việc nông trại nào trước mặt (đứng trước đất trồng, giếng/ao, cây/đá hoặc máng ăn rồi bấm Q).', 2600);
-    }
     if (kind === 'use') {
       if (this.placingOutId) {
         const { tx, ty } = this.decorTargetTile();
@@ -2209,9 +2208,14 @@ export class WorldScene extends Base {
         const { tx, ty } = this.decorTargetTile();
         return this.removeOutdoorNear(tx * 16 + 8, ty * 16 + 12, 28);
       }
-      const it = this.resolveInteract(this.near(), this.farmTarget(), 'use');
+      flash();
+      const it = this.resolveInteract();
       if (it) return it.run();
-      return say('Không có cửa hoặc nhân vật ở gần để tương tác (cày cuốc/chặt cây dùng phím Q nhé!).', 2200);
+      const free = Tool.anywhereAct();
+      if (free) return this.act(free);
+      const need = this.resolveInteract(this.near(), this.farmTarget(), null);
+      if (need) return say(`Chỗ này cần ${Tool.name(need.tool)}`, 2000);
+      return say(`Không có gì để dùng ${Tool.name()} ở đây`, 2000);
     }
     flash(kind);
     if (kind === 'pet') {
@@ -2701,8 +2705,8 @@ export class WorldScene extends Base {
     } else {
       if (this.decorCursor) this.decorCursor.setVisible(false);
       const it = this.resolveInteract(n, ft);
-      setUse(it ? it.label : null, it ? it.kind : 'use');
-      if (ft && !G.modal) this.farmCursor.setPosition(ft.tx * 16, ft.ty * 16).setVisible(true); else this.farmCursor.setVisible(false);
+      setUse(it ? it.label : null);
+      if (ft && !G.modal && !['axe', 'ball', 'call'].includes(Tool.current)) this.farmCursor.setPosition(ft.tx * 16, ft.ty * 16).setVisible(true); else this.farmCursor.setVisible(false);
     }
     if (this._pendingTill) {
       this._pendingTill.t -= dt;
@@ -2713,7 +2717,7 @@ export class WorldScene extends Base {
         SFX.play('plant');
         this.playHoeAnim(pt.tx * 16 + 8, pt.ty * 16 + 12);
         this.refreshFarm();
-        say('Đã cuốc đất xong! Bấm Q để gieo hạt nhé.', 2600);
+        say(`Đã cuốc đất xong! Đổi sang ${Tool.name('seed')} rồi bấm E để gieo nhé.`, 2600);
       }
     }
     this.updateTrain(dt);

@@ -1,93 +1,37 @@
-// màn Nhật Bản: núi Phú Sĩ phía xa, hoa anh đào tỉa pixel kỹ, chùa, hồ cá koi, cầu đỏ, phố Nhật, cửa hàng thời trang và ga tàu về trại
+// màn Nhật Bản: rừng anh đào, hoa anh đào tỉa pixel kỹ, chùa, hồ cá koi, cầu đỏ, phố Nhật, cửa hàng thời trang và ga tàu về trại
 import { torii, stationImg, drawRail, drawPlatform } from './station.js';
-export const JW = 44 * 16, JH = 28 * 16, HZ = 150, JRAIL = 428;
-let japanBgImg = null;
-export const setJapanBg = img => { japanBgImg = img; };
+import { makeTerrain, SEASON_PAL } from './terrain.js';
+export const JW = 44 * 16, JH = 28 * 16, JRAIL = 428;
 export const JSTATION = { x: 596, y: JRAIL - 14 };
 export const JSHOPS = [
   { id: 'fashion', x: 478, y: 356, label: 'Tiệm thời trang (E)' },
-  { id: 'ramen', x: 602, y: 356, label: 'Quán ramen (E)' },
+  { id: 'ramen', x: 602, y: 300, label: 'Quán ramen (E)' },
   { id: 'tea', x: 140, y: 230, label: 'Quán trà đạo (E)' },
 ];
 
 const INK = '#2b2320', WOOD = '#8a5a35', WOOD_D = '#5a3a22', WOOD_L = '#b37a4c';
 const PINK = ['#fff0f5', '#f9c8d7', '#f2a6bd', '#e78aa8', '#c96f8f'];
 
-function fuji(g) {
-  const cx = 430, top = 22, base = HZ + 6;
-  for (let x = cx - 225; x <= cx + 225; x++) {
-    const dx = Math.abs(x - cx);
-    const t = dx < 8 ? 0 : Math.pow((dx - 8) / 215, 1 / .9), y0 = Math.round(top + (base - top) * Math.min(1, t));
-    if (y0 >= base) continue;
-    const lit = x <= cx + 6;
-    R(g, lit ? '#7f93bd' : '#5f7199', x, y0, 1, base - y0);
-    const snowY = Math.round(70 + 8 * Math.sin(x * .22) + 6 * Math.sin(x * .51 + 1) + (dx > 60 ? (dx - 60) * .2 : 0));
-    if (snowY > y0) R(g, lit ? '#f6faff' : '#d2dded', x, y0, 1, Math.min(snowY, base) - y0);
-    if ((x * 7) % 23 === 0) R(g, lit ? '#6a7ea8' : '#4e5f86', x, Math.max(y0 + 30, snowY), 1, 20 + (x % 17));
-  }
-}
-function sky(g) {
-  const gr = g.createLinearGradient(0, 0, 0, HZ + 10); gr.addColorStop(0, '#8fcdf0'); gr.addColorStop(1, '#fbe6ee');
-  g.fillStyle = gr; g.fillRect(0, 0, JW, HZ + 10);
-  for (const [x, y, rx] of [[110, 52, 40], [280, 34, 34], [600, 58, 44], [668, 28, 28]]) { E_(g, x, y, rx, 9, '#ffffffcc'); E_(g, x + rx * .4, y - 6, rx * .6, 7, '#ffffffcc'); }
-  fuji(g);
-  const hz = g.createLinearGradient(0, HZ - 26, 0, HZ + 8); hz.addColorStop(0, 'rgba(251,230,238,0)'); hz.addColorStop(1, 'rgba(251,230,238,.9)');
-  g.fillStyle = hz; g.fillRect(0, HZ - 26, JW, 34);
-  for (const [x, rx, c] of [[40, 110, '#86b497'], [190, 120, '#8fbd9d'], [560, 130, '#86b497'], [690, 90, '#8fbd9d']]) E_(g, x, HZ + 4, rx, 14, c);
-}
-function grass(g) {
-  for (let ty = Math.floor(HZ / 16); ty < JH / 16; ty++) for (let tx = 0; tx < JW / 16; tx++) R(g, (tx + ty) % 2 ? '#9bce8e' : '#92c685', tx * 16, ty * 16, 16, 16);
-  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 280; i++) { const x = rnd() * JW | 0, y = HZ + 6 + rnd() * (JH - HZ - 10) | 0; R(g, ['#fbdde6', '#ffffff', '#f7e27a', '#7fb673'][i % 4], x, y, 1, 1 + (i % 3 === 0)); }
+// nền dùng chung bộ địa hình của trại: cỏ, đường cuội và hồ; chỉ cầu và cá koi là vẽ riêng
+const PLAZAS = [
+  [334, 262, 370, 356], // lối lên chùa
+  [296, 230, 408, 262], // sân chùa
+  [128, 224, 152, 266], // lối từ quán trà ra cầu
+  [24, 356, 670, 392], // phố mua sắm
+  [578, 392, 614, 404], // lối ra ga
+].map(([x0, y0, x1, y1]) => ({ rect: true, x0, y0, x1, y1 }));
+
+function ground(g) {
+  const terrain = makeTerrain({
+    W: JW, H: JH, MW: JW / 16, MH: JH / 16,
+    path: Array.from({ length: JH / 16 }, () => new Uint8Array(JW / 16)),
+    ponds: [{ cx: 140, cy: 300, rx: 86, ry: 38 }], plazas: PLAZAS,
+  });
+  g.drawImage(terrain.paint(SEASON_PAL.spring, 'spring'), 0, 0);
 }
 
-// đường phố kiểu Nhật: đá lát, vỉa hè, vạch qua đường, lối đá lên chùa
-function paths(g) {
-  const stoneBlock = (x, y, w, h, base = '#d6c9ad', shade = '#b3a487', hi = '#e6dbc4') => {
-    R(g, shade, x - 1, y - 1, w + 2, h + 2);
-    R(g, base, x, y, w, h);
-    R(g, hi, x, y, w, 1);
-    for (let yy = y + 6; yy < y + h; yy += 8) {
-      R(g, '#bfb193', x, yy, w, 1);
-      const off = ((yy / 8) | 0) % 2 ? 6 : 0;
-      for (let xx = x + off; xx < x + w; xx += 12) R(g, '#b8aa8c', xx, yy - 7, 1, 7);
-    }
-  };
-  // lối đá lên chùa (Sandō) và sân chùa
-  stoneBlock(334, 262, 36, 94, '#d9cdb3', '#a89a7e', '#ebe1cb');
-  stoneBlock(296, 230, 112, 32, '#d9cdb3', '#a89a7e', '#ebe1cb');
-  // lối nhỏ từ quán trà ra cầu đỏ
-  stoneBlock(128, 224, 24, 42, '#d2c5aa', '#a4957a', '#e4d9c2');
-  // phố mua sắm Shōtengai chạy ngang phía nam hồ cá và trước dãy cửa hàng
-  const sy = 354, sh = 40;
-  // bó vỉa đá xám
-  R(g, '#7c828c', 22, sy - 2, 650, sh + 4);
-  // vỉa hè lát đá sáng phía bắc & nam
-  R(g, '#d8d0c0', 24, sy, 646, 8);
-  R(g, '#d8d0c0', 24, sy + sh - 8, 646, 8);
-  for (let x = 24; x < 670; x += 12) {
-    R(g, '#b9b09f', x, sy, 1, 8);
-    R(g, '#b9b09f', x, sy + sh - 8, 1, 8);
-    R(g, '#ece6d8', x + 1, sy + 1, 10, 1);
-  }
-  // mặt đường đá xám Nhật (lòng đường)
-  R(g, '#6a707a', 24, sy + 8, 646, sh - 16);
-  for (let y = sy + 9; y < sy + sh - 9; y += 4)
-    for (let x = 26 + ((y % 8 === 1) ? 4 : 0); x < 668; x += 8)
-      R(g, (x + y) % 3 ? '#737983' : '#616770', x, y, 6, 3);
-  // vạch kẻ đường đứt đoạn màu trắng mờ
-  for (let x = 38; x < 658; x += 26) R(g, '#e6e8ed', x, sy + 19, 12, 2);
-  // vạch qua đường (zebra crossing) ngay ngã ba lên chùa
-  for (let y = sy + 9; y < sy + sh - 9; y += 5) R(g, '#f0f2f5', 340, y, 24, 3);
-  // lối đá nối từ phố ra sân Ga Phú Sĩ
-  stoneBlock(578, sy + sh - 2, 36, 12, '#d8ccb2', '#8f8470', '#ebe2ce');
-}
-
-function pond(g) {
-  E_(g, 140, 300, 90, 40, '#b9c4d4'); E_(g, 140, 300, 86, 37, '#4f9ec2'); E_(g, 140, 302, 80, 32, '#6bb7d6');
-  for (const [x, y] of [[100, 282], [180, 318], [120, 322], [190, 286]]) { E_(g, x, y, 6, 3, '#4e8a5a'); R(g, '#f4a6b8', x - 1, y - 2, 2, 2); }
+function koiBridge(g) {
   for (const [x, y] of [[110, 290], [166, 312], [140, 326]]) { E_(g, x, y, 5, 2, '#f08a3c'); R(g, '#ffffff', x - 2, y - 1, 2, 1); }
-  for (const [x, y, r] of [[150, 280, 8], [90, 316, 6]]) { g.strokeStyle = '#ffffff66'; g.beginPath(); g.ellipse(x, y, r, r / 2, 0, 0, 7); g.stroke(); }
   // cầu đỏ vòm cong bắc ngang hồ
   for (let x = 48; x <= 232; x += 4) {
     const o = -Math.round(10 * Math.sin((x - 48) / 184 * Math.PI));
@@ -287,12 +231,9 @@ function bench() { const [c, g] = mk(26, 14); R(g, WOOD, 0, 2, 26, 4); R(g, WOOD
 
 export function buildJapan() {
   const [bg, g] = mk(JW, JH);
-  if (japanBgImg) {
-    g.drawImage(japanBgImg, 0, 0, JW, JH);
-  } else {
-    sky(g); grass(g); paths(g); pond(g);
-    drawRail(g, JW, JRAIL);
-  }
+  ground(g);
+  koiBridge(g);
+  drawRail(g, JW, JRAIL);
   drawPlatform(g, JSTATION.x, JRAIL);
   const props = [], solids = [];
   const add = (img, fx, fy, tex, label, labelDy) => props.push({ img, tex, label, labelDy, x: Math.round(fx - img.width / 2), y: Math.round(fy - img.height), sy: fy });
@@ -301,6 +242,12 @@ export function buildJapan() {
   for (const [x, y] of [[52, 218], [220, 215], [492, 224], [560, 228], [662, 226], [268, 344], [668, 334]]) {
     add(tree, x, y, 'tree_sakura'); solid(x - 6, y - 8, 12, 8);
   }
+  for (let row = 0; row < 3; row++)
+    for (let x = 18 + (row % 2) * 46; x < JW; x += 92) {
+      const y = 66 + row * 46;
+      if (row > 0 && Math.abs(x - 352) < 100) continue; // chừa khoảng thoáng quanh chùa
+      add(tree, x, y + (x * 7) % 11, 'tree_sakura');
+    }
   add(pagoda(), 352, 238, 'jp_pagoda'); solid(316, 218, 72, 20);
   const gate = torii(); add(gate, 352, 346, 'jp_torii'); solid(352 - 34, 338, 8, 8); solid(352 + 26, 338, 8, 8);
   const lan = lantern();
@@ -308,7 +255,7 @@ export function buildJapan() {
   const fashionShop = jpShop({ w: 92, roofC: '#4a5a8a', roofD: '#323f66', wallC: '#f7eee0', norenC: '#e8789a', label: 'THỜI TRANG', kind: 'fashion' });
   add(fashionShop, 478, 352, 'jp_fashion'); solid(438, 326, 80, 26);
   const ramenShop = jpShop({ w: 92, roofC: '#2f4660', roofD: '#1f3042', wallC: '#8a5a35', trimC: '#3d2517', norenC: '#b8323e', label: 'RAMEN', kind: 'ramen' });
-  add(ramenShop, 602, 352, 'jp_ramen'); solid(562, 326, 80, 26);
+  add(ramenShop, 602, 296, 'jp_ramen'); solid(562, 270, 80, 26);
   const teaShop = jpShop({ w: 82, roofC: '#3f6e52', roofD: '#2a4d38', wallC: '#f0e6ce', norenC: '#4e8a5a', label: 'TRÀ ĐẠO', kind: 'tea' });
   add(teaShop, 140, 224, 'jp_tea'); solid(104, 200, 72, 24);
   add(vending(), 540, 352, 'jp_vending'); solid(531, 340, 18, 12);
@@ -333,7 +280,7 @@ export function buildJapan() {
   // NPC phố Nhật: đứng chào trước cửa hàng, dạo bộ trên vỉa hè/phố đá, ngắm hoa và đợi tàu
   const npcs = [
     { x: 454, y: 358, outfit: 'sakura', action: 'wave', line: 'Mời ghé tiệm thời trang Kyoto! Bấm E trước cửa để thử đồ nhé.' },
-    { x: 580, y: 358, sprite: 'barista', action: 'brew', line: 'Ramen miso nóng hổi vừa ra lò, ăn xong đi dạo ngắm hoa là hết sảy!' },
+    { x: 566, y: 304, sprite: 'barista', action: 'brew', line: 'Ramen miso nóng hổi vừa ra lò, ăn xong đi dạo ngắm hoa là hết sảy!' },
     { x: 162, y: 234, outfit: 'matcha', action: 'sip', line: 'Ngồi đây nhâm nhi trà đạo ngắm cá koi bơi lội yên bình thật đấy.' },
     { x: 326, y: 326, sprite: 'guy', tint: 0xdbe6ff, action: 'wave', line: 'Đứng trước cổng torii nhìn thẳng lên chùa ba tầng và núi Phú Sĩ đẹp mê luôn!' },
     { x: 556, y: 412, outfit: 'indigo', action: 'music', line: 'Chuyến tàu về trại Chẻo sắp vào ga rồi, đi nhớ kiểm tra đồ nhé!' },
@@ -348,7 +295,7 @@ export function buildJapan() {
   for (const [x, y] of [[86, 354], [282, 354], [418, 354], [526, 396], [240, 396]]) glows.push({ x: x + 3, y: y - 31, r: 36, c: 1 });
   // đèn lồng đỏ & ô kính ấm ở 3 cửa hàng
   glows.push({ x: 442, y: 313, r: 24, c: 2 }, { x: 460, y: 332, r: 32, c: 0 }); // THỜI TRANG
-  glows.push({ x: 566, y: 313, r: 24, c: 2 }, { x: 638, y: 313, r: 24, c: 2 }, { x: 602, y: 332, r: 34, c: 0 }); // RAMEN
+  glows.push({ x: 566, y: 257, r: 24, c: 2 }, { x: 638, y: 257, r: 24, c: 2 }, { x: 602, y: 276, r: 34, c: 0 }); // RAMEN
   glows.push({ x: 109, y: 185, r: 22, c: 2 }, { x: 140, y: 204, r: 28, c: 0 }); // TRÀ ĐẠO
   // máy bán nước tự động & đèn lồng ga Phú Sĩ
   glows.push({ x: 540, y: 334, r: 26, c: 1 });

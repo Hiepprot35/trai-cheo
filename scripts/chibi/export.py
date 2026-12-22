@@ -3,6 +3,7 @@
 
 Chạy từ thư mục gốc dự án:  python3 scripts/chibi/export.py
 """
+import json
 import sys
 
 sys.dont_write_bytecode = True
@@ -16,7 +17,6 @@ from base import ROOT, rgb  # noqa: E402
 
 OUT = compose.ASSETS
 HERO_H = 53                                    # ô nhân vật chính 56x53: chân ở height-2
-HERO_ROWS = (('idle', 2), ('walk', 4), ('hoe', 6), ('chop', 6))
 NPC_BOX = (12, 6, 44, 53)                      # ô NPC 32x47
 
 
@@ -31,6 +31,20 @@ def sheet(c, rows, box):
                 cell = compose.frame(c, action, direction, i).crop(box)
                 img.alpha_composite(cell, ((d * slots + i) * w, r * h))
     return img
+
+
+def frames_of(action):
+    return len(compose.animations()[action]['down'])
+
+
+def hero_sheet(c):
+    """Sheet nhân vật chính và hero.json để game biết hàng, số khung của từng động tác."""
+    actions = {name: a for name, a in compose.animations().items() if a['game']}
+    rows = [(name, frames_of(name)) for name in actions]
+    sheet(c, rows, (0, 0, compose.CELL, HERO_H)).save(OUT / 'hero.png')
+    meta = {'cell': [compose.CELL, HERO_H], 'slots': max(n for _, n in rows), 'directions': compose.DIRS,
+            'rows': {name: {'row': r, 'count': n, 'fps': actions[name]['fps']} for r, (name, n) in enumerate(rows)}}
+    (OUT / 'hero.json').write_text(json.dumps(meta, indent=2) + '\n')
 
 
 def npc_sheet(c):
@@ -72,8 +86,10 @@ def main():
     for sub in ('npc', 'avatars', 'extra'):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
     cast = compose.recipes()
-    sheet(cast['hero'], HERO_ROWS, (0, 0, compose.CELL, HERO_H)).save(OUT / 'hero.png')
-    sheet(cast['hero'], (('carry', 4),), (0, 0, compose.CELL, compose.CELL)).save(OUT / 'extra/hero_carry.png')
+    hero_sheet(cast['hero'])
+    carry = [('carry', frames_of('carry'))]
+    sheet(cast['hero'], carry, (0, 0, compose.CELL, compose.CELL)).save(OUT / 'extra/hero_carry.png')
+    assert frames_of('walk') == 4, 'sheet NPC trong game đọc đúng 4 khung đi'
     for key, c in cast.items():
         if key == 'hero':
             continue

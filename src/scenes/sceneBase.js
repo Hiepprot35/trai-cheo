@@ -1,6 +1,7 @@
 import { W, H, IW, IH, clamp, hit, AWAKE, TINT, SKYK, G, saveOutfit, keys, input, tickClock, dateLabel, moodW, pickW, texKey, buildWorld, buildRoom, buildRoomFloor2 } from '../core/data.js';
 import { CW, CH, buildCafe } from '../maps/cafe.js';
 import { RAIL_Y, trainImg } from '../maps/station.js';
+import { buildJapan, JSTATION, JSHOPS } from '../maps/japan.js';
 import { OW, OH, OSTATION, ORAIL, OSHOPS, buildOffice, WorkLog, WORK_TASKS, SALE_PROMPTS } from '../maps/office.js';
 import { YW, YH, YSTATION, YRAIL, YSHOPS, buildYep, YepLog, YEP_FORTUNES, buildPageantContest, queenCrownSprite } from '../maps/yep.js';
 import { SHOPS, SW, SH, SHOP_SPOT, SHOP_EXIT, buildShop } from '../maps/shops.js';
@@ -41,21 +42,21 @@ export const ClearedProps = {
   },
 };
 export const CLEAR_META = {
-  tree:      { label: 'Chặt cây (Q)',       done: 'Đã chặt cây!',       reward: 5, dist: 34, cols: [0x8a5a35, 0x6b4226, 0x4ea84f, 0x86c968], sfx: 'hoe' },
-  rock:      { label: 'Cuốc đá (Q)',        done: 'Đã cuốc vỡ đá!',     reward: 5, dist: 28, cols: [0x9aa5b1, 0xb8c2cc, 0x6c757d],           sfx: 'hoe' },
-  bush:      { label: 'Dọn bụi (Q)',        done: 'Đã dọn bụi cây!',    reward: 3, dist: 28, cols: [0x4ea84f, 0x7bc96f, 0x2d6a4f],           sfx: 'hoe' },
-  stump:     { label: 'Dọn gốc cây (Q)',    done: 'Đã dọn gốc cây!',    reward: 5, dist: 30, cols: [0x8a5a35, 0x6b4226, 0xb88352],           sfx: 'hoe' },
-  log:       { label: 'Chặt khúc gỗ (Q)',   done: 'Đã dọn khúc gỗ!',    reward: 5, dist: 30, cols: [0x8a5a35, 0x6b4226, 0xb88352],           sfx: 'hoe' },
-  hay:       { label: 'Dọn rơm (Q)',        done: 'Đã dọn đống rơm!',   reward: 4, dist: 28, cols: [0xe9c46a, 0xd9a441, 0xf4e4a1],           sfx: 'hoe' },
-  snowman:   { label: 'Phá người tuyết (Q)',done: 'Đã phá người tuyết!',reward: 3, dist: 28, cols: [0xffffff, 0xd8ebff, 0xa8d0f0],           sfx: 'hoe' },
-  birdhouse: { label: 'Tháo chuồng chim (Q)',done:'Đã tháo chuồng chim!',reward:4, dist: 28, cols: [0x8a5a35, 0xb88352, 0xe0a96d],           sfx: 'hoe' },
-  flower:    { label: 'Dọn cụm hoa (Q)',    done: 'Đã dọn cụm hoa!',    reward: 2, dist: 24, cols: [0xf7c2d2, 0xffe88c, 0x7bc96f],           sfx: 'hoe' },
-  reeds:     { label: 'Cắt lau sậy (Q)',    done: 'Đã cắt lau sậy!',    reward: 2, dist: 24, cols: [0x86c968, 0x5c9642, 0xd9b56c],           sfx: 'hoe' },
-  mushroom:  { label: 'Dọn nấm (Q)',        done: 'Đã dọn cụm nấm!',    reward: 2, dist: 24, cols: [0xd8324a, 0xf6e3bf, 0xc99763],           sfx: 'hoe' },
-  fence:     { label: 'Dỡ hàng rào (Q)',    done: 'Đã dỡ hàng rào!',    reward: 2, dist: 28, cols: [0x8a5a35, 0xb88352, 0x6b4226],           sfx: 'hoe' },
-  lamp:      { label: 'Gỡ đèn (Q)',         done: 'Đã gỡ đèn!',         reward: 3, dist: 28, cols: [0xffe27a, 0x8d9aa6, 0x4a5568],           sfx: 'hoe' },
-  bench:     { label: 'Gỡ ghế (Q)',         done: 'Đã gỡ ghế!',         reward: 3, dist: 30, cols: [0x8a5a35, 0xb88352, 0x6b4226],           sfx: 'hoe' },
-  prop:      { label: 'Gỡ vật này (Q)',     done: 'Đã gỡ đồ!',          reward: 2, dist: 30, cols: [0xc9a882, 0x8a5a35, 0xd8c9a8],           sfx: 'hoe' },
+  tree:      { label: 'Chặt cây (E)',       done: 'Đã chặt cây!',       reward: 5, dist: 34, cols: [0x8a5a35, 0x6b4226, 0x4ea84f, 0x86c968], sfx: 'hoe' },
+  rock:      { label: 'Cuốc đá (E)',        done: 'Đã cuốc vỡ đá!',     reward: 5, dist: 28, cols: [0x9aa5b1, 0xb8c2cc, 0x6c757d],           sfx: 'hoe' },
+  bush:      { label: 'Dọn bụi (E)',        done: 'Đã dọn bụi cây!',    reward: 3, dist: 28, cols: [0x4ea84f, 0x7bc96f, 0x2d6a4f],           sfx: 'hoe' },
+  stump:     { label: 'Dọn gốc cây (E)',    done: 'Đã dọn gốc cây!',    reward: 5, dist: 30, cols: [0x8a5a35, 0x6b4226, 0xb88352],           sfx: 'hoe' },
+  log:       { label: 'Chặt khúc gỗ (E)',   done: 'Đã dọn khúc gỗ!',    reward: 5, dist: 30, cols: [0x8a5a35, 0x6b4226, 0xb88352],           sfx: 'hoe' },
+  hay:       { label: 'Dọn rơm (E)',        done: 'Đã dọn đống rơm!',   reward: 4, dist: 28, cols: [0xe9c46a, 0xd9a441, 0xf4e4a1],           sfx: 'hoe' },
+  snowman:   { label: 'Phá người tuyết (E)',done: 'Đã phá người tuyết!',reward: 3, dist: 28, cols: [0xffffff, 0xd8ebff, 0xa8d0f0],           sfx: 'hoe' },
+  birdhouse: { label: 'Tháo chuồng chim (E)',done:'Đã tháo chuồng chim!',reward:4, dist: 28, cols: [0x8a5a35, 0xb88352, 0xe0a96d],           sfx: 'hoe' },
+  flower:    { label: 'Dọn cụm hoa (E)',    done: 'Đã dọn cụm hoa!',    reward: 2, dist: 24, cols: [0xf7c2d2, 0xffe88c, 0x7bc96f],           sfx: 'hoe' },
+  reeds:     { label: 'Cắt lau sậy (E)',    done: 'Đã cắt lau sậy!',    reward: 2, dist: 24, cols: [0x86c968, 0x5c9642, 0xd9b56c],           sfx: 'hoe' },
+  mushroom:  { label: 'Dọn nấm (E)',        done: 'Đã dọn cụm nấm!',    reward: 2, dist: 24, cols: [0xd8324a, 0xf6e3bf, 0xc99763],           sfx: 'hoe' },
+  fence:     { label: 'Dỡ hàng rào (E)',    done: 'Đã dỡ hàng rào!',    reward: 2, dist: 28, cols: [0x8a5a35, 0xb88352, 0x6b4226],           sfx: 'hoe' },
+  lamp:      { label: 'Gỡ đèn (E)',         done: 'Đã gỡ đèn!',         reward: 3, dist: 28, cols: [0xffe27a, 0x8d9aa6, 0x4a5568],           sfx: 'hoe' },
+  bench:     { label: 'Gỡ ghế (E)',         done: 'Đã gỡ ghế!',         reward: 3, dist: 30, cols: [0x8a5a35, 0xb88352, 0x6b4226],           sfx: 'hoe' },
+  prop:      { label: 'Gỡ vật này (E)',     done: 'Đã gỡ đồ!',          reward: 2, dist: 30, cols: [0xc9a882, 0x8a5a35, 0xd8c9a8],           sfx: 'hoe' },
 };
 
 export const ambientFromWeather = w => {
@@ -68,6 +69,7 @@ export const ambientFromWeather = w => {
 };
 
 export const RAIL_DESTS = [
+  { name: 'Nhật Bản (Ga Phú Sĩ)', desc: 'Anh đào, chùa ba tầng, hồ cá koi, ramen & trà đạo', scene: 'Japan', label: 'Nhật Bản' },
   { name: 'Văn phòng (Office)', desc: 'Chủ tịch, Trưởng phòng, HRM & bàn làm việc', scene: 'Office', label: 'Văn phòng' },
   { name: 'Vùng Đất Linh Hồn (Spirited Away)', desc: 'Nhà Tắm Dầu, cầu đỏ, Chihiro, Haku, Vô Diện & Yubaba', scene: 'SpiritedTown', label: 'Spirited Away' },
 ];
@@ -90,6 +92,7 @@ export const Assets = {
   get room2() { return _lazy.room2 || (_lazy.room2 = buildRoomFloor2()); },
   get cafe() { return _lazy.cafe || (_lazy.cafe = buildCafe()); },
   get office() { return _lazy.office || (_lazy.office = buildOffice()); },
+  get japan() { return _lazy.japan || (_lazy.japan = buildJapan()); },
   get yep() { return _lazy.yep || (_lazy.yep = buildYep()); },
   get roomNav() { return _lazy.roomNav || (_lazy.roomNav = buildNavGrid(IW, IH, this.room.solids, { x0: 14, x1: IW - 14, y0: 76, y1: IH - 12 }, 12, 4)); },
   get room2Nav() { return _lazy.room2Nav || (_lazy.room2Nav = buildNavGrid(IW, IH, this.room2.solids, { x0: 14, x1: IW - 14, y0: 76, y1: IH - 12 }, 12, 4)); },
@@ -261,6 +264,14 @@ export class Base extends Phaser.Scene {
         { x: 744, y: 454, label: 'Pantry & Café', color: '#b45309' },
         { x: 428, y: 204, label: 'Góc Tiệc Tết YEP', color: '#dc2626' },
         { x: OSTATION.x, y: OSTATION.y, label: 'Ga Văn phòng', color: '#1d4ed8' },
+      ];
+    } else if (key === 'Japan' && Assets.japan) {
+      base.bg = Assets.japan.bg; base.props = Assets.japan.props;
+      base.pins = [
+        { x: 352, y: 238, label: 'Chùa ba tầng', color: '#991b1b' },
+        { x: 140, y: 300, label: 'Hồ cá koi', color: '#0284c7' },
+        ...JSHOPS.map(s => ({ x: s.x, y: s.y, label: s.label.replace(' (E)', ''), color: '#b45309' })),
+        { x: JSTATION.x, y: JSTATION.y, label: 'Ga Phú Sĩ', color: '#1d4ed8' },
       ];
     } else if (key === 'Yep' && Assets.yep) {
       base.bg = Assets.yep.bg; base.props = Assets.yep.props;
@@ -465,12 +476,12 @@ export class Base extends Phaser.Scene {
       case 'pet':
       case 'fetch': {
         const d = nearestDog();
-        if (d) return { x: d.x, y: d.y, label: q.event === 'fetch' ? 'Chẻo (bấm B ném bóng)' : 'Bé Chẻo (bấm Space)' };
+        if (d) return { x: d.x, y: d.y, label: q.event === 'fetch' ? 'Chẻo (ô Bóng, bấm E)' : 'Bé Chẻo (ô Tay, bấm E)' };
         if (key !== 'World') return { x: this.mw / 2, y: this.mh - 14, label: 'Về Trại Chẻo gặp bé', goScene: 'World', goLabel: 'Về Trại →' };
         return { x: 488, y: 784, label: 'Khu chuồng Chẻo' };
       }
       case 'harvest':
-        if (key === 'World') return { x: 2008, y: 624, label: 'Khu Nông trại (Q)' };
+        if (key === 'World') return { x: 2008, y: 624, label: 'Khu Nông trại (E)' };
         return { x: this.mw / 2, y: this.mh - 14, label: 'Về Trại Chẻo → Nông trại', goScene: 'World', goLabel: 'Về Trại →' };
       case 'talk': {
         const n = nearestNpc();
@@ -680,7 +691,9 @@ export class Base extends Phaser.Scene {
     }
   }
   cam(snap) {
-    const cam = this.cameras.main, z = zoomFor();
+    const cam = this.cameras.main;
+    // map nhỏ (cfg.cover) phóng tối thiểu cho kín màn hình, không để viền nền
+    const z = this.cfg?.cover ? Math.max(zoomFor(), cam.width / this.mw, cam.height / this.mh) : zoomFor();
     if (cam.zoom !== z) { cam.setZoom(z); this.fitTint(); }
     const vw = cam.width / cam.zoom, vh = cam.height / cam.zoom, p = this.me;
     if (G.free) {
@@ -701,13 +714,14 @@ export class Base extends Phaser.Scene {
     }
     if (p.hoeT > 0 && typeof girlHoe === 'function') {
       const prog = 1 - p.hoeT / (p.hoeDur || 0.42);
-      const hf = Math.min(5, Math.floor(prog * 6));
-      const hs = girlHoe(d, hf, G.outfit, p.tool || 'hoe');
+      const tool = p.tool || 'hoe';
+      const frames = HERO_ANIM.rows[tool].count;
+      const hs = girlHoe(d, Math.min(frames - 1, Math.floor(prog * frames)), G.outfit, tool);
       this.meA.set(hs, p.x, p.y, hs.width / 2, hs.height - 2, false, 12);
       return;
     }
     const act = p.moving ? (p.running ? 'run' : 'walk') : 'idle';
-    const fi = p.moving ? p.f : (Math.floor(G.t * 1.6) % 2);
+    const fi = p.moving ? p.f : Math.floor(G.t * HERO_ANIM.rows.idle.fps);
     const s = hero(d, fi, G.outfit, act);
     this.meA.set(s, p.x, p.y, s.width / 2, s.height - 2, false, 12);
   }
@@ -729,7 +743,7 @@ export class Base extends Phaser.Scene {
       if (!hit(solids, nx, p.y, 4, 5) && nx > b.x0 && nx < b.x1) p.x = nx;
       if (!hit(solids, p.x, ny, 4, 5) && ny > b.y0 && ny < b.y1) p.y = ny;
       p.dir = Math.abs(ix) > Math.abs(iy) ? (ix < 0 ? 'left' : 'right') : iy < 0 ? 'up' : 'down';
-      p.ft += dt * (p.running ? 10 : 8.5); p.f = Math.floor(p.ft) % 4;
+      p.ft += dt * (p.running ? 10 : 8.5); p.f = Math.floor(p.ft) % HERO_ANIM.rows.walk.count;
       if (this.weather && this.weather.current?.kind === 'snow') {
         if (this._lastFx === null) { this._lastFx = p.x; this._lastFy = p.y; }
         const stepD = Math.hypot(p.x - this._lastFx, p.y - this._lastFy);

@@ -1,12 +1,12 @@
 # Nhân vật chibi (ghép bộ phận)
 
-Sửa `characters.json` hoặc ảnh trong `parts/`, rồi chạy:
+Sửa `characters.json`, `animations.json` hoặc ảnh trong `parts/`, rồi chạy:
 
 ```bash
 python3 scripts/chibi/export.py && npm run build
 ```
 
-`hero.png`, `npc/`, `avatars/`, `extra/hero_carry.png` là đầu ra, đừng sửa tay. Xem mọi bộ phận ở `docs/output/parts_catalog.png`.
+`hero.png`, `hero.json`, `npc/`, `avatars/`, `extra/hero_carry.png` là đầu ra, đừng sửa tay. Xem mọi bộ phận ở `docs/output/parts_catalog.png`.
 
 ## Công thức (`characters.json`)
 
@@ -38,6 +38,24 @@ Tô bằng màu khoá để công thức đổi được màu (`REF` trong `comp
 | Điểm nhấn | `b9495c` |
 | Mũ (tối, chính, sáng) | `753222` `a84838` `c66c5c` |
 | Gọng kính | `b08a4a` |
+
+## Chuyển động (`animations.json`)
+
+Mỗi động tác có `fps`, `loop`, `game` (đưa vào sheet của game) và danh sách khung cho ba hướng `down`, `right`, `up`
+(nhìn trái là bản lật). Mỗi khung một dòng:
+
+```json
+{"step": 0, "bob": 1, "layers": ["body", {"tool": "hoe_down", "at": [10, 22]}, {"arm": "grip_low", "at": [7, 20]}]}
+```
+
+- `fps`: game chỉ dùng cho `idle`; nhịp đi theo tốc độ chạy, cuốc và chặt trải đều trong 0,42 giây.
+- `step`: thế chân 0-3. `bob`: thân trên lệch mấy px (âm là nhún lên).
+- `layers`: vẽ theo thứ tự. `body` là chân và thân; `arm`, `tool`, `fx` là ảnh trong `parts/arms`, `parts/tools`, `parts/fx`.
+- `at`: góc trên trái của ảnh, tính từ góc trên trái thân (ô bộ phận lệch thêm 2, 6 px).
+- Ảnh tay tô màu khoá (`W`, `G`, `Y`) và được tự viền; ảnh dụng cụ, bụi giữ nguyên màu.
+
+Thêm khung: chép một dòng rồi sửa, cả ba hướng phải cùng số khung. Số khung `walk` phải là 4 vì NPC đọc cố định.
+Thêm động tác mới vào đây thì sheet có thêm hàng, nhưng muốn game dùng vẫn phải gọi nó trong code.
 
 ## Chân dung
 

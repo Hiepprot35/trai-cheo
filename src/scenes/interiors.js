@@ -20,6 +20,7 @@ import {
   ambientFromWeather, RAIL_DESTS, findNearest, SPEAKER, speakerOf,
   glowCanvas, shadowCanvas, labelCanvas, zoomFor, rgbHex,
 } from './sceneBase.js';
+import { Tool } from '../systems/tools.js';
 
 /* ======================= TRONG NHÀ ======================= */
 const VIEW = [
@@ -284,7 +285,9 @@ export class HouseScene extends Base {
       if (this.nearBed()) return this.sleep();
       const v = this.nearView();
       if (v) return this.look(v);
-      kind = 'pet';
+      const free = Tool.anywhereAct();
+      if (!free) return say(`Khu này không dùng được ${Tool.name()}`, 2000);
+      kind = free;
     }
     flash(kind);
     if (kind === 'pet') {
@@ -381,7 +384,9 @@ export class CafeScene extends Base {
       }
       const g = this.nearGuest();
       if (g) return this.talkNpc(g);
-      kind = 'pet';
+      const free = Tool.anywhereAct();
+      if (!free) return say(`Khu này không dùng được ${Tool.name()}`, 2000);
+      kind = free;
     }
     flash(kind);
     if (kind === 'pet') {
@@ -583,7 +588,7 @@ export class ShopScene extends Base {
     this.photoWaitT = 0;
     const ev = (this.npcs || []).filter(n => n.beerEvent);
     for (const n of ev) { n.flip = false; n.hop = 0.28; }
-    say('📸 Căn khung rồi bấm E hoặc Space để chụp ảnh cho 2 người họ!', 4200);
+    say('📸 Căn khung rồi bấm E để chụp ảnh cho 2 người họ!', 4200);
   }
   takeBeerPhoto() {
     this.photoMode = false;
@@ -809,6 +814,7 @@ export class ShopScene extends Base {
         return openShop(this.shop.th.name, SHOP_CATALOGS[this.shop.th.catalog], applyPurchase);
       }
       if (npc) return this.talkNpc(npc);
+      if (Tool.current === 'call') return this.act('call');
       return say('Ra quầy phía trước người bán rồi bấm E để mua đồ, hoặc lại gần khách để nói chuyện.');
     }
     flash(kind);
@@ -950,7 +956,7 @@ export class ShopScene extends Base {
     if (!this.photoMode && !this.doorLock && this.me.y > sh - 5 && this.me.x > ex[0] && this.me.x < ex[1] && iy > .3) { this.doorLock = 2; G.from = 'shop'; SFX.play('door'); fade(() => this.scene.switch('World')); }
     const npc = this.nearNpc();
     const counterLabel = (this.shop.id === 'beer' && this.beerOrderStage === 'order') ? '🍺 Gọi bia & xem bill (E)' : 'Mua / bán đồ (E)';
-    setUse(this.photoMode ? '📸 Chụp ảnh (E / Space)' : npc && Math.hypot(npc.x - this.me.x, npc.y - this.me.y) < 26 ? `${npc.name} (E)` : this.nearCounter() ? counterLabel : npc ? `${npc.name} (E)` : null);
+    setUse(this.photoMode ? '📸 Chụp ảnh (E)' : npc && Math.hypot(npc.x - this.me.x, npc.y - this.me.y) < 26 ? `${npc.name} (E)` : this.nearCounter() ? counterLabel : npc ? `${npc.name} (E)` : null);
     this.drawMe();
     const k = this.shop.keeper, ks = guestSprite(k.sprite, Math.floor(G.t * 1.6) % 2, false); this.keeperA.set(ks, k.x, k.y, ks.width / 2, ks.height - 2, false, 12);
     this.updateNpcs(dt);

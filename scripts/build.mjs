@@ -81,6 +81,7 @@ const assetValues = {
   CP_WIN_STONE: sheet('cp_win_stone'),
   CP_WIN_WOOD: sheet('cp_win_wood'),
   FARMER_HERO: toAssetUrl('assets/characters/chibi/hero.png'),
+  HERO_ANIM: JSON.parse(read('assets/characters/chibi/hero.json')),
   PROPS_SHEET: sheet('props_sheet'),
   HOUSES: houses,
   UI_ICONS: dir('assets/ui/icons'),

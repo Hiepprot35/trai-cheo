@@ -77,6 +77,13 @@ const GRASS_TILE = (() => {
   return out;
 })();
 
+export const SEASON_PAL = {
+  spring: { base: '#84bd68', d: '#75ad5a', hi: '#9cd47f', speck: ['#f7c2d2', '#ffe88c', '#f5fff0'], pond: '#5ba8cc', pondR: '#79c2e0', pondE: '#3a7591', pondH: '#b8ecff', path: '#d4b282', pathD: '#b99464', pathH: '#e6c89c', pathE: '#7a593a', farmTrim: '#6ea352' },
+  summer: { base: '#6eb352', d: '#5ea042', hi: '#86c968', speck: ['#f5ffe8', '#bfe88b', '#ffe97a'], pond: '#4595c4', pondR: '#68b4de', pondE: '#2b668a', pondH: '#aee2ff', path: '#d9b784', pathD: '#bf9966', pathH: '#edd0a2', pathE: '#7d5a3b', farmTrim: '#5c9642' },
+  autumn: { base: '#c9a661', d: '#b89350', hi: '#dbbc79', speck: ['#db7939', '#f2bf52', '#ad572b'], pond: '#5e8ea6', pondR: '#82b0c7', pondE: '#3e6275', pondH: '#b8dae8', path: '#b88e5f', pathD: '#9c7348', pathH: '#cca678', pathE: '#63442a', farmTrim: '#ab8748' },
+  winter: { base: '#dce8f2', d: '#cfdeeb', hi: '#eff6fc', speck: ['#c1d4e6', '#ffffff', '#e6f0f8'], pond: '#7ab8d9', pondR: '#9ad0eb', pondE: '#4b7e99', pondH: '#e3f6ff', path: '#c9a882', pathD: '#b08c66', pathH: '#dec19e', pathE: '#6e523a', farmTrim: '#c5d7e6' },
+};
+
 export function makeTerrain({ W, H, MW, MH, path, ponds, plazas = [], sea = null }) {
   const big = noiseField(W, H, 22, 1301), mid = noiseField(W, H, 7, 77), nx = noiseField(W, H, 9, 5), ny = noiseField(W, H, 9, 911);
 

@@ -1,4 +1,4 @@
-import { ensureAssets, WorldScene, HouseScene, CafeScene, OfficeScene, YepScene, ShopScene } from './scenes/scenes.js';
+import { ensureAssets, WorldScene, HouseScene, CafeScene, OfficeScene, YepScene, ShopScene, JapanScene } from './scenes/scenes.js';
 import { NightFlightScene } from './scenes/nightFlight.js';
 import { SpiritWorldScene } from './scenes/spiritWorld.js';
 import { SpiritedTownScene } from './scenes/spiritedTown.js';
@@ -180,7 +180,7 @@ async function startLoading() {
     type: Phaser.AUTO, parent: 'game', pixelArt: true, backgroundColor: '#182032',
     scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
     input: { keyboard: false },
-    scene: [WorldScene, HouseScene, CafeScene, OfficeScene, YepScene, ShopScene, NightFlightScene, SpiritWorldScene, SpiritedTownScene],
+    scene: [WorldScene, HouseScene, CafeScene, OfficeScene, YepScene, ShopScene, JapanScene, NightFlightScene, SpiritWorldScene, SpiritedTownScene],
   });
 }
 
