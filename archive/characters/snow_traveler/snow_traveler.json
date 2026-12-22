@@ -1,0 +1,57 @@
+{
+  "key": "snow_traveler",
+  "frameWidth": 40,
+  "frameHeight": 44,
+  "columns": 4,
+  "rows": 8,
+  "anims": {
+    "idle_down": {
+      "start": 0,
+      "end": 1,
+      "frameRate": 4,
+      "repeat": -1
+    },
+    "idle_left": {
+      "start": 4,
+      "end": 5,
+      "frameRate": 4,
+      "repeat": -1
+    },
+    "idle_right": {
+      "start": 8,
+      "end": 9,
+      "frameRate": 4,
+      "repeat": -1
+    },
+    "idle_up": {
+      "start": 12,
+      "end": 13,
+      "frameRate": 4,
+      "repeat": -1
+    },
+    "walk_down": {
+      "start": 16,
+      "end": 19,
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_left": {
+      "start": 20,
+      "end": 23,
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_right": {
+      "start": 24,
+      "end": 27,
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk_up": {
+      "start": 28,
+      "end": 31,
+      "frameRate": 8,
+      "repeat": -1
+    }
+  }
+}
