@@ -14,6 +14,7 @@ import { buildNavGrid, findPath, lineClear } from '../systems/path.js';
 import { UI, say, flash, setUse, setCapyStackBtn, fade, hud, openNotes, openView, openDeskView, openMenu, openSeedMenu, openShop, openFashionShop, openDogShop, openLivestockShop as openLivestockShopUI, openFurnitureShop, setDecorBar, rideTransition, setWeatherLabel, showComic, updateComic, hideComic, openDialogue } from '../ui/ui.js';
 import { WeatherSystem } from '../systems/weather.js';
 import { SFX } from '../systems/sfx.js';
+import { playFx } from '../systems/pixelfx.js';
 import {
   Assets, BOUNDS, OB, PB, IB, CB, CHAR_SCALE, DOG_SCALE,
   Actor, Base, ClearedProps, CLEAR_META, moveDog,
@@ -824,6 +825,7 @@ export class WorldScene extends Base {
       const d = this.spawnDog(dog, idx, sx, sy);
       d.happy = 4;
       this.burst(d.x, d.y, 5);
+      playFx(this, 'poof', d.x, d.y - 8);
       hud(this.dogs.filter(x => x.pose !== 'sleep').length, this.dogs.length);
     });
   }
@@ -1167,6 +1169,7 @@ export class WorldScene extends Base {
         onComplete: () => {
           // Chạm đất: rung camera nhẹ + tung lá + bụi đất
           this.cameras.main.shake(140, 0.004);
+          playFx(this, 'thud', impactX, impactY);
           burstBits(impactX, impactY, 16, cols, 48, 22);
           burstBits(impactX, impactY + 4, 8, [0xd8c9a8, 0xb8a37e, 0x998463], 36, 10);
           // Nảy nhẹ 1 nhịp rồi mờ dần biến mất
@@ -1246,7 +1249,7 @@ export class WorldScene extends Base {
       im: this.add.image(x, y, 'animal_' + kind + '_f0').setOrigin(0.5, 1).setDepth(y),
     };
     this.livestock.push(a);
-    if (isNew) this.burst(x, y - 8, 5);
+    if (isNew) { this.burst(x, y - 8, 5); playFx(this, 'poof', x, y - 8); }
     return a;
   }
   nearCapyPen() {
@@ -1303,6 +1306,7 @@ export class WorldScene extends Base {
         this.burst(this.capyStackX, this.capyStackY - idx * 14 - 8, 2);
       });
       SFX.play('confetti');
+      playFx(this, 'confetti', this.capyStackX, this.capyStackY);
       say('🥞 Tháp 5 bé Capi đã xếp chồng lên nhau! (Ấn C để tách hàng)', 3600);
     } else {
       allCapys.forEach((c, idx) => {
@@ -1861,6 +1865,7 @@ export class WorldScene extends Base {
     }
     if (ft.state === 'harvest') {
       const kind = Garden.harvestAt(tx, ty); SFX.play('harvest');
+      playFx(this, 'harvest', cx, cy - 8);
       const def = SEEDS.find(sd => sd.kind === kind);
       Quests.progress('harvest', 1); this.refreshFarm();
       if (def && def.grain) {

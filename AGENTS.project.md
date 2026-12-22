@@ -21,6 +21,7 @@ JavaScript (ES modules) + Phaser 3.90, bundle bằng esbuild. Build: `npm run bu
 - Nông trại lưu theo ô 16×16 (`Garden.tiles`, khóa `trai-cheo-garden-v2`). Chỗ nào cuốc được do `world.canTill` quyết định.
 - Thêm cửa hàng: khai báo trong `SHOPS` (`src/maps/shops.js`, `tex` là ảnh mặt tiền) và danh mục trong `SHOP_CATALOGS` (`economy.js`).
 - `dist/` là đầu ra, không sửa tay, đã nằm trong .gitignore.
+- Hiệu ứng pixel: gọi `playFx(scene, tên, x, y)` trong `src/systems/pixelfx.js`. Thư viện chép ở `src/vendor/pixelfx` (xem README ở đó); skill làm hiệu ứng mới ở `.claude/skills/pixelfx`.
 - Nhân vật ghép từ bộ phận: sửa `assets/characters/chibi/{characters.json,parts/}` (xem README ở đó), chạy `python3 scripts/chibi/export.py` rồi build.
 - `art.js` được nén lúc build (tên cấp ngoài cùng giữ nguyên). `archive/` là kho lưu, không import từ đó.
 

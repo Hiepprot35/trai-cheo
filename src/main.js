@@ -7,6 +7,8 @@ import { setShopBg } from './maps/shops.js';
 import { setFlowerSheet, setCropSheet, setSoilSheet, setWheatSheets } from './systems/garden.js';
 import { initUI } from './ui/ui.js';
 import { G } from './core/data.js';
+import { Quests } from './systems/quest.js';
+import { playFx } from './systems/pixelfx.js';
 
 const loadUI = (() => {
   const el = document.getElementById('loadingScreen');
@@ -181,6 +183,10 @@ async function startLoading() {
     scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
     input: { keyboard: false },
     scene: [WorldScene, HouseScene, CafeScene, OfficeScene, YepScene, ShopScene, JapanScene, NightFlightScene, SpiritWorldScene, SpiritedTownScene],
+  });
+  Quests.onComplete(() => {
+    const scene = window.__game.scene.getScenes(true)[0];
+    if (scene) playFx(scene, 'quest');
   });
 }
 
