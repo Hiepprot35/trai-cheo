@@ -21,7 +21,7 @@ JavaScript (ES modules) + Phaser 3.90, bundle bằng esbuild. Build: `npm run bu
 - Nông trại lưu theo ô 16×16 (`Garden.tiles`, khóa `trai-cheo-garden-v2`). Chỗ nào cuốc được do `world.canTill` quyết định.
 - Thêm cửa hàng: khai báo trong `SHOPS` (`src/maps/shops.js`, `tex` là ảnh mặt tiền) và danh mục trong `SHOP_CATALOGS` (`economy.js`).
 - `dist/` là đầu ra, không sửa tay, đã nằm trong .gitignore.
-- Nhân vật: sửa nguồn ở `scripts/chibi/`, chạy `python3 scripts/chibi/export.py` rồi build.
+- Nhân vật ghép từ bộ phận: sửa `assets/characters/chibi/{characters.json,parts/}` (xem README ở đó), chạy `python3 scripts/chibi/export.py` rồi build.
 - `art.js` được nén lúc build (tên cấp ngoài cùng giữ nguyên). `archive/` là kho lưu, không import từ đó.
 
 ## Conventions

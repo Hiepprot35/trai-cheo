@@ -108,16 +108,6 @@ const PORT_BG = {
   npc_livestock_seller: '#6b4728',
   player: '#3a3052',
 };
-let hakuPortImg = null;
-function getHakuPortrait() {
-  if (hakuPortImg) return hakuPortImg.complete && hakuPortImg.naturalWidth > 0 ? hakuPortImg : null;
-  if (typeof HOUSES === 'undefined' || !HOUSES.npc_haku_portrait) return null;
-  const im = new Image();
-  im.onload = () => { if (dlgOpen && (dlgScript[dlgIdx]?.sprite === 'haku' || dlgScript[dlgIdx]?.sprite === 'npc_haku')) drawDlgPortrait(dlgScript[dlgIdx].sprite); };
-  im.src = HOUSES.npc_haku_portrait;
-  hakuPortImg = im;
-  return im.complete && im.naturalWidth > 0 ? im : null;
-}
 let playerPortImg = null;
 function getPlayerPortrait() {
   if (playerPortImg) return playerPortImg.complete && playerPortImg.naturalWidth > 0 ? playerPortImg : null;
@@ -129,9 +119,10 @@ function getPlayerPortrait() {
   return im.complete && im.naturalWidth > 0 ? im : null;
 }
 const npcAvatarImgs = {};
-// NPC chibi có chân dung riêng; nhân vật chính, Haku và các vị ở thị trấn linh hồn giữ ảnh cũ
+// NPC chibi có chân dung anime riêng; nhân vật chính và các vị ở thị trấn linh hồn giữ ảnh cũ
 function getNpcAvatar(kind) {
-  if (!kind || /^(player|office_player|haku|npc_haku|sa_|beer_|yubaba)/.test(kind) || typeof NPC_AVATARS === 'undefined') return null;
+  if (kind === 'sa_haku_mini') kind = 'haku';
+  if (!kind || /^(player|office_player|sa_(?!haku)|beer_|yubaba)/.test(kind) || typeof NPC_AVATARS === 'undefined') return null;
   const url = NPC_AVATARS['avt_' + castNameOf(kind)];
   if (!url) return null;
   let im = npcAvatarImgs[kind];
@@ -148,15 +139,10 @@ function drawDlgPortrait(spriteKind) {
   cvs.style.display = 'block';
   if (wrap) wrap.style.background = '#1b2440';
   const ctx = cvs.getContext('2d');
+  // canvas 256px cho chân dung nét; phần vẽ bên dưới vẫn tính theo khung 48
+  ctx.setTransform(cvs.width / 48, 0, 0, cvs.height / 48, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, 48, 48);
-  if (spriteKind === 'haku' || spriteKind === 'npc_haku') {
-    const hp = getHakuPortrait();
-    if (hp) {
-      ctx.drawImage(hp, 0, 0, hp.naturalWidth, hp.naturalHeight, 0, 0, 48, 48);
-      return;
-    }
-  }
   if (spriteKind === 'player' || spriteKind === 'office_player') {
     const pp = getPlayerPortrait();
     if (pp) {
@@ -171,7 +157,10 @@ function drawDlgPortrait(spriteKind) {
   }
   const avatar = getNpcAvatar(spriteKind);
   if (avatar) {
-    if (avatar.complete && avatar.naturalWidth > 0) ctx.drawImage(avatar, 0, 0, 48, 48);
+    if (avatar.complete && avatar.naturalWidth > 0) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(avatar, 0, 0, 48, 48);
+    }
     return;
   }
   ctx.fillStyle = PORT_BG[spriteKind] || '#223052';

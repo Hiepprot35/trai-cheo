@@ -691,7 +691,7 @@ function propCanvas(name) {
 }
 /* ---------- NPC & dân làng: assets/characters/chibi/npc/*.png (scripts/chibi/export.py) ----------
    Ô 32x47: hàng 0 nhìn xuống, 1 nhìn trái (không dùng ở đây), 2 nhìn phải, 3 nhìn lên; cột 0-3 là 4 khung bước. */
-const NPC_CAST_OF = { barista: 'innkeeper', guy: 'carpenter', glasses: 'doctor', blonde: 'baker', blondGuy: 'musician', frenchLady: 'librarian', artist: 'painter', deptHead: 'sailor', chairman: 'mayor', hrm: 'nurse', lead: 'adventurer', girlBlue: 'student', farmer: 'gardener', florist: 'florist', chef: 'chef', student: 'student', elder: 'grandma', postman: 'postman', musician: 'musician', miko: 'princess', baker: 'baker', tourist: 'adventurer', hoodie: 'kid_boy', shopper_girl: 'kid_girl', shopper_boy: 'kid_boy', shopper_aunt: 'innkeeper', shopper_uncle: 'fisherman', shopper_grandma: 'grandma', shopper_baker: 'baker', shopper_tourist: 'adventurer', shopper_hoodie: 'carpenter', shopper_school: 'student', shopper_office: 'guard', npc_bat_trang: 'blacksmith', npc_troll: 'miner', npc_livestock_seller: 'rancher' };
+const NPC_CAST_OF = { barista: 'innkeeper', guy: 'carpenter', glasses: 'doctor', blonde: 'baker', blondGuy: 'musician', frenchLady: 'librarian', artist: 'painter', deptHead: 'sailor', chairman: 'mayor', hrm: 'nurse', lead: 'adventurer', girlBlue: 'student', farmer: 'gardener', florist: 'florist', chef: 'chef', student: 'student', elder: 'grandma', postman: 'postman', musician: 'musician', miko: 'princess', baker: 'baker', tourist: 'adventurer', hoodie: 'kid_boy', shopper_girl: 'kid_girl', shopper_boy: 'kid_boy', shopper_aunt: 'innkeeper', shopper_uncle: 'fisherman', shopper_grandma: 'grandma', shopper_baker: 'baker', shopper_tourist: 'adventurer', shopper_hoodie: 'carpenter', shopper_school: 'student', shopper_office: 'guard', npc_bat_trang: 'blacksmith', npc_troll: 'miner', npc_livestock_seller: 'rancher', haku: 'river_spirit', npc_haku: 'river_spirit' };
 const NPC_CAST_POOL = [...new Set(Object.values(NPC_CAST_OF))];
 const NPC_CAST_GIRLS = ['florist', 'blonde', 'miko', 'hrm', 'girlBlue', 'barista', 'frenchLady', 'elder'];
 const NPC_FOLK_ALIAS = { npc_postman: 'postman', npc_florist: 'florist', npc_miko: 'miko', npc_musician: 'musician', npc_elder: 'elder', npc_farmer: 'farmer', npc_chef: 'chef', npc_student: 'student' };
@@ -829,7 +829,6 @@ async function initDogs(onProgress) {
   const sheetUrls = [PROPS_SHEET, FARMER_HERO];
   const castEntries = (typeof NPC_CAST !== 'undefined') ? Object.entries(NPC_CAST) : [];
   const hasHouses = typeof HOUSES !== 'undefined';
-  const hakuUrl = hasHouses ? HOUSES.npc_haku : null;
   const animalKeyNames = hasHouses ? [
     'animal_mia', 'animal_mia_orig_head', 'animal_mia_toy', 'animal_mia_sleep', 'animal_mia_head',
     'animal_vang_stand', 'animal_vang_sit', 'animal_vang_head', 'animal_vang_sleep',
@@ -839,15 +838,14 @@ async function initDogs(onProgress) {
     'animal_bong_sit', 'animal_bong_head', 'animal_bong_sleep',
   ].filter(k => HOUSES[k]) : [];
 
-  const totalImgs = (hasDogData ? 8 : 0) + sheetUrls.length + castEntries.length + (hakuUrl ? 1 : 0) + animalKeyNames.length;
+  const totalImgs = (hasDogData ? 8 : 0) + sheetUrls.length + castEntries.length + animalKeyNames.length;
   let loadedImgs = 0;
   const tick = () => { loadedImgs++; if (onProgress) onProgress(loadedImgs, totalImgs); };
   const loadTracked = url => loadImg(url).then(img => { tick(); return img; });
 
-  const [sheets, castLoaded, hakuLoaded, animalLoaded] = await Promise.all([
+  const [sheets, castLoaded, animalLoaded] = await Promise.all([
     Promise.all(sheetUrls.map(loadTracked)),
     Promise.all(castEntries.map(async ([k, url]) => [k, await loadTracked(url)])),
-    hakuUrl ? loadTracked(hakuUrl) : Promise.resolve(null),
     Promise.all(animalKeyNames.map(async k => [k, await loadTracked(HOUSES[k])])),
     hasDogData ? hydrateDogData(tick) : Promise.resolve(false),
   ]);
@@ -859,7 +857,6 @@ async function initDogs(onProgress) {
     for (const [k, img] of castLoaded) castImgs[k] = img;
     castReady = true;
   }
-  hakuImg = hakuLoaded;
   const animalImgs = Object.fromEntries(animalLoaded);
 
   // Khi dogdata.js tải sau ở nền (bản Netlify split), đặt khung trống tạm để game vào ngay không lỗi
@@ -1011,20 +1008,9 @@ function noticeBoard() {
 }
 
 /* ---------- nhân viên pha chế quán cà phê: mũ xanh rêu, sơ mi kem, tạp dề nâu ---------- */
-// Haku giữ ảnh vẽ riêng, mọi NPC khác dùng sheet trong NPC_CAST
-let hakuImg = null, hakuCache = null;
 function guestSprite(kind, frame = 0, moving = false, dir = null) {
   const fi = moving ? ((frame | 0) & 3) : ((frame | 0) & 1);
   if (kind === 'player' || kind === 'office_player') return hero('down', 0, G.outfit);
-  if (kind === 'haku' && hakuImg) {
-    if (!hakuCache) {
-      const [c, x] = mk(Math.max(22, hakuImg.width), Math.max(36, hakuImg.height + 2));
-      x.imageSmoothingEnabled = false;
-      x.drawImage(hakuImg, Math.round((c.width - hakuImg.width) / 2), c.height - 2 - hakuImg.height);
-      hakuCache = c;
-    }
-    return hakuCache;
-  }
   if (!castReady) return blankNpc();
   return castFrame(castNameOf(kind), dir || (moving ? 'side' : 'idle'), fi);
 }
