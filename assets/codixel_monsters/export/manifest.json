@@ -1,0 +1,634 @@
+{
+ "facing": "right",
+ "notes": [
+  "Frame index = row * cols + column. ms is the full time of each frame.",
+  "anchor = the ground point between the feet; it is centered horizontally, so flipX needs no offset.",
+  "attack.move[i] = [dx, dy] from where the attack started, facing right (negate dx when flipped). The last frame is back at 0.",
+  "shadow: draw under the monster at anchor + offset; follow move dx only, never dy.",
+  "shot.from = spawn point of the bolt anchor relative to the monster anchor, facing right."
+ ],
+ "monsters": {
+  "skeleton": {
+   "name": "Xương khô lang thang",
+   "sheet": "mon_skeleton_sheet.png",
+   "cell": [
+    48,
+    35
+   ],
+   "cols": 10,
+   "anchor": [
+    24,
+    35
+   ],
+   "shadow": {
+    "file": "mon_skeleton_shadow.png",
+    "offset": [
+     0,
+     -1
+    ]
+   },
+   "rows": {
+    "idle": {
+     "row": 0,
+     "count": 8,
+     "ms": [
+      240,
+      170,
+      120,
+      90,
+      240,
+      170,
+      90,
+      130
+     ],
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "count": 8,
+     "ms": [
+      130,
+      130,
+      130,
+      130,
+      130,
+      130,
+      130,
+      130
+     ],
+     "loop": true,
+     "speed": 13
+    },
+    "attack": {
+     "row": 2,
+     "count": 10,
+     "ms": [
+      120,
+      110,
+      130,
+      260,
+      45,
+      80,
+      140,
+      130,
+      110,
+      100
+     ],
+     "loop": false,
+     "hit": [
+      4,
+      5
+     ],
+     "move": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "ghoul": {
+   "name": "Ma đói / Yêu gầy",
+   "sheet": "mon_ghoul_sheet.png",
+   "cell": [
+    48,
+    31
+   ],
+   "cols": 10,
+   "anchor": [
+    24,
+    31
+   ],
+   "shadow": {
+    "file": "mon_ghoul_shadow.png",
+    "offset": [
+     0,
+     -1
+    ]
+   },
+   "rows": {
+    "idle": {
+     "row": 0,
+     "count": 8,
+     "ms": [
+      240,
+      170,
+      120,
+      90,
+      240,
+      170,
+      90,
+      130
+     ],
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "count": 8,
+     "ms": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+     ],
+     "loop": true,
+     "speed": 10
+    },
+    "attack": {
+     "row": 2,
+     "count": 10,
+     "ms": [
+      120,
+      100,
+      130,
+      240,
+      80,
+      60,
+      150,
+      110,
+      110,
+      100
+     ],
+     "loop": false,
+     "hit": [
+      5
+     ],
+     "move": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       8,
+       -5
+      ],
+      [
+       13,
+       -2
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       10,
+       -2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "shaman": {
+   "name": "Thầy tế xương",
+   "sheet": "mon_shaman_sheet.png",
+   "cell": [
+    52,
+    50
+   ],
+   "cols": 10,
+   "anchor": [
+    26,
+    50
+   ],
+   "shadow": {
+    "file": "mon_shaman_shadow.png",
+    "offset": [
+     0,
+     -1
+    ]
+   },
+   "rows": {
+    "idle": {
+     "row": 0,
+     "count": 8,
+     "ms": [
+      240,
+      170,
+      120,
+      90,
+      240,
+      170,
+      90,
+      130
+     ],
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "count": 8,
+     "ms": [
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140,
+      140
+     ],
+     "loop": true,
+     "speed": 9
+    },
+    "attack": {
+     "row": 2,
+     "count": 10,
+     "ms": [
+      120,
+      130,
+      160,
+      320,
+      80,
+      90,
+      100,
+      110,
+      130,
+      100
+     ],
+     "loop": false,
+     "hit": [
+      4
+     ],
+     "move": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "shot": {
+    "frame": 4,
+    "from": [
+     23,
+     -31
+    ]
+   }
+  },
+  "hound": {
+   "name": "Chó săn xương",
+   "sheet": "mon_hound_sheet.png",
+   "cell": [
+    52,
+    29
+   ],
+   "cols": 11,
+   "anchor": [
+    26,
+    26
+   ],
+   "shadow": {
+    "file": "mon_hound_shadow.png",
+    "offset": [
+     0,
+     -1
+    ]
+   },
+   "rows": {
+    "idle": {
+     "row": 0,
+     "count": 8,
+     "ms": [
+      240,
+      170,
+      120,
+      90,
+      240,
+      170,
+      90,
+      130
+     ],
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "count": 8,
+     "ms": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+     ],
+     "loop": true,
+     "speed": 8
+    },
+    "attack": {
+     "row": 2,
+     "count": 11,
+     "ms": [
+      120,
+      100,
+      130,
+      240,
+      80,
+      80,
+      90,
+      170,
+      90,
+      80,
+      100
+     ],
+     "loop": false,
+     "hit": [
+      6
+     ],
+     "move": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       7,
+       -6
+      ],
+      [
+       13,
+       -6
+      ],
+      [
+       17,
+       -2
+      ],
+      [
+       18,
+       0
+      ],
+      [
+       10,
+       -4
+      ],
+      [
+       3,
+       -1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "ronin": {
+   "name": "Kiếm khách tà",
+   "sheet": "mon_ronin_sheet.png",
+   "cell": [
+    64,
+    42
+   ],
+   "cols": 11,
+   "anchor": [
+    32,
+    41
+   ],
+   "shadow": {
+    "file": "mon_ronin_shadow.png",
+    "offset": [
+     0,
+     -1
+    ]
+   },
+   "rows": {
+    "idle": {
+     "row": 0,
+     "count": 8,
+     "ms": [
+      240,
+      170,
+      120,
+      90,
+      240,
+      170,
+      90,
+      130
+     ],
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "count": 8,
+     "ms": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+     ],
+     "loop": true,
+     "speed": 19
+    },
+    "attack": {
+     "row": 2,
+     "count": 11,
+     "ms": [
+      120,
+      100,
+      150,
+      340,
+      55,
+      60,
+      170,
+      160,
+      90,
+      80,
+      100
+     ],
+     "loop": false,
+     "hit": [
+      5
+     ],
+     "move": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       9,
+       0
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       8,
+       -2
+      ],
+      [
+       3,
+       -1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "shot": {
+  "sheet": "mon_bolt_sheet.png",
+  "cell": [
+   34,
+   7
+  ],
+  "cols": 4,
+  "anchor": [
+   17,
+   3
+  ],
+  "fly": {
+   "frames": [
+    0,
+    1
+   ],
+   "ms": 90,
+   "loop": true
+  },
+  "vanish": {
+   "frames": [
+    2,
+    3
+   ],
+   "ms": 100,
+   "loop": false
+  },
+  "speed": 70
+ }
+}

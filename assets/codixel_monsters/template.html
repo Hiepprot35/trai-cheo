@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yêu quái xương — bản duyệt đòn đánh</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0d0b16; color: #d9ca97; font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; padding: 28px 16px 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; min-height: 100vh; }
+  h1 { font-size: 18px; letter-spacing: .04em; color: #f4e7b0; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .group { display: flex; border: 2px solid #3a3458; }
+  button { font: inherit; color: #a59fc4; background: #171328; border: 0; padding: 7px 14px; cursor: pointer; }
+  button + button { border-left: 2px solid #3a3458; }
+  button:hover { color: #f4e7b0; }
+  button[aria-pressed="true"] { background: #4a4068; color: #f4e7b0; }
+  button:focus-visible { outline: 2px solid #2fdccb; outline-offset: -4px; }
+  #wrap { width: 100%; max-width: 1600px; overflow-x: auto; }
+  #stagebox { margin: 0 auto; }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #names { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 10px; text-align: center; }
+  #names div { padding: 0 4px; }
+  #names b { display: block; font-weight: 600; color: #f4e7b0; }
+  #names span { color: #75718a; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>YÊU QUÁI XƯƠNG — bản duyệt đòn đánh</h1>
+<div class="bar">
+  <div class="group" id="anim">
+    <button data-v="idle" aria-pressed="true">Idle</button>
+    <button data-v="walk" aria-pressed="false">Walk / Lunge</button>
+    <button data-v="attack" aria-pressed="false">Attack</button>
+  </div>
+  <div class="group"><button id="slow" aria-pressed="false">Chậm ×0.25</button></div>
+  <div class="group"><button id="grid" aria-pressed="false">Lưới pixel</button></div>
+  <div class="group" id="bg"></div>
+</div>
+<div id="wrap"><div id="stagebox">
+  <canvas id="stage"></canvas>
+  <div id="names"></div>
+</div></div>
+
+<script>/*__PIXEL__*/</script>
+<script>/*__MONSTERS__*/</script>
+<script>/*__ATTACK__*/</script>
+<script>
+(() => {
+  const M = window.Monsters;
+  const $ = (s) => document.querySelector(s);
+  const stage = $("#stage"), ctx = stage.getContext("2d");
+  const state = { anim: "idle", bg: "cave", grid: false, slow: false };
+  const cache = {};
+  for (const m of M.LIST) cache[m.id] = { idle: M.frames(m, "idle"), walk: M.frames(m, "walk"), attack: M.attack.frames(m) };
+  const bgs = {};
+  const bgOf = () => {
+    const atk = state.anim === "attack", key = state.bg + (atk ? "+atk" : "");
+    return bgs[key] || (bgs[key] = atk ? M.attack.stageBg(state.bg) : M.background(state.bg));
+  };
+
+  const names = M.LIST.map((m, i) => {
+    const d = document.createElement("div");
+    d.innerHTML = `<b>${i + 1}. ${m.name}</b><span></span>`;
+    $("#names").appendChild(d);
+    return d;
+  });
+  for (const [id, b] of Object.entries(M.BG)) {
+    const btn = document.createElement("button");
+    btn.textContent = b.name;
+    btn.dataset.v = id;
+    btn.setAttribute("aria-pressed", id === state.bg);
+    $("#bg").appendChild(btn);
+  }
+  const radio = (box, key) => box.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    state[key] = btn.dataset.v;
+    for (const b of box.children) b.setAttribute("aria-pressed", b === btn);
+    if (key === "anim") clock = 0;
+    fit();
+  });
+  radio($("#anim"), "anim");
+  radio($("#bg"), "bg");
+  const toggle = (id) => $("#" + id).addEventListener("click", (e) => {
+    state[id] = !state[id];
+    e.currentTarget.setAttribute("aria-pressed", state[id]);
+    draw();
+  });
+  toggle("grid");
+  toggle("slow");
+
+  // sân khấu đòn đánh rộng hơn vì mỗi con cần chỗ để vung và lao tới
+  const off = document.createElement("canvas");
+  const octx = off.getContext("2d");
+  let scene, zoom = 1, clock = 0, last = null;
+
+  function fit() {
+    const atk = state.anim === "attack";
+    const width = atk ? M.attack.layout().width : M.SW;
+    const dpr = window.devicePixelRatio || 1;
+    zoom = Math.max(3, Math.floor(($("#wrap").clientWidth * dpr) / width));
+    zoom = Math.min(zoom, Math.floor(8 * dpr));
+    off.width = width;
+    off.height = M.SH;
+    scene = new window.P.Buf(width, M.SH);
+    stage.width = width * zoom;
+    stage.height = M.SH * zoom;
+    stage.style.width = $("#stagebox").style.width = stage.width / dpr + "px";
+    const cells = atk ? M.attack.layout().cells : M.LIST.map(() => ({ w: 1 }));
+    $("#names").style.gridTemplateColumns = cells.map((c) => `minmax(0, ${c.w}fr)`).join(" ");
+    M.LIST.forEach((m, i) => (names[i].lastChild.textContent = atk ? M.attack.ATK[m.id].title : `${m.w}×${m.h} px`));
+    draw();
+  }
+
+  function frameAt(set, t) {
+    let left = t % set.ms.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < set.ms.length; i++) if ((left -= set.ms[i]) < 0) return i;
+    return 0;
+  }
+
+  function draw() {
+    scene.px.set(bgOf().px);
+    M.LIST.forEach((m, i) => {
+      const set = cache[m.id][state.anim];
+      if (state.anim === "attack") {
+        const f = M.attack.frameAt(i, clock);
+        M.attack.place(scene, i, set.bufs[f], f);
+      } else M.place(scene, m, i, set.bufs[frameAt(set, clock + i * 230)]);
+    });
+    octx.putImageData(new ImageData(new Uint8ClampedArray(scene.px.buffer), off.width, off.height), 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(off, 0, 0, stage.width, stage.height);
+    if (state.grid) {
+      ctx.fillStyle = "rgba(190,180,240,0.16)";
+      for (let x = 1; x < off.width; x++) ctx.fillRect(x * zoom, 0, 1, stage.height);
+      for (let y = 1; y < off.height; y++) ctx.fillRect(0, y * zoom, stage.width, 1);
+    }
+  }
+
+  window.addEventListener("resize", fit);
+  fit();
+  (function loop(t) {
+    if (t) {
+      // đồng hồ riêng để xem chậm mà không nhảy khung
+      if (last !== null) clock += Math.min(t - last, 100) * (state.slow ? 0.25 : 1);
+      last = t;
+      draw();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
