@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phố cổ Nhật Bản · bản thiết kế màn chơi</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17131f; color: #ded2b6; font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; }
+  h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  h1 small { color: #8b8684; font-weight: 400; margin-left: 8px; }
+  #stage { position: relative; line-height: 0; box-shadow: 0 0 0 1px #363450, 0 8px 32px #0008; }
+  #view { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; background: repeating-conic-gradient(#2a2636 0% 25%, #322e40 0% 50%) 0 0 / 16px 16px; }
+  #grid { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: stretch; max-width: 1280px; }
+  .layer { display: flex; border: 1px solid #363450; border-radius: 6px; overflow: hidden; background: #211f30; }
+  .layer label { display: flex; align-items: center; gap: 6px; padding: 5px 10px; cursor: pointer; }
+  .layer small { color: #8b8684; }
+  button, .chip { font: inherit; color: inherit; background: #2c2940; border: 1px solid #363450; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  .layer button { border: 0; border-left: 1px solid #363450; border-radius: 0; font-size: 12px; }
+  button:hover, .chip:hover { background: #39354f; }
+  .chip { display: flex; gap: 6px; align-items: center; }
+  input { accent-color: #c3402a; }
+  #info { color: #aba592; font-variant-numeric: tabular-nums; min-height: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Phố cổ Nhật Bản<small id="size"></small></h1>
+<div id="stage"><canvas id="view" aria-label="Màn chơi phố cổ Nhật Bản"></canvas><canvas id="grid"></canvas></div>
+<div class="row" id="layers"></div>
+<div class="row">
+  <button id="all" type="button">Hiện tất cả</button>
+  <label class="chip"><input type="checkbox" id="g16"> Lưới 16×16</label>
+  <label class="chip"><input type="checkbox" id="g32"> Lưới 32×32</label>
+  <button id="pause" type="button">Tạm dừng</button>
+  <button id="save" type="button">Lưu PNG các layer đang bật</button>
+</div>
+<div id="info">Rê chuột lên màn chơi để xem toạ độ ô.</div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

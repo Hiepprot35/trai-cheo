@@ -748,3 +748,12 @@ export function queenCrownSprite() {
   R(g, '#9c650c', 2, 10, 13, 1); // bóng viền đáy
   return outline(c, '#3a1f10');
 }
+
+export const yepPins = () => [
+  { x: 294, y: 204, label: 'Thi King & Queen', color: '#d97706' },
+  { x: 352, y: 204, label: 'Sân khấu nâng ly', color: '#dc2626' },
+  { x: 132, y: 374, label: 'Quầy Lì Xì Tết', color: '#e11d48' },
+  { x: 572, y: 374, label: 'Bốc thăm may mắn', color: '#7c3aed' },
+  { x: 352, y: 406, label: 'Buffet Tết', color: '#b45309' },
+  { x: 352, y: 500, label: 'Về Văn phòng', color: '#2563eb' },
+];

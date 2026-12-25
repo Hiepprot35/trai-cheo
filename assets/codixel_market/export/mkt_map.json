@@ -1,0 +1,3188 @@
+{
+ "size": [
+  320,
+  240
+ ],
+ "tile": 16,
+ "note": "x,y = giữa đáy ảnh (origin 0.5,1). NPC: origin (0.5, 25/26), (x,y) = chân; dir sang trái thì setFlipX. idle: hạ nửa trên 1 px khi sin(2πt/period+phase) < -0.25.",
+ "ground": "mkt_ground",
+ "npcOrigin": [
+  0.5,
+  0.9615384615384616
+ ],
+ "npcShadow": {
+  "key": "mkt_shadow_npc",
+  "dx": 1,
+  "dy": 2
+ },
+ "images": {
+  "mkt_ground": {
+   "file": "tilesets/mkt_ground.webp",
+   "w": 320,
+   "h": 240
+  },
+  "mkt_shadow_north_edge": {
+   "file": "shadows/mkt_shadow_north_edge.webp",
+   "w": 320,
+   "h": 7
+  },
+  "mkt_shadow_produce_counter": {
+   "file": "shadows/mkt_shadow_produce_counter.webp",
+   "w": 88,
+   "h": 19
+  },
+  "mkt_shadow_fish_counter": {
+   "file": "shadows/mkt_shadow_fish_counter.webp",
+   "w": 88,
+   "h": 21
+  },
+  "mkt_shadow_pumpkin_crate": {
+   "file": "shadows/mkt_shadow_pumpkin_crate.webp",
+   "w": 28,
+   "h": 9
+  },
+  "mkt_shadow_carrot_crate": {
+   "file": "shadows/mkt_shadow_carrot_crate.webp",
+   "w": 24,
+   "h": 7
+  },
+  "mkt_shadow_seed_sack_a": {
+   "file": "shadows/mkt_shadow_seed_sack_a.webp",
+   "w": 18,
+   "h": 5
+  },
+  "mkt_shadow_pumpkin_loose": {
+   "file": "shadows/mkt_shadow_pumpkin_loose.webp",
+   "w": 14,
+   "h": 5
+  },
+  "mkt_shadow_herb_basket_a": {
+   "file": "shadows/mkt_shadow_herb_basket_a.webp",
+   "w": 20,
+   "h": 7
+  },
+  "mkt_shadow_vase_blue": {
+   "file": "shadows/mkt_shadow_vase_blue.webp",
+   "w": 16,
+   "h": 5
+  },
+  "mkt_shadow_fountain_basin": {
+   "file": "shadows/mkt_shadow_fountain_basin.webp",
+   "w": 68,
+   "h": 22
+  },
+  "mkt_shadow_notice_board": {
+   "file": "shadows/mkt_shadow_notice_board.webp",
+   "w": 38,
+   "h": 7
+  },
+  "mkt_shadow_crate_side_r": {
+   "file": "shadows/mkt_shadow_crate_side_r.webp",
+   "w": 20,
+   "h": 7
+  },
+  "mkt_shadow_handcart": {
+   "file": "shadows/mkt_shadow_handcart.webp",
+   "w": 50,
+   "h": 13
+  },
+  "mkt_shadow_gate_pole_0": {
+   "file": "shadows/mkt_shadow_gate_pole_0.webp",
+   "w": 14,
+   "h": 5
+  },
+  "mkt_north_edge": {
+   "file": "stalls/mkt_north_edge.webp",
+   "w": 320,
+   "h": 28
+  },
+  "mkt_bunting_north_a": {
+   "file": "props/mkt_bunting_north_a.webp",
+   "w": 114,
+   "h": 19,
+   "frames": 48,
+   "cols": 17
+  },
+  "mkt_bunting_north_b": {
+   "file": "props/mkt_bunting_north_b.webp",
+   "w": 106,
+   "h": 19,
+   "frames": 48,
+   "cols": 19
+  },
+  "mkt_bunting_north_c": {
+   "file": "props/mkt_bunting_north_c.webp",
+   "w": 114,
+   "h": 19,
+   "frames": 48,
+   "cols": 17
+  },
+  "mkt_bakery_back": {
+   "file": "stalls/mkt_bakery_back.webp",
+   "w": 76,
+   "h": 34
+  },
+  "mkt_bread_sign": {
+   "file": "props/mkt_bread_sign.webp",
+   "w": 20,
+   "h": 16
+  },
+  "mkt_produce_back": {
+   "file": "stalls/mkt_produce_back.webp",
+   "w": 76,
+   "h": 34
+  },
+  "mkt_garlic": {
+   "file": "props/mkt_garlic.webp",
+   "w": 8,
+   "h": 14
+  },
+  "mkt_chili": {
+   "file": "props/mkt_chili.webp",
+   "w": 8,
+   "h": 14
+  },
+  "mkt_fish_back": {
+   "file": "stalls/mkt_fish_back.webp",
+   "w": 76,
+   "h": 34
+  },
+  "mkt_hung_fish_a": {
+   "file": "props/mkt_hung_fish_a.webp",
+   "w": 10,
+   "h": 16
+  },
+  "mkt_barrel_top_l": {
+   "file": "props/mkt_barrel_top_l.webp",
+   "w": 18,
+   "h": 23
+  },
+  "mkt_bakery_counter": {
+   "file": "stalls/mkt_bakery_counter.webp",
+   "w": 100,
+   "h": 57
+  },
+  "mkt_jam_jars": {
+   "file": "props/mkt_jam_jars.webp",
+   "w": 22,
+   "h": 9
+  },
+  "mkt_bread_pile": {
+   "file": "props/mkt_bread_pile.webp",
+   "w": 22,
+   "h": 12
+  },
+  "mkt_baguettes": {
+   "file": "props/mkt_baguettes.webp",
+   "w": 12,
+   "h": 15
+  },
+  "mkt_cups": {
+   "file": "props/mkt_cups.webp",
+   "w": 18,
+   "h": 7
+  },
+  "mkt_kettle": {
+   "file": "props/mkt_kettle.webp",
+   "w": 16,
+   "h": 17
+  },
+  "mkt_bakery_canopy": {
+   "file": "stalls/mkt_bakery_canopy.webp",
+   "w": 84,
+   "h": 20
+  },
+  "mkt_bakery_valance": {
+   "file": "stalls/mkt_bakery_valance.webp",
+   "w": 84,
+   "h": 9,
+   "frames": 16,
+   "cols": 16
+  },
+  "mkt_steam_kettle": {
+   "file": "fx/mkt_steam_kettle.webp",
+   "w": 10,
+   "h": 12,
+   "frames": 48,
+   "cols": 48
+  },
+  "mkt_steam_cup_a": {
+   "file": "fx/mkt_steam_cup_a.webp",
+   "w": 8,
+   "h": 9,
+   "frames": 48,
+   "cols": 48
+  },
+  "mkt_steam_cup_b": {
+   "file": "fx/mkt_steam_cup_b.webp",
+   "w": 8,
+   "h": 9,
+   "frames": 48,
+   "cols": 48
+  },
+  "mkt_produce_counter": {
+   "file": "stalls/mkt_produce_counter.webp",
+   "w": 76,
+   "h": 48
+  },
+  "mkt_tomato_crate": {
+   "file": "props/mkt_tomato_crate.webp",
+   "w": 24,
+   "h": 17
+  },
+  "mkt_cabbage_crate": {
+   "file": "props/mkt_cabbage_crate.webp",
+   "w": 22,
+   "h": 18
+  },
+  "mkt_produce_canopy": {
+   "file": "stalls/mkt_produce_canopy.webp",
+   "w": 84,
+   "h": 17
+  },
+  "mkt_produce_valance": {
+   "file": "stalls/mkt_produce_valance.webp",
+   "w": 84,
+   "h": 9,
+   "frames": 16,
+   "cols": 16
+  },
+  "mkt_fish_counter": {
+   "file": "stalls/mkt_fish_counter.webp",
+   "w": 76,
+   "h": 48
+  },
+  "mkt_ice_tray_l": {
+   "file": "props/mkt_ice_tray_l.webp",
+   "w": 32,
+   "h": 15
+  },
+  "mkt_fish_canopy": {
+   "file": "stalls/mkt_fish_canopy.webp",
+   "w": 84,
+   "h": 17
+  },
+  "mkt_fish_valance": {
+   "file": "stalls/mkt_fish_valance.webp",
+   "w": 84,
+   "h": 9,
+   "frames": 16,
+   "cols": 16
+  },
+  "mkt_flour_sack": {
+   "file": "props/mkt_flour_sack.webp",
+   "w": 14,
+   "h": 18
+  },
+  "mkt_carrot_crate": {
+   "file": "props/mkt_carrot_crate.webp",
+   "w": 20,
+   "h": 18
+  },
+  "mkt_seed_sack_a": {
+   "file": "props/mkt_seed_sack_a.webp",
+   "w": 14,
+   "h": 18
+  },
+  "mkt_pumpkin_crate": {
+   "file": "props/mkt_pumpkin_crate.webp",
+   "w": 26,
+   "h": 17
+  },
+  "mkt_chalk_sign": {
+   "file": "props/mkt_chalk_sign.webp",
+   "w": 16,
+   "h": 21
+  },
+  "mkt_pumpkin_loose": {
+   "file": "props/mkt_pumpkin_loose.webp",
+   "w": 12,
+   "h": 9
+  },
+  "mkt_fish_bucket": {
+   "file": "props/mkt_fish_bucket.webp",
+   "w": 16,
+   "h": 20
+  },
+  "mkt_crab_tub": {
+   "file": "props/mkt_crab_tub.webp",
+   "w": 20,
+   "h": 16
+  },
+  "mkt_shrimp_box": {
+   "file": "props/mkt_shrimp_box.webp",
+   "w": 20,
+   "h": 16
+  },
+  "mkt_lights_top_l": {
+   "file": "props/mkt_lights_top_l.webp",
+   "w": 28,
+   "h": 18,
+   "frames": 9,
+   "cols": 9
+  },
+  "mkt_lights_top_r": {
+   "file": "props/mkt_lights_top_r.webp",
+   "w": 28,
+   "h": 20,
+   "frames": 9,
+   "cols": 9
+  },
+  "mkt_glow": {
+   "file": "fx/mkt_glow.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 27,
+   "cols": 27
+  },
+  "mkt_glow_1": {
+   "file": "fx/mkt_glow_1.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 38,
+   "cols": 38
+  },
+  "mkt_glow_2": {
+   "file": "fx/mkt_glow_2.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 32,
+   "cols": 32
+  },
+  "mkt_glow_3": {
+   "file": "fx/mkt_glow_3.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 30,
+   "cols": 30
+  },
+  "mkt_glow_4": {
+   "file": "fx/mkt_glow_4.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 42,
+   "cols": 42
+  },
+  "mkt_glow_5": {
+   "file": "fx/mkt_glow_5.webp",
+   "w": 10,
+   "h": 11,
+   "frames": 28,
+   "cols": 28
+  },
+  "mkt_fountain_basin": {
+   "file": "stalls/mkt_fountain_basin.webp",
+   "w": 64,
+   "h": 38
+  },
+  "mkt_fountain_pillar": {
+   "file": "stalls/mkt_fountain_pillar.webp",
+   "w": 30,
+   "h": 34
+  },
+  "mkt_water_fx": {
+   "file": "fx/mkt_water_fx.webp",
+   "w": 48,
+   "h": 47,
+   "frames": 166,
+   "cols": 42
+  },
+  "mkt_crate_side_r": {
+   "file": "props/mkt_crate_side_r.webp",
+   "w": 20,
+   "h": 18
+  },
+  "mkt_flower_back": {
+   "file": "stalls/mkt_flower_back.webp",
+   "w": 76,
+   "h": 34
+  },
+  "mkt_dry_herbs_a": {
+   "file": "props/mkt_dry_herbs_a.webp",
+   "w": 10,
+   "h": 11
+  },
+  "mkt_craft_back": {
+   "file": "stalls/mkt_craft_back.webp",
+   "w": 76,
+   "h": 34
+  },
+  "mkt_hung_pot": {
+   "file": "props/mkt_hung_pot.webp",
+   "w": 12,
+   "h": 16
+  },
+  "mkt_flower_counter": {
+   "file": "stalls/mkt_flower_counter.webp",
+   "w": 76,
+   "h": 48
+  },
+  "mkt_pot_tulip": {
+   "file": "props/mkt_pot_tulip.webp",
+   "w": 12,
+   "h": 13
+  },
+  "mkt_pot_rose": {
+   "file": "props/mkt_pot_rose.webp",
+   "w": 12,
+   "h": 12
+  },
+  "mkt_pot_lavender": {
+   "file": "props/mkt_pot_lavender.webp",
+   "w": 12,
+   "h": 13
+  },
+  "mkt_pot_daisy": {
+   "file": "props/mkt_pot_daisy.webp",
+   "w": 12,
+   "h": 13
+  },
+  "mkt_flower_canopy": {
+   "file": "stalls/mkt_flower_canopy.webp",
+   "w": 84,
+   "h": 17
+  },
+  "mkt_flower_valance": {
+   "file": "stalls/mkt_flower_valance.webp",
+   "w": 84,
+   "h": 10,
+   "frames": 16,
+   "cols": 16
+  },
+  "mkt_craft_counter": {
+   "file": "stalls/mkt_craft_counter.webp",
+   "w": 76,
+   "h": 48
+  },
+  "mkt_bolt_red": {
+   "file": "props/mkt_bolt_red.webp",
+   "w": 20,
+   "h": 8
+  },
+  "mkt_bolt_yellow": {
+   "file": "props/mkt_bolt_yellow.webp",
+   "w": 20,
+   "h": 8
+  },
+  "mkt_bolt_blue": {
+   "file": "props/mkt_bolt_blue.webp",
+   "w": 20,
+   "h": 8
+  },
+  "mkt_bolt_green": {
+   "file": "props/mkt_bolt_green.webp",
+   "w": 20,
+   "h": 8
+  },
+  "mkt_craft_canopy": {
+   "file": "stalls/mkt_craft_canopy.webp",
+   "w": 84,
+   "h": 25
+  },
+  "mkt_craft_pennant": {
+   "file": "stalls/mkt_craft_pennant.webp",
+   "w": 14,
+   "h": 15
+  },
+  "mkt_craft_valance": {
+   "file": "stalls/mkt_craft_valance.webp",
+   "w": 84,
+   "h": 10,
+   "frames": 16,
+   "cols": 16
+  },
+  "mkt_lantern_a": {
+   "file": "props/mkt_lantern_a.webp",
+   "w": 12,
+   "h": 18
+  },
+  "mkt_lantern_b": {
+   "file": "props/mkt_lantern_b.webp",
+   "w": 12,
+   "h": 18
+  },
+  "mkt_lantern_glow": {
+   "file": "fx/mkt_lantern_glow.webp",
+   "w": 20,
+   "h": 19,
+   "frames": 20,
+   "cols": 20
+  },
+  "mkt_lantern_glow_1": {
+   "file": "fx/mkt_lantern_glow_1.webp",
+   "w": 20,
+   "h": 19,
+   "frames": 17,
+   "cols": 17
+  },
+  "mkt_rug": {
+   "file": "props/mkt_rug.webp",
+   "w": 38,
+   "h": 14
+  },
+  "mkt_vase_clay": {
+   "file": "props/mkt_vase_clay.webp",
+   "w": 12,
+   "h": 13
+  },
+  "mkt_carpet_roll_b": {
+   "file": "props/mkt_carpet_roll_b.webp",
+   "w": 10,
+   "h": 27
+  },
+  "mkt_pot_sunflower": {
+   "file": "props/mkt_pot_sunflower.webp",
+   "w": 14,
+   "h": 14
+  },
+  "mkt_herb_basket_b": {
+   "file": "props/mkt_herb_basket_b.webp",
+   "w": 16,
+   "h": 14
+  },
+  "mkt_craft_vase_b": {
+   "file": "props/mkt_craft_vase_b.webp",
+   "w": 12,
+   "h": 12
+  },
+  "mkt_herb_basket_a": {
+   "file": "props/mkt_herb_basket_a.webp",
+   "w": 16,
+   "h": 14
+  },
+  "mkt_vase_blue": {
+   "file": "props/mkt_vase_blue.webp",
+   "w": 12,
+   "h": 16
+  },
+  "mkt_smoke_pipe": {
+   "file": "fx/mkt_smoke_pipe.webp",
+   "w": 14,
+   "h": 27,
+   "frames": 48,
+   "cols": 48
+  },
+  "mkt_carpet_roll_a": {
+   "file": "props/mkt_carpet_roll_a.webp",
+   "w": 10,
+   "h": 27
+  },
+  "mkt_craft_vase": {
+   "file": "props/mkt_craft_vase.webp",
+   "w": 12,
+   "h": 14
+  },
+  "mkt_gate_pole_0": {
+   "file": "stalls/mkt_gate_pole_0.webp",
+   "w": 10,
+   "h": 42
+  },
+  "mkt_gate_arm_0": {
+   "file": "props/mkt_gate_arm_0.webp",
+   "w": 8,
+   "h": 2
+  },
+  "mkt_handcart": {
+   "file": "props/mkt_handcart.webp",
+   "w": 50,
+   "h": 32
+  },
+  "mkt_crate_low": {
+   "file": "props/mkt_crate_low.webp",
+   "w": 20,
+   "h": 18
+  },
+  "mkt_notice_board": {
+   "file": "stalls/mkt_notice_board.webp",
+   "w": 42,
+   "h": 35
+  },
+  "mkt_bunting_gate": {
+   "file": "props/mkt_bunting_gate.webp",
+   "w": 78,
+   "h": 17,
+   "frames": 48,
+   "cols": 26
+  },
+  "mkt_lantern_glow_2": {
+   "file": "fx/mkt_lantern_glow_2.webp",
+   "w": 20,
+   "h": 19,
+   "frames": 22,
+   "cols": 22
+  },
+  "mkt_lantern_glow_3": {
+   "file": "fx/mkt_lantern_glow_3.webp",
+   "w": 20,
+   "h": 19,
+   "frames": 19,
+   "cols": 19
+  },
+  "mkt_npc_farmer": {
+   "file": "npc/mkt_npc_farmer.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_baker": {
+   "file": "npc/mkt_npc_baker.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_fishmonger": {
+   "file": "npc/mkt_npc_fishmonger.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_florist": {
+   "file": "npc/mkt_npc_florist.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_weaver": {
+   "file": "npc/mkt_npc_weaver.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_lady": {
+   "file": "npc/mkt_npc_lady.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_traveller": {
+   "file": "npc/mkt_npc_traveller.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_stroller": {
+   "file": "npc/mkt_npc_stroller.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_npc_girl": {
+   "file": "npc/mkt_npc_girl.webp",
+   "w": 16,
+   "h": 26,
+   "frames": 6,
+   "cols": 6
+  },
+  "mkt_shadow_npc": {
+   "file": "shadows/mkt_shadow_npc.webp",
+   "w": 14,
+   "h": 4
+  }
+ },
+ "objects": [
+  {
+   "name": "shadow_north_edge",
+   "key": "mkt_shadow_north_edge",
+   "layer": "stalls",
+   "x": 160,
+   "y": 33,
+   "depth": 1
+  },
+  {
+   "name": "shadow_produce_counter",
+   "key": "mkt_shadow_produce_counter",
+   "layer": "stalls",
+   "x": 60,
+   "y": 95,
+   "depth": 1
+  },
+  {
+   "name": "shadow_bakery_counter",
+   "key": "mkt_shadow_produce_counter",
+   "layer": "stalls",
+   "x": 164,
+   "y": 91,
+   "depth": 1
+  },
+  {
+   "name": "shadow_fish_counter",
+   "key": "mkt_shadow_fish_counter",
+   "layer": "stalls",
+   "x": 270,
+   "y": 99,
+   "depth": 1
+  },
+  {
+   "name": "shadow_flower_counter",
+   "key": "mkt_shadow_produce_counter",
+   "layer": "stalls",
+   "x": 60,
+   "y": 199,
+   "depth": 1
+  },
+  {
+   "name": "shadow_craft_counter",
+   "key": "mkt_shadow_produce_counter",
+   "layer": "stalls",
+   "x": 272,
+   "y": 201,
+   "depth": 1
+  },
+  {
+   "name": "shadow_pumpkin_crate",
+   "key": "mkt_shadow_pumpkin_crate",
+   "layer": "props",
+   "x": 29,
+   "y": 99,
+   "depth": 1
+  },
+  {
+   "name": "shadow_carrot_crate",
+   "key": "mkt_shadow_carrot_crate",
+   "layer": "props",
+   "x": 78,
+   "y": 97,
+   "depth": 1
+  },
+  {
+   "name": "shadow_seed_sack_a",
+   "key": "mkt_shadow_seed_sack_a",
+   "layer": "props",
+   "x": 11,
+   "y": 96,
+   "depth": 1
+  },
+  {
+   "name": "shadow_pumpkin_loose",
+   "key": "mkt_shadow_pumpkin_loose",
+   "layer": "props",
+   "x": 48,
+   "y": 99,
+   "depth": 1
+  },
+  {
+   "name": "shadow_chalk_sign",
+   "key": "mkt_shadow_seed_sack_a",
+   "layer": "props",
+   "x": 114,
+   "y": 97,
+   "depth": 1
+  },
+  {
+   "name": "shadow_flour_sack",
+   "key": "mkt_shadow_seed_sack_a",
+   "layer": "props",
+   "x": 204,
+   "y": 94,
+   "depth": 1
+  },
+  {
+   "name": "shadow_fish_bucket",
+   "key": "mkt_shadow_seed_sack_a",
+   "layer": "props",
+   "x": 235,
+   "y": 100,
+   "depth": 1
+  },
+  {
+   "name": "shadow_crab_tub",
+   "key": "mkt_shadow_carrot_crate",
+   "layer": "props",
+   "x": 293,
+   "y": 101,
+   "depth": 1
+  },
+  {
+   "name": "shadow_shrimp_box",
+   "key": "mkt_shadow_carrot_crate",
+   "layer": "props",
+   "x": 255,
+   "y": 102,
+   "depth": 1
+  },
+  {
+   "name": "shadow_pot_sunflower",
+   "key": "mkt_shadow_seed_sack_a",
+   "layer": "props",
+   "x": 23,
+   "y": 201,
+   "depth": 1
+  },
+  {
+   "name": "shadow_herb_basket_a",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 39,
+   "y": 203,
+   "depth": 1
+  },
+  {
+   "name": "shadow_herb_basket_b",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 74,
+   "y": 202,
+   "depth": 1
+  },
+  {
+   "name": "shadow_vase_blue",
+   "key": "mkt_shadow_vase_blue",
+   "layer": "props",
+   "x": 87,
+   "y": 202,
+   "depth": 1
+  },
+  {
+   "name": "shadow_vase_clay",
+   "key": "mkt_shadow_pumpkin_loose",
+   "layer": "props",
+   "x": 96,
+   "y": 199,
+   "depth": 1
+  },
+  {
+   "name": "shadow_carpet_roll_a",
+   "key": "mkt_shadow_pumpkin_loose",
+   "layer": "props",
+   "x": 301,
+   "y": 203,
+   "depth": 1
+  },
+  {
+   "name": "shadow_carpet_roll_b",
+   "key": "mkt_shadow_pumpkin_loose",
+   "layer": "props",
+   "x": 308,
+   "y": 200,
+   "depth": 1
+  },
+  {
+   "name": "shadow_craft_vase",
+   "key": "mkt_shadow_vase_blue",
+   "layer": "props",
+   "x": 231,
+   "y": 204,
+   "depth": 1
+  },
+  {
+   "name": "shadow_craft_vase_b",
+   "key": "mkt_shadow_pumpkin_loose",
+   "layer": "props",
+   "x": 221,
+   "y": 201,
+   "depth": 1
+  },
+  {
+   "name": "shadow_fountain_basin",
+   "key": "mkt_shadow_fountain_basin",
+   "layer": "stalls",
+   "x": 165,
+   "y": 188,
+   "depth": 1
+  },
+  {
+   "name": "shadow_notice_board",
+   "key": "mkt_shadow_notice_board",
+   "layer": "stalls",
+   "x": 37,
+   "y": 240,
+   "depth": 1
+  },
+  {
+   "name": "shadow_barrel_top_l",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 103,
+   "y": 80,
+   "depth": 1
+  },
+  {
+   "name": "shadow_barrel_top_r",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 215,
+   "y": 83,
+   "depth": 1
+  },
+  {
+   "name": "shadow_barrel_side_l",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 14,
+   "y": 181,
+   "depth": 1
+  },
+  {
+   "name": "shadow_barrel_low_a",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 88,
+   "y": 235,
+   "depth": 1
+  },
+  {
+   "name": "shadow_barrel_low_b",
+   "key": "mkt_shadow_herb_basket_a",
+   "layer": "props",
+   "x": 103,
+   "y": 239,
+   "depth": 1
+  },
+  {
+   "name": "shadow_crate_low",
+   "key": "mkt_shadow_carrot_crate",
+   "layer": "props",
+   "x": 216,
+   "y": 240,
+   "depth": 1
+  },
+  {
+   "name": "shadow_crate_side_r",
+   "key": "mkt_shadow_crate_side_r",
+   "layer": "props",
+   "x": 310,
+   "y": 174,
+   "depth": 1
+  },
+  {
+   "name": "shadow_handcart",
+   "key": "mkt_shadow_handcart",
+   "layer": "props",
+   "x": 281,
+   "y": 240,
+   "depth": 1
+  },
+  {
+   "name": "shadow_gate_pole_0",
+   "key": "mkt_shadow_gate_pole_0",
+   "layer": "stalls",
+   "x": 124,
+   "y": 235,
+   "depth": 1
+  },
+  {
+   "name": "shadow_gate_pole_1",
+   "key": "mkt_shadow_gate_pole_0",
+   "layer": "stalls",
+   "x": 200,
+   "y": 235,
+   "depth": 1
+  },
+  {
+   "name": "north_edge",
+   "key": "mkt_north_edge",
+   "layer": "stalls",
+   "x": 160,
+   "y": 28,
+   "depth": 20
+  },
+  {
+   "name": "bunting_north_a",
+   "key": "mkt_bunting_north_a",
+   "layer": "props",
+   "x": 53,
+   "y": 27,
+   "depth": 27,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "bunting_north_b",
+   "key": "mkt_bunting_north_b",
+   "layer": "props",
+   "x": 161,
+   "y": 28,
+   "depth": 27,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "bunting_north_c",
+   "key": "mkt_bunting_north_c",
+   "layer": "props",
+   "x": 269,
+   "y": 27,
+   "depth": 27,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "bakery_back",
+   "key": "mkt_bakery_back",
+   "layer": "stalls",
+   "x": 158,
+   "y": 68,
+   "depth": 66
+  },
+  {
+   "name": "bread_sign",
+   "key": "mkt_bread_sign",
+   "layer": "props",
+   "x": 134,
+   "y": 57,
+   "depth": 67
+  },
+  {
+   "name": "produce_back",
+   "key": "mkt_produce_back",
+   "layer": "stalls",
+   "x": 54,
+   "y": 72,
+   "depth": 70
+  },
+  {
+   "name": "garlic",
+   "key": "mkt_garlic",
+   "layer": "props",
+   "x": 29,
+   "y": 59,
+   "depth": 71
+  },
+  {
+   "name": "chili",
+   "key": "mkt_chili",
+   "layer": "props",
+   "x": 81,
+   "y": 59,
+   "depth": 71
+  },
+  {
+   "name": "garlic_b",
+   "key": "mkt_garlic",
+   "layer": "props",
+   "x": 71,
+   "y": 59,
+   "depth": 71
+  },
+  {
+   "name": "fish_back",
+   "key": "mkt_fish_back",
+   "layer": "stalls",
+   "x": 264,
+   "y": 75,
+   "depth": 73
+  },
+  {
+   "name": "hung_fish_a",
+   "key": "mkt_hung_fish_a",
+   "layer": "props",
+   "x": 243,
+   "y": 62,
+   "depth": 74
+  },
+  {
+   "name": "hung_fish_b",
+   "key": "mkt_hung_fish_a",
+   "layer": "props",
+   "x": 288,
+   "y": 62,
+   "depth": 74
+  },
+  {
+   "name": "barrel_top_l",
+   "key": "mkt_barrel_top_l",
+   "layer": "props",
+   "x": 101,
+   "y": 78,
+   "depth": 77
+  },
+  {
+   "name": "barrel_top_r",
+   "key": "mkt_barrel_top_l",
+   "layer": "props",
+   "x": 213,
+   "y": 81,
+   "depth": 80
+  },
+  {
+   "name": "bakery_counter",
+   "key": "mkt_bakery_counter",
+   "layer": "stalls",
+   "x": 159,
+   "y": 85,
+   "depth": 82
+  },
+  {
+   "name": "jam_jars",
+   "key": "mkt_jam_jars",
+   "layer": "props",
+   "x": 172,
+   "y": 68,
+   "depth": 82.01
+  },
+  {
+   "name": "bread_pile",
+   "key": "mkt_bread_pile",
+   "layer": "props",
+   "x": 132,
+   "y": 70,
+   "depth": 82.01
+  },
+  {
+   "name": "baguettes",
+   "key": "mkt_baguettes",
+   "layer": "props",
+   "x": 147,
+   "y": 69,
+   "depth": 82.01
+  },
+  {
+   "name": "cups",
+   "key": "mkt_cups",
+   "layer": "props",
+   "x": 170,
+   "y": 72,
+   "depth": 82.01
+  },
+  {
+   "name": "kettle",
+   "key": "mkt_kettle",
+   "layer": "props",
+   "x": 189,
+   "y": 69,
+   "depth": 82.01
+  },
+  {
+   "name": "bakery_canopy",
+   "key": "mkt_bakery_canopy",
+   "layer": "stalls",
+   "x": 158,
+   "y": 38,
+   "depth": 82.6
+  },
+  {
+   "name": "bakery_valance",
+   "key": "mkt_bakery_valance",
+   "layer": "stalls",
+   "x": 158,
+   "y": 45,
+   "depth": 82.7,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "steam_kettle",
+   "key": "mkt_steam_kettle",
+   "layer": "fx",
+   "x": 186,
+   "y": 57,
+   "depth": 82.95,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "steam_cup_a",
+   "key": "mkt_steam_cup_a",
+   "layer": "fx",
+   "x": 168,
+   "y": 66,
+   "depth": 82.95,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "steam_cup_b",
+   "key": "mkt_steam_cup_b",
+   "layer": "fx",
+   "x": 177,
+   "y": 66,
+   "depth": 82.95,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "produce_counter",
+   "key": "mkt_produce_counter",
+   "layer": "stalls",
+   "x": 54,
+   "y": 87,
+   "depth": 86
+  },
+  {
+   "name": "tomato_crate",
+   "key": "mkt_tomato_crate",
+   "layer": "props",
+   "x": 30,
+   "y": 76,
+   "depth": 86.01
+  },
+  {
+   "name": "cabbage_crate",
+   "key": "mkt_cabbage_crate",
+   "layer": "props",
+   "x": 78,
+   "y": 76,
+   "depth": 86.01
+  },
+  {
+   "name": "produce_canopy",
+   "key": "mkt_produce_canopy",
+   "layer": "stalls",
+   "x": 54,
+   "y": 42,
+   "depth": 86.6
+  },
+  {
+   "name": "produce_valance",
+   "key": "mkt_produce_valance",
+   "layer": "stalls",
+   "x": 54,
+   "y": 49,
+   "depth": 86.7,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "fish_counter",
+   "key": "mkt_fish_counter",
+   "layer": "stalls",
+   "x": 264,
+   "y": 90,
+   "depth": 89
+  },
+  {
+   "name": "ice_tray_l",
+   "key": "mkt_ice_tray_l",
+   "layer": "props",
+   "x": 243,
+   "y": 78,
+   "depth": 89.01
+  },
+  {
+   "name": "ice_tray_r",
+   "key": "mkt_ice_tray_l",
+   "layer": "props",
+   "x": 287,
+   "y": 78,
+   "depth": 89.01
+  },
+  {
+   "name": "fish_canopy",
+   "key": "mkt_fish_canopy",
+   "layer": "stalls",
+   "x": 264,
+   "y": 45,
+   "depth": 89.6
+  },
+  {
+   "name": "fish_valance",
+   "key": "mkt_fish_valance",
+   "layer": "stalls",
+   "x": 264,
+   "y": 52,
+   "depth": 89.7,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "flour_sack",
+   "key": "mkt_flour_sack",
+   "layer": "props",
+   "x": 202,
+   "y": 93,
+   "depth": 92
+  },
+  {
+   "name": "carrot_crate",
+   "key": "mkt_carrot_crate",
+   "layer": "props",
+   "x": 76,
+   "y": 95,
+   "depth": 94
+  },
+  {
+   "name": "seed_sack_a",
+   "key": "mkt_seed_sack_a",
+   "layer": "props",
+   "x": 9,
+   "y": 95,
+   "depth": 94
+  },
+  {
+   "name": "pumpkin_crate",
+   "key": "mkt_pumpkin_crate",
+   "layer": "props",
+   "x": 27,
+   "y": 96,
+   "depth": 95
+  },
+  {
+   "name": "chalk_sign",
+   "key": "mkt_chalk_sign",
+   "layer": "props",
+   "x": 112,
+   "y": 96,
+   "depth": 95
+  },
+  {
+   "name": "pumpkin_loose",
+   "key": "mkt_pumpkin_loose",
+   "layer": "props",
+   "x": 46,
+   "y": 98,
+   "depth": 97
+  },
+  {
+   "name": "fish_bucket",
+   "key": "mkt_fish_bucket",
+   "layer": "props",
+   "x": 234,
+   "y": 99,
+   "depth": 98
+  },
+  {
+   "name": "crab_tub",
+   "key": "mkt_crab_tub",
+   "layer": "props",
+   "x": 291,
+   "y": 99,
+   "depth": 98
+  },
+  {
+   "name": "shrimp_box",
+   "key": "mkt_shrimp_box",
+   "layer": "props",
+   "x": 253,
+   "y": 100,
+   "depth": 99
+  },
+  {
+   "name": "lights_top_l",
+   "key": "mkt_lights_top_l",
+   "layer": "props",
+   "x": 107,
+   "y": 45,
+   "depth": 100,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     4,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0,
+     5,
+     6,
+     7,
+     8,
+     8,
+     8,
+     7,
+     6,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "lights_top_r",
+   "key": "mkt_lights_top_r",
+   "layer": "props",
+   "x": 211,
+   "y": 47,
+   "depth": 100,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     5,
+     6,
+     7,
+     8,
+     8,
+     7,
+     6,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "glow",
+   "key": "mkt_glow",
+   "layer": "fx",
+   "x": 98,
+   "y": 44,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     11,
+     10,
+     9,
+     13,
+     14,
+     15,
+     16,
+     17,
+     3,
+     2,
+     1,
+     0,
+     9,
+     10,
+     11,
+     18,
+     19,
+     20,
+     21,
+     8,
+     1,
+     2,
+     3,
+     22,
+     3,
+     2,
+     1,
+     13,
+     23,
+     24,
+     25,
+     26,
+     11,
+     10,
+     9
+    ]
+   }
+  },
+  {
+   "name": "glow_1",
+   "key": "mkt_glow_1",
+   "layer": "fx",
+   "x": 107,
+   "y": 48,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     21,
+     22,
+     9,
+     23,
+     24,
+     25,
+     26,
+     27,
+     27,
+     28,
+     2,
+     29,
+     30,
+     31,
+     20,
+     32,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     13,
+     0
+    ]
+   }
+  },
+  {
+   "name": "glow_2",
+   "key": "mkt_glow_2",
+   "layer": "fx",
+   "x": 116,
+   "y": 42,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     18,
+     19,
+     20,
+     21,
+     22,
+     9,
+     10,
+     11,
+     23,
+     24,
+     25,
+     26,
+     27,
+     1,
+     2,
+     3,
+     3,
+     19,
+     20,
+     21,
+     28,
+     29,
+     30,
+     31,
+     31,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "name": "glow_3",
+   "key": "mkt_glow_3",
+   "layer": "fx",
+   "x": 203,
+   "y": 43,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     12,
+     13,
+     14,
+     0,
+     15,
+     16,
+     17,
+     18,
+     4,
+     19,
+     20,
+     21,
+     9,
+     10,
+     11,
+     12,
+     22,
+     23,
+     24,
+     25,
+     1,
+     2,
+     3,
+     4,
+     4,
+     19,
+     20,
+     21,
+     26,
+     27,
+     28,
+     29,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "name": "glow_4",
+   "key": "mkt_glow_4",
+   "layer": "fx",
+   "x": 212,
+   "y": 50,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     22,
+     24,
+     25,
+     4,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     11,
+     33,
+     34,
+     35,
+     36,
+     35,
+     37,
+     38,
+     19,
+     39,
+     40,
+     41
+    ]
+   }
+  },
+  {
+   "name": "glow_5",
+   "key": "mkt_glow_5",
+   "layer": "fx",
+   "x": 221,
+   "y": 47,
+   "depth": 100.1,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     11,
+     12,
+     13,
+     0,
+     14,
+     15,
+     16,
+     16,
+     17,
+     18,
+     19,
+     20,
+     8,
+     9,
+     10,
+     10,
+     21,
+     22,
+     23,
+     24,
+     1,
+     2,
+     3,
+     3,
+     17,
+     18,
+     19,
+     20,
+     25,
+     26,
+     27,
+     27,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "name": "fountain_basin",
+   "key": "mkt_fountain_basin",
+   "layer": "stalls",
+   "x": 160,
+   "y": 185,
+   "depth": 166
+  },
+  {
+   "name": "fountain_pillar",
+   "key": "mkt_fountain_pillar",
+   "layer": "stalls",
+   "x": 160,
+   "y": 163,
+   "depth": 167
+  },
+  {
+   "name": "water_fx",
+   "key": "mkt_water_fx",
+   "layer": "fx",
+   "x": 160,
+   "y": 169,
+   "depth": 167.5,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     0,
+     48,
+     49,
+     50,
+     4,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     64,
+     112,
+     113,
+     67,
+     68,
+     114,
+     115,
+     71,
+     116,
+     73,
+     117,
+     118,
+     76,
+     77,
+     119,
+     79,
+     80,
+     120,
+     121,
+     83,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     1,
+     133,
+     134,
+     135,
+     136,
+     6,
+     137,
+     138,
+     9,
+     10,
+     139,
+     140,
+     13,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     121,
+     163,
+     164,
+     123,
+     124,
+     165,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131
+    ]
+   }
+  },
+  {
+   "name": "crate_side_r",
+   "key": "mkt_crate_side_r",
+   "layer": "props",
+   "x": 310,
+   "y": 172,
+   "depth": 171
+  },
+  {
+   "name": "flower_back",
+   "key": "mkt_flower_back",
+   "layer": "stalls",
+   "x": 54,
+   "y": 176,
+   "depth": 174
+  },
+  {
+   "name": "dry_herbs_a",
+   "key": "mkt_dry_herbs_a",
+   "layer": "props",
+   "x": 27,
+   "y": 160,
+   "depth": 175
+  },
+  {
+   "name": "dry_herbs_b",
+   "key": "mkt_dry_herbs_a",
+   "layer": "props",
+   "x": 80,
+   "y": 160,
+   "depth": 175
+  },
+  {
+   "name": "dry_herbs_c",
+   "key": "mkt_dry_herbs_a",
+   "layer": "props",
+   "x": 69,
+   "y": 160,
+   "depth": 175
+  },
+  {
+   "name": "craft_back",
+   "key": "mkt_craft_back",
+   "layer": "stalls",
+   "x": 266,
+   "y": 178,
+   "depth": 176
+  },
+  {
+   "name": "hung_pot",
+   "key": "mkt_hung_pot",
+   "layer": "props",
+   "x": 249,
+   "y": 161,
+   "depth": 177
+  },
+  {
+   "name": "barrel_side_l",
+   "key": "mkt_barrel_top_l",
+   "layer": "props",
+   "x": 12,
+   "y": 179,
+   "depth": 178
+  },
+  {
+   "name": "flower_counter",
+   "key": "mkt_flower_counter",
+   "layer": "stalls",
+   "x": 54,
+   "y": 191,
+   "depth": 190
+  },
+  {
+   "name": "pot_tulip",
+   "key": "mkt_pot_tulip",
+   "layer": "props",
+   "x": 27,
+   "y": 179,
+   "depth": 190.01
+  },
+  {
+   "name": "pot_rose",
+   "key": "mkt_pot_rose",
+   "layer": "props",
+   "x": 83,
+   "y": 179,
+   "depth": 190.01
+  },
+  {
+   "name": "pot_lavender",
+   "key": "mkt_pot_lavender",
+   "layer": "props",
+   "x": 38,
+   "y": 180,
+   "depth": 190.01
+  },
+  {
+   "name": "pot_daisy",
+   "key": "mkt_pot_daisy",
+   "layer": "props",
+   "x": 71,
+   "y": 180,
+   "depth": 190.01
+  },
+  {
+   "name": "flower_canopy",
+   "key": "mkt_flower_canopy",
+   "layer": "stalls",
+   "x": 54,
+   "y": 146,
+   "depth": 190.6
+  },
+  {
+   "name": "flower_valance",
+   "key": "mkt_flower_valance",
+   "layer": "stalls",
+   "x": 54,
+   "y": 154,
+   "depth": 190.7,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "craft_counter",
+   "key": "mkt_craft_counter",
+   "layer": "stalls",
+   "x": 266,
+   "y": 193,
+   "depth": 192
+  },
+  {
+   "name": "bolt_red",
+   "key": "mkt_bolt_red",
+   "layer": "props",
+   "x": 243,
+   "y": 181,
+   "depth": 192.01
+  },
+  {
+   "name": "bolt_yellow",
+   "key": "mkt_bolt_yellow",
+   "layer": "props",
+   "x": 289,
+   "y": 181,
+   "depth": 192.01
+  },
+  {
+   "name": "bolt_blue",
+   "key": "mkt_bolt_blue",
+   "layer": "props",
+   "x": 244,
+   "y": 176,
+   "depth": 192.01
+  },
+  {
+   "name": "bolt_green",
+   "key": "mkt_bolt_green",
+   "layer": "props",
+   "x": 290,
+   "y": 176,
+   "depth": 192.01
+  },
+  {
+   "name": "craft_canopy",
+   "key": "mkt_craft_canopy",
+   "layer": "stalls",
+   "x": 266,
+   "y": 148,
+   "depth": 192.6
+  },
+  {
+   "name": "craft_pennant",
+   "key": "mkt_craft_pennant",
+   "layer": "stalls",
+   "x": 271,
+   "y": 126,
+   "depth": 192.65
+  },
+  {
+   "name": "craft_valance",
+   "key": "mkt_craft_valance",
+   "layer": "stalls",
+   "x": 266,
+   "y": 156,
+   "depth": 192.7,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "lantern_a",
+   "key": "mkt_lantern_a",
+   "layer": "props",
+   "x": 236,
+   "y": 169,
+   "depth": 192.8
+  },
+  {
+   "name": "lantern_b",
+   "key": "mkt_lantern_b",
+   "layer": "props",
+   "x": 298,
+   "y": 169,
+   "depth": 192.8
+  },
+  {
+   "name": "lantern_glow",
+   "key": "mkt_lantern_glow",
+   "layer": "fx",
+   "x": 236,
+   "y": 170,
+   "depth": 192.9,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     8,
+     7,
+     9,
+     5,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     16,
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "name": "lantern_glow_1",
+   "key": "mkt_lantern_glow_1",
+   "layer": "fx",
+   "x": 298,
+   "y": 170,
+   "depth": 192.9,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     11,
+     10,
+     9,
+     8,
+     12,
+     13,
+     14,
+     4,
+     3,
+     15,
+     16,
+     1
+    ]
+   }
+  },
+  {
+   "name": "rug",
+   "key": "mkt_rug",
+   "layer": "props",
+   "x": 264,
+   "y": 207,
+   "depth": 193
+  },
+  {
+   "name": "vase_clay",
+   "key": "mkt_vase_clay",
+   "layer": "props",
+   "x": 94,
+   "y": 198,
+   "depth": 197
+  },
+  {
+   "name": "carpet_roll_b",
+   "key": "mkt_carpet_roll_b",
+   "layer": "props",
+   "x": 306,
+   "y": 199,
+   "depth": 198
+  },
+  {
+   "name": "pot_sunflower",
+   "key": "mkt_pot_sunflower",
+   "layer": "props",
+   "x": 22,
+   "y": 200,
+   "depth": 199
+  },
+  {
+   "name": "herb_basket_b",
+   "key": "mkt_herb_basket_b",
+   "layer": "props",
+   "x": 72,
+   "y": 200,
+   "depth": 199
+  },
+  {
+   "name": "craft_vase_b",
+   "key": "mkt_craft_vase_b",
+   "layer": "props",
+   "x": 219,
+   "y": 200,
+   "depth": 199
+  },
+  {
+   "name": "herb_basket_a",
+   "key": "mkt_herb_basket_a",
+   "layer": "props",
+   "x": 37,
+   "y": 201,
+   "depth": 200
+  },
+  {
+   "name": "vase_blue",
+   "key": "mkt_vase_blue",
+   "layer": "props",
+   "x": 85,
+   "y": 201,
+   "depth": 200
+  },
+  {
+   "name": "smoke_pipe",
+   "key": "mkt_smoke_pipe",
+   "layer": "fx",
+   "x": 208,
+   "y": 29,
+   "depth": 200,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "carpet_roll_a",
+   "key": "mkt_carpet_roll_a",
+   "layer": "props",
+   "x": 299,
+   "y": 202,
+   "depth": 201
+  },
+  {
+   "name": "craft_vase",
+   "key": "mkt_craft_vase",
+   "layer": "props",
+   "x": 229,
+   "y": 203,
+   "depth": 202
+  },
+  {
+   "name": "barrel_low_a",
+   "key": "mkt_barrel_top_l",
+   "layer": "props",
+   "x": 86,
+   "y": 233,
+   "depth": 232
+  },
+  {
+   "name": "gate_pole_0",
+   "key": "mkt_gate_pole_0",
+   "layer": "stalls",
+   "x": 122,
+   "y": 234,
+   "depth": 233
+  },
+  {
+   "name": "gate_pole_1",
+   "key": "mkt_gate_pole_0",
+   "layer": "stalls",
+   "x": 198,
+   "y": 234,
+   "depth": 233
+  },
+  {
+   "name": "gate_arm_0",
+   "key": "mkt_gate_arm_0",
+   "layer": "props",
+   "x": 128,
+   "y": 200,
+   "depth": 233.5
+  },
+  {
+   "name": "gate_arm_1",
+   "key": "mkt_gate_arm_0",
+   "layer": "props",
+   "x": 193,
+   "y": 200,
+   "depth": 233.5
+  },
+  {
+   "name": "gate_lantern_0",
+   "key": "mkt_lantern_a",
+   "layer": "props",
+   "x": 130,
+   "y": 216,
+   "depth": 234
+  },
+  {
+   "name": "gate_lantern_1",
+   "key": "mkt_lantern_a",
+   "layer": "props",
+   "x": 192,
+   "y": 216,
+   "depth": 234
+  },
+  {
+   "name": "barrel_low_b",
+   "key": "mkt_barrel_top_l",
+   "layer": "props",
+   "x": 101,
+   "y": 237,
+   "depth": 236
+  },
+  {
+   "name": "handcart",
+   "key": "mkt_handcart",
+   "layer": "props",
+   "x": 289,
+   "y": 238,
+   "depth": 236
+  },
+  {
+   "name": "crate_low",
+   "key": "mkt_crate_low",
+   "layer": "props",
+   "x": 214,
+   "y": 238,
+   "depth": 237
+  },
+  {
+   "name": "notice_board",
+   "key": "mkt_notice_board",
+   "layer": "stalls",
+   "x": 34,
+   "y": 239,
+   "depth": 238
+  },
+  {
+   "name": "bunting_gate",
+   "key": "mkt_bunting_gate",
+   "layer": "props",
+   "x": 161,
+   "y": 213,
+   "depth": 240,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   }
+  },
+  {
+   "name": "lantern_glow_2",
+   "key": "mkt_lantern_glow_2",
+   "layer": "fx",
+   "x": 130,
+   "y": 217,
+   "depth": 240.5,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     15,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   }
+  },
+  {
+   "name": "lantern_glow_3",
+   "key": "mkt_lantern_glow_3",
+   "layer": "fx",
+   "x": 192,
+   "y": 217,
+   "depth": 240.5,
+   "anim": {
+    "fps": 8,
+    "seq": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     8,
+     7,
+     6,
+     5,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     15,
+     17,
+     18
+    ]
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "name": "vendor_bakery",
+   "key": "mkt_npc_baker",
+   "x": 159,
+   "y": 66,
+   "depth": 66,
+   "frame": 0,
+   "idle": {
+    "period": 3,
+    "phase": 1.9
+   },
+   "shadow": false
+  },
+  {
+   "name": "vendor_produce",
+   "key": "mkt_npc_farmer",
+   "x": 54,
+   "y": 70,
+   "depth": 70,
+   "frame": 0,
+   "idle": {
+    "period": 2.4,
+    "phase": 0
+   },
+   "shadow": false
+  },
+  {
+   "name": "vendor_fish",
+   "key": "mkt_npc_fishmonger",
+   "x": 263,
+   "y": 73,
+   "depth": 73,
+   "frame": 0,
+   "idle": {
+    "period": 2,
+    "phase": 3.8
+   },
+   "shadow": false
+  },
+  {
+   "name": "customer_lady",
+   "key": "mkt_npc_lady",
+   "x": 74,
+   "y": 114,
+   "depth": 114,
+   "frame": 1,
+   "idle": {
+    "period": 3,
+    "phase": 0.8
+   },
+   "shadow": true
+  },
+  {
+   "name": "vendor_flower",
+   "key": "mkt_npc_florist",
+   "x": 54,
+   "y": 174,
+   "depth": 174,
+   "frame": 0,
+   "idle": {
+    "period": 3,
+    "phase": 5.7
+   },
+   "shadow": false
+  },
+  {
+   "name": "vendor_craft",
+   "key": "mkt_npc_weaver",
+   "x": 266,
+   "y": 176,
+   "depth": 176,
+   "frame": 0,
+   "idle": {
+    "period": 2.4,
+    "phase": 7.6
+   },
+   "shadow": false
+  },
+  {
+   "name": "customer_girl",
+   "key": "mkt_npc_girl",
+   "x": 126,
+   "y": 189,
+   "depth": 189,
+   "frame": 1,
+   "idle": {
+    "period": 2,
+    "phase": 4.1
+   },
+   "shadow": true
+  },
+  {
+   "name": "customer_traveller",
+   "key": "mkt_npc_traveller",
+   "x": 246,
+   "y": 214,
+   "depth": 214,
+   "frame": 1,
+   "idle": {
+    "period": 2.4,
+    "phase": 2.6
+   },
+   "shadow": true
+  },
+  {
+   "name": "customer_stroller",
+   "key": "mkt_npc_stroller",
+   "y": 118,
+   "depth": 118,
+   "shadow": true,
+   "walk": {
+    "from": 104,
+    "to": 214,
+    "seconds": 11,
+    "pause": 1,
+    "pxPerFrame": 3,
+    "frames": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  }
+ ]
+}

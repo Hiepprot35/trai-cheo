@@ -18,7 +18,6 @@ export const MILESTONE_QUESTS = [
   { id: 'm_office_talk', type: 'milestone', event: 'office_talk', title: 'Kết nối đồng nghiệp', desc: 'Trò chuyện với đồng nghiệp ở văn phòng 3 lần', goal: 3, reward: 50 },
   { id: 'm_sale_3', type: 'milestone', event: 'office_sale', title: 'Copywriter văn phòng', desc: 'Hoàn thành 3 ticket SEO (10 từ) do Lead giao', goal: 3, reward: 120 },
   { id: 'm_dog', type: 'milestone', event: 'buy_dog', title: 'Đón bé Chẻo thứ 2', desc: 'Nhận nuôi thêm 1 bé Chẻo (400 Xu)', goal: 1, reward: 120 },
-  { id: 'm_spirited_rescue', type: 'milestone', event: 'spirited_rescue', title: 'Giải cứu Chẻo khỏi Spirited Away', desc: 'Vào Vùng Đất Linh Hồn đưa bé Chẻo ham ăn trở về', goal: 1, reward: 150 },
   { id: 'm_beer_friends', type: 'milestone', event: 'beer_friends', title: 'Uống bia cùng 2 bạn thân', desc: 'Vào Quán Bia uống cùng Bát Tràng & Troll, chụp ảnh và chia 3 bill', goal: 1, reward: 100 },
 ];
 
@@ -77,10 +76,6 @@ class QuestManager {
   onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   onComplete(fn) { this.completeListeners.add(fn); return () => this.completeListeners.delete(fn); }
 
-  getTrackedId() {
-    this.ensureDaily();
-    return this.data.trackedId || null;
-  }
   setTracked(id) {
     this.ensureDaily();
     this.data.trackedId = id || null;

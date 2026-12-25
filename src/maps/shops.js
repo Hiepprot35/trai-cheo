@@ -1,4 +1,6 @@
 // Nội thất các cửa hàng trong khu phố: bước vào cửa, ra quầy bấm E để mua. Mỗi cửa hàng một màu và đồ bày bán riêng.
+import { buildRoom, plant } from './shopRooms.js';
+
 export const SW = 22 * 16, SH = 13 * 16, SWALL = 72;
 const shopBgs = {};
 export function setShopBg(id, img) { shopBgs[id] = img; }
@@ -8,62 +10,16 @@ export const SHOP_EXIT = [160, 192];
 // tex: khóa ảnh mặt tiền ở sân (data.js dùng để biết cửa nào dẫn vào đâu)
 export const SHOPS = {
   flower: { name: 'Hoa Tươi', tex: 'house_flower', catalog: 'flower', keeper: 'blonde', wall: '#f0cdd6', floor: ['#d8b48c', '#caa37a'], trim: '#d85678', sign: 'HOA TƯƠI', hello: 'Chào bạn! Hạt giống hoa tươi mới về, chọn vài loại đem trồng nhé.' },
-  boba: { name: 'Trà Sữa', tex: 'house_boba', catalog: 'boba', keeper: 'barista', wall: '#bfe3d6', floor: ['#e7dcc4', '#d9ccb0'], trim: '#48a68a', sign: 'TRÀ SỮA', hello: 'Một ly trà sữa trân châu cho ấm bụng nhé?' },
-  grocery: { name: 'Tạp Hoá', tex: 'house_grocery', catalog: 'grocery', keeper: 'guy', wall: '#f3dcae', floor: ['#c79a66', '#b98c5a'], trim: '#e08b3b', sign: 'TẠP HOÁ', hello: 'Hạt lúa, ngô, thóc cho gia súc đều có đủ đây!' },
+  boba: { name: 'Trà Sữa', tex: 'house_boba', catalog: 'boba', keeper: 'lang_barista', wall: '#bfe3d6', floor: ['#e7dcc4', '#d9ccb0'], trim: '#48a68a', sign: 'TRÀ SỮA', hello: 'Một ly trà sữa trân châu cho ấm bụng nhé?' },
+  grocery: { name: 'Tạp Hoá', tex: 'house_grocery', catalog: 'grocery', keeper: 'lang_seeds', wall: '#f3dcae', floor: ['#c79a66', '#b98c5a'], trim: '#e08b3b', sign: 'TẠP HOÁ', hello: 'Hạt lúa, ngô, thóc cho gia súc đều có đủ đây!' },
   market: { name: 'Siêu Thị', tex: 'house_market', catalog: 'market', keeper: 'glasses', wall: '#cfe0f3', floor: ['#dfe4ea', '#cfd6de'], trim: '#3b74b8', sign: 'SIÊU THỊ', hello: 'Siêu thị có đủ thứ, cứ thoải mái chọn nhé.' },
   pharmacy: { name: 'Nhà Thuốc', tex: 'house_pharmacy', catalog: 'pharmacy', keeper: 'hrm', wall: '#dcf0e4', floor: ['#eef3ee', '#dfe8e0'], trim: '#3f9c6b', sign: 'NHÀ THUỐC', hello: 'Trời lạnh nhớ giữ ấm, có vitamin cho bạn đây.' },
-  bakery_shop: { name: 'Tiệm Bánh', tex: 'house_bakery', catalog: 'bakery_shop', keeper: 'blondGuy', wall: '#efd8b4', floor: ['#c99a64', '#b78a56'], trim: '#4f77a8', sign: 'TIỆM BÁNH', hello: 'Bánh vừa ra lò, thơm lắm đó, thử một cái nhé!' },
+  bakery_shop: { name: 'Tiệm Bánh', tex: 'house_bakery', catalog: 'bakery_shop', keeper: 'lang_baker', wall: '#efd8b4', floor: ['#c99a64', '#b78a56'], trim: '#4f77a8', sign: 'TIỆM BÁNH', hello: 'Bánh vừa ra lò, thơm lắm đó, thử một cái nhé!' },
+  furniture: { name: 'Tiệm Nội Thất', tex: 'house_furniture', catalog: 'furniture', keeper: 'artist', wall: '#ead9bd', floor: ['#c79a66', '#b98c5a'], trim: '#a4583a', sign: 'NỘI THẤT', hello: 'Chào bạn! Chọn món nào mình gói cho, về nhà mở túi ra bày nhé.' },
   beer: { name: 'Quán Bia', tex: 'house_row', catalog: 'beer', keeper: 'guy', wall: '#e6c596', floor: ['#8c6239', '#7a5430'], trim: '#b87324', sign: 'QUÁN BIA', hello: 'Làm cốc bia hơi mát lạnh với đĩa nem chua rán nào bạn ơi!' },
 };
 
-const INK = '#3b2416', WOOD = '#8a5a35', WOOD_D = '#5a3a22', WOOD_L = '#c58a52';
-
-function room(g, th) {
-  for (let y = SWALL; y < SH; y += 16) for (let tx = 0; tx < SW / 16; tx++) {
-    R(g, th.floor[(tx + (y >> 4)) % 2], tx * 16, y, 16, 16);
-    R(g, 'rgba(0,0,0,.06)', tx * 16, y + 15, 16, 1);
-  }
-  R(g, th.wall, 0, 0, SW, SWALL);
-  for (let x = 0; x < SW; x += 16) R(g, 'rgba(255,255,255,.12)', x, 0, 1, SWALL - 14);
-  R(g, th.trim, 0, SWALL - 14, SW, 14); R(g, 'rgba(255,255,255,.25)', 0, SWALL - 14, SW, 1); R(g, 'rgba(0,0,0,.18)', 0, SWALL - 3, SW, 3);
-  R(g, INK, 0, 0, SW, 3); R(g, INK, 0, 0, 5, SH); R(g, INK, SW - 5, 0, 5, SH);
-  R(g, INK, 0, SH - 5, SHOP_EXIT[0], 5); R(g, INK, SHOP_EXIT[1], SH - 5, SW - SHOP_EXIT[1], 5);
-  // thảm cửa
-  R(g, th.trim, SHOP_EXIT[0] + 2, SH - 14, 28, 9); R(g, 'rgba(255,255,255,.3)', SHOP_EXIT[0] + 4, SH - 12, 24, 1);
-}
-function windowAt(g, x) {
-  R(g, WOOD_D, x - 2, 10, 38, 34); R(g, '#a8d8ee', x, 12, 34, 30);
-  R(g, '#e6f6ff', x + 3, 14, 8, 2); R(g, WOOD_D, x + 16, 12, 2, 30); R(g, WOOD_D, x, 26, 34, 2); R(g, WOOD_L, x - 3, 43, 40, 3);
-}
-function shelf(g, x, y, w, items) {
-  R(g, WOOD_D, x, y + 12, w, 4); R(g, WOOD_L, x, y + 12, w, 1);
-  items(g, x, y, w);
-}
-const goods = {
-  jars: (g, x, y, w) => { for (let i = 4; i < w - 8; i += 10) { const c = ['#e8a04a', '#c8402f', '#7fa84a', '#f0d070'][(i / 10 | 0) % 4]; R(g, '#cfe6ee', x + i, y + 2, 7, 10); R(g, c, x + i + 1, y + 5, 5, 6); R(g, WOOD_D, x + i + 1, y + 1, 5, 2); } },
-  boxes: (g, x, y, w) => { for (let i = 3; i < w - 10; i += 12) { const c = ['#e86a5a', '#4f9bd8', '#f0c04a', '#7bc47a'][(i / 12 | 0) % 4]; R(g, c, x + i, y + 3, 10, 9); R(g, 'rgba(255,255,255,.4)', x + i + 2, y + 5, 6, 2); } },
-  bottles: (g, x, y, w) => { for (let i = 4; i < w - 8; i += 8) { const c = ['#f4f8ff', '#8fd0a8', '#e8a0c8', '#f0d070'][(i / 8 | 0) % 4]; R(g, c, x + i, y + 4, 5, 8); R(g, WOOD_D, x + i + 1, y + 2, 3, 2); } },
-  vases: (g, x, y, w) => { for (let i = 4; i < w - 8; i += 11) { const c = ['#f4a6b8', '#ffd25a', '#c8a0e8', '#ff7a7a'][(i / 11 | 0) % 4]; R(g, '#8fb8d8', x + i, y + 7, 6, 5); E_(g, x + i + 3, y + 5, 4, 4, c); R(g, '#3f7a3f', x + i + 3, y + 7, 1, 3); } },
-  cups: (g, x, y, w) => { for (let i = 4; i < w - 8; i += 9) { R(g, '#f4f8ff', x + i, y + 4, 6, 8); R(g, ['#c8a0e8', '#8fd0a8', '#f4a6b8'][(i / 9 | 0) % 3], x + i + 1, y + 6, 4, 5); R(g, WOOD_D, x + i + 2, y + 2, 2, 3); } },
-  breads: (g, x, y, w) => { for (let i = 4; i < w - 10; i += 12) { E_(g, x + i + 5, y + 8, 6, 4, '#d9a05a'); R(g, '#f0c880', x + i + 2, y + 6, 6, 2); } },
-};
-const THEME_GOODS = { flower: 'vases', boba: 'cups', grocery: 'jars', market: 'boxes', pharmacy: 'bottles', bakery_shop: 'breads', beer: 'bottles' };
-
-function counter(g, th) {
-  R(g, WOOD_D, 112, 112, 128, 18); for (let x = 118; x < 236; x += 12) R(g, INK, x, 114, 2, 14);
-  R(g, th.trim, 108, 104, 136, 9); R(g, 'rgba(255,255,255,.35)', 108, 104, 136, 1);
-  R(g, '#5a5a66', 214, 94, 16, 12); R(g, '#8fe0a8', 216, 96, 12, 5);
-}
-function rack(g, x, y, w, kind, th) {
-  R(g, WOOD_D, x, y + 8, w, 14); R(g, WOOD, x, y + 8, w, 3); R(g, WOOD_L, x, y + 8, w, 1);
-  const f = goods[THEME_GOODS[kind]]; f(g, x, y - 2, w);
-  R(g, th.trim, x, y + 20, w, 2);
-}
-function plant(g, x, y) {
-  R(g, '#b8643a', x - 5, y - 9, 10, 9); R(g, '#8a4a2a', x - 5, y - 9, 10, 1);
-  E_(g, x, y - 16, 7, 7, '#3f7249'); E_(g, x - 4, y - 14, 4, 4, '#4e8a5a'); E_(g, x + 4, y - 14, 4, 4, '#2e5436');
-}
-function lamp(g, x) { R(g, INK, x, 0, 1, 14); E_(g, x, 18, 10, 5, '#c9955a'); E_(g, x, 19, 6, 3, '#ffe27a'); }
+const INK = '#3b2416';
 
 // Quán bia mở rộng kiểu pixel pub theo mẫu tham khảo nhưng giữ tông gỗ ấm giống Nhà Chẻo
 const BW = 34 * 16, BH = 18 * 16; // 544 × 288
@@ -316,8 +272,8 @@ function buildBeerBar(th) {
   ];
 
   // 2 NPC event chính + 11 NPC phụ nhộn nhịp khắp quán bia
-  const bt = { speaker: 'Người dân làng gốm Bát Tràng', sprite: 'npc_bat_trang' };
-  const tr = { speaker: 'Troll', sprite: 'npc_troll' };
+  const bt = { speaker: 'Người dân làng gốm Bát Tràng', sprite: 'lang_potter' };
+  const tr = { speaker: 'Troll', sprite: 'lang_troll' };
   const me = { speaker: 'Bạn', sprite: 'player' };
 
   const beerEventScript = [
@@ -357,8 +313,7 @@ function buildBeerBar(th) {
   const npcs = [
     {
       name: 'Người dân làng gốm Bát Tràng',
-      tex: 'npc_bat_trang',
-      sprite: 'npc_bat_trang',
+      sprite: 'lang_potter',
       isEvent: true,
       beerEvent: true,
       x: 240, y: 206,
@@ -374,8 +329,7 @@ function buildBeerBar(th) {
     },
     {
       name: 'Troll',
-      tex: 'npc_troll',
-      sprite: 'npc_troll',
+      sprite: 'lang_troll',
       isEvent: true,
       beerEvent: true,
       x: 304, y: 206,
@@ -400,7 +354,7 @@ function buildBeerBar(th) {
     // Khách đứng quanh 2 bàn cao 2 bên
     { name: 'Đầu bếp Hải', sprite: 'chef', x: 74, y: 198, action: 'chat', lines: ['Tan ca làm một cốc bia tươi là hết sảy!', 'Đĩa khô mực nướng thơm nức mũi luôn!'] },
     { name: 'An Nhạc sĩ', sprite: 'musician', x: 120, y: 198, action: 'music', lines: ['Đang nghĩ vài giai điệu chill cho quán bia nè.', 'Chúc cả quán một buổi tối thật vui!'] },
-    { name: 'Bác Hùng', sprite: 'artist', x: 472, y: 198, action: 'chat', lines: ['Đứng góc này ngắm cả quán nhộn nhịp phết!', 'Gỗ ốp tường màu ấm nhìn ưng mắt thật đấy.'] },
+    { name: 'Bác Hùng', sprite: 'lang_carpenter', x: 472, y: 198, action: 'chat', lines: ['Đứng góc này ngắm cả quán nhộn nhịp phết!', 'Gỗ ốp tường màu ấm nhìn ưng mắt thật đấy.'] },
     // 2 khách đi dạo tự do trong sảnh quán bia
     { name: 'Bé Na', outfit: 'sakura', x: 148, y: 256, action: 'wave', roam: true, speed: 18, lines: ['Mình đi vòng vòng hóng chuyện cho vui!', 'Troll với bạn làng gốm nói chuyện hài xỉu!'] },
     { name: 'Chị Mai', outfit: 'matcha', x: 336, y: 256, action: 'music', roam: true, speed: 17, lines: ['Quán đông mà vẫn rộng rãi đi lại dễ ghê.', 'Bật bài nhạc chill chill nghe mê quá!'] },
@@ -432,41 +386,6 @@ function buildBeerBar(th) {
   };
 }
 
-function drawShopRug(g, x, y, w, h, c1, c2) {
-  R(g, c1, x, y, w, h);
-  R(g, c2, x + 2, y + 2, w - 4, h - 4);
-  R(g, 'rgba(255,255,255,0.22)', x + 4, y + 4, w - 8, h - 8);
-  for (let i = 0; i < w; i += 6) {
-    R(g, c2, x + i, y - 1, 2, 1);
-    R(g, c2, x + i, y + h, 2, 1);
-  }
-}
-function drawFairyLights(g, x0, x1, y) {
-  const cols = ['#ffe680', '#ffd0a6', '#b8f0d8', '#ffd6e8'];
-  R(g, 'rgba(59,36,22,0.55)', x0, y, x1 - x0, 1);
-  for (let x = x0 + 6; x < x1 - 4; x += 14) {
-    const drop = Math.round(Math.sin(((x - x0) / (x1 - x0)) * Math.PI) * 5);
-    const col = cols[((x / 14) | 0) % cols.length];
-    R(g, col, x, y + drop + 1, 2, 2);
-  }
-}
-function drawMenuBoard(g, x, y, w, h, title, accent) {
-  R(g, WOOD_D, x, y, w, h);
-  R(g, '#2e3c34', x + 2, y + 2, w - 4, h - 4);
-  R(g, accent, x + 4, y + 4, w - 8, 2);
-  for (let ry = y + 9; ry < y + h - 4; ry += 5) {
-    R(g, '#e8e2d0', x + 5, ry, Math.max(6, w - 18), 1);
-    R(g, '#ffd87a', x + w - 10, ry, 5, 1);
-  }
-}
-function drawDisplayCrate(g, x, y, col1, col2) {
-  R(g, WOOD_D, x, y, 20, 14);
-  R(g, WOOD, x + 1, y + 1, 18, 12);
-  R(g, WOOD_L, x + 1, y + 6, 18, 1);
-  for (let i = 0; i < 3; i++) {
-    E_(g, x + 5 + i * 5, y + 1, 3, 3, i % 2 === 0 ? col1 : col2);
-  }
-}
 const SHOP_NPCS = {
   flower: [
     { name: 'Chị Thảo', sprite: 'shopper_girl', x: 76, y: 162, action: 'chat', roam: true, speed: 15, lines: ['Mùi hoa hồng ở đây thơm quá đi mất!', 'Mình đang tìm ít hạt giống hướng dương trồng trước sân.'] },
@@ -492,6 +411,10 @@ const SHOP_NPCS = {
     { name: 'Bà Liên', sprite: 'shopper_grandma', x: 86, y: 164, action: 'chat', roam: true, speed: 11, lines: ['Trời trở lạnh rồi, mua ít vitamin giữ sức khoẻ.', 'Nhớ uống nước ấm mỗi sáng nhé cháu.'] },
     { name: 'Anh Đức', sprite: 'shopper_office', x: 268, y: 164, action: 'chat', roam: true, speed: 14, lines: ['Mua ít dầu gió với trà thảo mộc cho dễ ngủ.', 'Làm ngoài trại gió lớn nhớ mang áo ấm!'] },
     { name: 'Bé Huy', sprite: 'shopper_school', x: 176, y: 168, action: 'wave', roam: true, speed: 16, lines: ['Mẹ dặn ghé mua hộp băng cá nhân.', 'Trong tiệm thuốc thơm mùi bạc hà dịu ghê.'] },
+  ],
+  furniture: [
+    { name: 'Chị Hà', sprite: 'shopper_aunt', x: 78, y: 176, action: 'chat', roam: true, speed: 13, lines: ['Cái tủ gỗ kia đặt góc phòng ngủ là vừa xinh.', 'Mình đang ngắm thảm cho phòng khách.'] },
+    { name: 'Anh Vũ', sprite: 'shopper_office', x: 270, y: 176, action: 'wave', roam: true, speed: 15, lines: ['Mua xong đồ nằm trong túi, về nhà mở ra đặt là được.', 'Giường ở đây nhìn êm ghê.'] },
   ],
   bakery_shop: [
     { name: 'Đầu bếp Tâm', sprite: 'shopper_baker', x: 86, y: 162, action: 'chat', roam: true, speed: 14, lines: ['Mẻ bánh sừng bò sáng nay nở xốp đúng chuẩn luôn!', 'Mùi bơ thơm nức cả góc phố.'] },
@@ -547,74 +470,7 @@ export function buildShop(id) {
       glows: [{ x: 102, y: 40, r: 44, c: 2 }, { x: 346, y: 40, r: 44, c: 2 }, { x: 224, y: 116, r: 34, c: 2 }],
     };
   }
-  const [bg, g] = mk(SW, SH);
-  room(g, th);
-  // Subtle wainscoting wood panels on lower wall
-  for (let x = 0; x < SW; x += 22) {
-    R(g, 'rgba(59,36,22,0.12)', x, SWALL - 26, 20, 12);
-    R(g, 'rgba(255,255,255,0.10)', x + 1, SWALL - 25, 18, 1);
-  }
-  windowAt(g, 22); windowAt(g, SW - 58);
-  drawFairyLights(g, 14, SW - 14, 7);
-  const wide = pixText(th.sign, '#fff6dc', 8, true);
-  const signX = Math.round((SW - (wide.width + 12)) / 2);
-  R(g, INK, signX, 11, wide.width + 12, 18);
-  R(g, th.trim, signX + 1, 12, wide.width + 10, 16);
-  R(g, 'rgba(255,255,255,0.28)', signX + 2, 12, wide.width + 8, 1);
-  g.drawImage(wide, signX + 6, 15);
-  // Wall shelves & menu board
-  const gd = goods[THEME_GOODS[id]];
-  shelf(g, 76, 36, 58, gd); shelf(g, 218, 36, 58, gd);
-  shelf(g, 76, 53, 58, goods[id === 'market' ? 'boxes' : THEME_GOODS[id]]);
-  shelf(g, 218, 53, 58, goods[id === 'pharmacy' ? 'bottles' : THEME_GOODS[id]]);
-  drawMenuBoard(g, 146, 34, 60, 26, th.name, th.trim);
-  // Cozy floor rug in front of counter
-  drawShopRug(g, 120, 134, 112, 34, th.trim, '#fff4dc');
-  // Main counter + register + themed topper
-  counter(g, th);
-  R(g, '#f4d98c', 120, 99, 7, 6); R(g, '#e07a5f', 122, 97, 3, 2); // tip jar
-  if (id === 'bakery_shop') {
-    // Glass pastry display case on counter
-    R(g, '#d8eef5', 142, 94, 48, 12); R(g, '#8fb8d8', 142, 94, 48, 1);
-    E_(g, 152, 102, 5, 3, '#d9a05a'); E_(g, 166, 102, 5, 3, '#f4a6b8'); E_(g, 180, 102, 5, 3, '#c98842');
-  } else if (id === 'boba') {
-    // Cup stack & shaker on counter
-    R(g, '#f4f8ff', 144, 95, 6, 9); R(g, '#d8a878', 145, 98, 4, 5);
-    R(g, '#c0c8d0', 156, 94, 6, 10);
-  } else if (id === 'pharmacy') {
-    // Green cross sign on wall
-    R(g, '#f8fff8', 170, 62, 12, 10);
-    R(g, '#3f9c6b', 175, 63, 2, 8); R(g, '#3f9c6b', 172, 66, 8, 2);
-  }
-  // Merchandise racks & themed crates
-  rack(g, 26, 134, 72, id, th); rack(g, 254, 134, 72, id, th);
-  if (id === 'market') {
-    rack(g, 26, 166, 72, 'market', th); rack(g, 254, 166, 72, 'market', th);
-    // Coolers along back-left/right wall
-    R(g, '#b8d8f0', 22, 74, 28, 30); R(g, '#e6f6ff', 25, 77, 22, 22); R(g, '#6a8fb0', 22, 98, 28, 6);
-    R(g, '#b8d8f0', 302, 74, 28, 30); R(g, '#e6f6ff', 305, 77, 22, 22); R(g, '#6a8fb0', 302, 98, 28, 6);
-  } else if (id === 'flower') {
-    drawDisplayCrate(g, 34, 82, '#ff7a98', '#ffd25a');
-    drawDisplayCrate(g, 294, 82, '#c8a0e8', '#7cd89a');
-  } else if (id === 'grocery') {
-    drawDisplayCrate(g, 34, 82, '#e8c47a', '#d9a04a'); // grain sacks
-    drawDisplayCrate(g, 294, 82, '#e86a5a', '#7bc47a');
-  } else if (id === 'boba') {
-    // Cozy side stools
-    E_(g, 42, 94, 7, 4, '#c58a52'); E_(g, 62, 94, 7, 4, '#c58a52');
-    E_(g, 292, 94, 7, 4, '#c58a52'); E_(g, 312, 94, 7, 4, '#c58a52');
-  } else if (id === 'bakery_shop') {
-    // Warm oven back-left
-    R(g, '#6e6460', 24, 74, 32, 26); R(g, '#2e2420', 29, 81, 22, 12); R(g, '#ff9848', 32, 85, 16, 6);
-  }
-  plant(g, 18, 120); plant(g, SW - 18, 120);
-  lamp(g, 100); lamp(g, 252);
-  const solids = [
-    { x: 108, y: 106, w: 136, h: 24 },
-    { x: 26, y: 142, w: 72, h: 14 }, { x: 254, y: 142, w: 72, h: 14 },
-    { x: 12, y: 112, w: 12, h: 8 }, { x: SW - 24, y: 112, w: 12, h: 8 },
-  ];
-  if (id === 'market') solids.push({ x: 26, y: 174, w: 72, h: 14 }, { x: 254, y: 174, w: 72, h: 14 });
+  const { bg, solids } = buildRoom(id, th);
   return {
     id, bg, solids, th,
     w: SW, h: SH, spot: SHOP_SPOT, exit: SHOP_EXIT,

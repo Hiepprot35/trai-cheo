@@ -1,0 +1,7961 @@
+{
+ "size": [
+  1152,
+  720
+ ],
+ "origin": [
+  320,
+  168
+ ],
+ "tile": 16,
+ "notes": "x, y là điểm giữa đáy ảnh (setOrigin(0.5, 1)); depth là setDepth; solid là các hộp va chạm [x, y, w, h] theo toạ độ màn; door là [x trái, y chân, rộng]; play là [khung, mili giây] lặp lại.",
+ "layers": [
+  {
+   "key": "jps_ground",
+   "depth": -20
+  },
+  {
+   "key": "jps_shadows",
+   "depth": -10
+  }
+ ],
+ "images": {
+  "jps_ground": {
+   "file": "tilesets/jps_ground.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_litter": {
+   "file": "tilesets/jps_litter.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_tsukubai_sheet": {
+   "file": "sheets/jps_tsukubai_sheet.webp",
+   "w": 24,
+   "h": 27,
+   "frames": 6
+  },
+  "jps_noren_tea_sheet": {
+   "file": "sheets/jps_noren_tea_sheet.webp",
+   "w": 72,
+   "h": 10,
+   "frames": 3
+  },
+  "jps_chochin_sheet": {
+   "file": "sheets/jps_chochin_sheet.webp",
+   "w": 14,
+   "h": 25,
+   "frames": 3
+  },
+  "jps_noren_soba_sheet": {
+   "file": "sheets/jps_noren_soba_sheet.webp",
+   "w": 34,
+   "h": 13,
+   "frames": 3
+  },
+  "jps_shishi_sheet": {
+   "file": "sheets/jps_shishi_sheet.webp",
+   "w": 32,
+   "h": 26,
+   "frames": 24
+  },
+  "jps_noren_shop_sheet": {
+   "file": "sheets/jps_noren_shop_sheet.webp",
+   "w": 36,
+   "h": 10,
+   "frames": 3
+  },
+  "jps_noren_inn_sheet": {
+   "file": "sheets/jps_noren_inn_sheet.webp",
+   "w": 28,
+   "h": 13,
+   "frames": 3
+  },
+  "jps_wall_terrace": {
+   "file": "buildings/jps_wall_terrace.webp",
+   "w": 1152,
+   "h": 20
+  },
+  "jps_stairs": {
+   "file": "buildings/jps_stairs.webp",
+   "w": 74,
+   "h": 26
+  },
+  "jps_bamboo_far_a": {
+   "file": "trees/jps_bamboo_far_a.webp",
+   "w": 44,
+   "h": 64
+  },
+  "jps_bamboo_far_b": {
+   "file": "trees/jps_bamboo_far_b.webp",
+   "w": 40,
+   "h": 56
+  },
+  "jps_bamboo_far_c": {
+   "file": "trees/jps_bamboo_far_c.webp",
+   "w": 44,
+   "h": 60
+  },
+  "jps_toro": {
+   "file": "props/jps_toro.webp",
+   "w": 20,
+   "h": 30
+  },
+  "jps_momiji_a": {
+   "file": "trees/jps_momiji_a.webp",
+   "w": 78,
+   "h": 58
+  },
+  "jps_momiji_b": {
+   "file": "trees/jps_momiji_b.webp",
+   "w": 104,
+   "h": 79
+  },
+  "jps_torii": {
+   "file": "buildings/jps_torii.webp",
+   "w": 82,
+   "h": 77
+  },
+  "jps_bamboo_a": {
+   "file": "trees/jps_bamboo_a.webp",
+   "w": 38,
+   "h": 71
+  },
+  "jps_bamboo_b": {
+   "file": "trees/jps_bamboo_b.webp",
+   "w": 42,
+   "h": 92
+  },
+  "jps_bamboo_c": {
+   "file": "trees/jps_bamboo_c.webp",
+   "w": 44,
+   "h": 90
+  },
+  "jps_momiji_c": {
+   "file": "trees/jps_momiji_c.webp",
+   "w": 54,
+   "h": 49
+  },
+  "jps_bamboo_d": {
+   "file": "trees/jps_bamboo_d.webp",
+   "w": 28,
+   "h": 80
+  },
+  "jps_bamboo_far_d": {
+   "file": "trees/jps_bamboo_far_d.webp",
+   "w": 40,
+   "h": 51
+  },
+  "jps_bamboo_far_e": {
+   "file": "trees/jps_bamboo_far_e.webp",
+   "w": 38,
+   "h": 54
+  },
+  "jps_bamboo_far_f": {
+   "file": "trees/jps_bamboo_far_f.webp",
+   "w": 38,
+   "h": 58
+  },
+  "jps_bamboo_far_g": {
+   "file": "trees/jps_bamboo_far_g.webp",
+   "w": 44,
+   "h": 56
+  },
+  "jps_bamboo_far_h": {
+   "file": "trees/jps_bamboo_far_h.webp",
+   "w": 40,
+   "h": 62
+  },
+  "jps_bamboo_far_i": {
+   "file": "trees/jps_bamboo_far_i.webp",
+   "w": 40,
+   "h": 66
+  },
+  "jps_bamboo_e": {
+   "file": "trees/jps_bamboo_e.webp",
+   "w": 36,
+   "h": 74
+  },
+  "jps_bamboo_f": {
+   "file": "trees/jps_bamboo_f.webp",
+   "w": 34,
+   "h": 65
+  },
+  "jps_momiji_d": {
+   "file": "trees/jps_momiji_d.webp",
+   "w": 78,
+   "h": 61
+  },
+  "jps_momiji_e": {
+   "file": "trees/jps_momiji_e.webp",
+   "w": 108,
+   "h": 85
+  },
+  "jps_hokora": {
+   "file": "buildings/jps_hokora.webp",
+   "w": 36,
+   "h": 44
+  },
+  "jps_bamboo_g": {
+   "file": "trees/jps_bamboo_g.webp",
+   "w": 30,
+   "h": 96
+  },
+  "jps_momiji_f": {
+   "file": "trees/jps_momiji_f.webp",
+   "w": 60,
+   "h": 49
+  },
+  "jps_shrub_a": {
+   "file": "trees/jps_shrub_a.webp",
+   "w": 16,
+   "h": 11
+  },
+  "jps_shrub_b": {
+   "file": "trees/jps_shrub_b.webp",
+   "w": 18,
+   "h": 13
+  },
+  "jps_wall_dobei": {
+   "file": "buildings/jps_wall_dobei.webp",
+   "w": 160,
+   "h": 32
+  },
+  "jps_fence_a": {
+   "file": "buildings/jps_fence_a.webp",
+   "w": 102,
+   "h": 20
+  },
+  "jps_shrub_c": {
+   "file": "trees/jps_shrub_c.webp",
+   "w": 22,
+   "h": 15
+  },
+  "jps_shrub_d": {
+   "file": "trees/jps_shrub_d.webp",
+   "w": 26,
+   "h": 18
+  },
+  "jps_shrub_e": {
+   "file": "trees/jps_shrub_e.webp",
+   "w": 20,
+   "h": 13
+  },
+  "jps_fence_b": {
+   "file": "buildings/jps_fence_b.webp",
+   "w": 102,
+   "h": 18
+  },
+  "jps_shrub_f": {
+   "file": "trees/jps_shrub_f.webp",
+   "w": 28,
+   "h": 19
+  },
+  "jps_shrub_g": {
+   "file": "trees/jps_shrub_g.webp",
+   "w": 18,
+   "h": 13
+  },
+  "jps_shrub_h": {
+   "file": "trees/jps_shrub_h.webp",
+   "w": 20,
+   "h": 13
+  },
+  "jps_shrub_i": {
+   "file": "trees/jps_shrub_i.webp",
+   "w": 20,
+   "h": 13
+  },
+  "jps_shrub_j": {
+   "file": "trees/jps_shrub_j.webp",
+   "w": 22,
+   "h": 15
+  },
+  "jps_shrub_k": {
+   "file": "trees/jps_shrub_k.webp",
+   "w": 28,
+   "h": 19
+  },
+  "jps_bonsai_a": {
+   "file": "trees/jps_bonsai_a.webp",
+   "w": 20,
+   "h": 21
+  },
+  "jps_shrub_l": {
+   "file": "trees/jps_shrub_l.webp",
+   "w": 16,
+   "h": 11
+  },
+  "jps_sheaf": {
+   "file": "props/jps_sheaf.webp",
+   "w": 20,
+   "h": 20
+  },
+  "jps_shrub_m": {
+   "file": "trees/jps_shrub_m.webp",
+   "w": 22,
+   "h": 15
+  },
+  "jps_shrub_n": {
+   "file": "trees/jps_shrub_n.webp",
+   "w": 24,
+   "h": 17
+  },
+  "jps_andon": {
+   "file": "props/jps_andon.webp",
+   "w": 14,
+   "h": 22
+  },
+  "jps_bamboo_h": {
+   "file": "trees/jps_bamboo_h.webp",
+   "w": 38,
+   "h": 76
+  },
+  "jps_bamboo_i": {
+   "file": "trees/jps_bamboo_i.webp",
+   "w": 32,
+   "h": 72
+  },
+  "jps_sake": {
+   "file": "props/jps_sake.webp",
+   "w": 18,
+   "h": 20
+  },
+  "jps_house_tea": {
+   "file": "buildings/jps_house_tea.webp",
+   "w": 106,
+   "h": 97
+  },
+  "jps_house_soba": {
+   "file": "buildings/jps_house_soba.webp",
+   "w": 118,
+   "h": 104
+  },
+  "jps_wagasa": {
+   "file": "props/jps_wagasa.webp",
+   "w": 46,
+   "h": 59
+  },
+  "jps_bridge": {
+   "file": "props/jps_bridge.webp",
+   "w": 70,
+   "h": 40
+  },
+  "jps_board_cha": {
+   "file": "props/jps_board_cha.webp",
+   "w": 22,
+   "h": 29
+  },
+  "jps_bench": {
+   "file": "props/jps_bench.webp",
+   "w": 38,
+   "h": 21
+  },
+  "jps_shrub_o": {
+   "file": "trees/jps_shrub_o.webp",
+   "w": 20,
+   "h": 13
+  },
+  "jps_crate": {
+   "file": "props/jps_crate.webp",
+   "w": 16,
+   "h": 16
+  },
+  "jps_kakashi": {
+   "file": "props/jps_kakashi.webp",
+   "w": 22,
+   "h": 31
+  },
+  "jps_board_soba": {
+   "file": "props/jps_board_soba.webp",
+   "w": 22,
+   "h": 37
+  },
+  "jps_stool": {
+   "file": "props/jps_stool.webp",
+   "w": 26,
+   "h": 13
+  },
+  "jps_shrub_p": {
+   "file": "trees/jps_shrub_p.webp",
+   "w": 22,
+   "h": 15
+  },
+  "jps_bonsai_b": {
+   "file": "trees/jps_bonsai_b.webp",
+   "w": 20,
+   "h": 21
+  },
+  "jps_fence_c": {
+   "file": "buildings/jps_fence_c.webp",
+   "w": 34,
+   "h": 19
+  },
+  "jps_bonsai_c": {
+   "file": "trees/jps_bonsai_c.webp",
+   "w": 20,
+   "h": 21
+  },
+  "jps_momiji_g": {
+   "file": "trees/jps_momiji_g.webp",
+   "w": 54,
+   "h": 49
+  },
+  "jps_momiji_h": {
+   "file": "trees/jps_momiji_h.webp",
+   "w": 76,
+   "h": 58
+  },
+  "jps_shrub_q": {
+   "file": "trees/jps_shrub_q.webp",
+   "w": 20,
+   "h": 13
+  },
+  "jps_house_kura": {
+   "file": "buildings/jps_house_kura.webp",
+   "w": 76,
+   "h": 107
+  },
+  "jps_house_shop": {
+   "file": "buildings/jps_house_shop.webp",
+   "w": 86,
+   "h": 90
+  },
+  "jps_vending": {
+   "file": "props/jps_vending.webp",
+   "w": 20,
+   "h": 36
+  },
+  "jps_tea": {
+   "file": "trees/jps_tea.webp",
+   "w": 26,
+   "h": 18
+  },
+  "jps_house_inn": {
+   "file": "buildings/jps_house_inn.webp",
+   "w": 104,
+   "h": 125
+  },
+  "jps_board_yado": {
+   "file": "props/jps_board_yado.webp",
+   "w": 22,
+   "h": 29
+  },
+  "jps_shrub_r": {
+   "file": "trees/jps_shrub_r.webp",
+   "w": 24,
+   "h": 17
+  },
+  "jps_bonsai_d": {
+   "file": "trees/jps_bonsai_d.webp",
+   "w": 20,
+   "h": 21
+  },
+  "jps_shrub_s": {
+   "file": "trees/jps_shrub_s.webp",
+   "w": 22,
+   "h": 15
+  },
+  "jps_bonsai_e": {
+   "file": "trees/jps_bonsai_e.webp",
+   "w": 20,
+   "h": 21
+  },
+  "jps_bicycle": {
+   "file": "props/jps_bicycle.webp",
+   "w": 32,
+   "h": 21
+  },
+  "jps_fence_d": {
+   "file": "buildings/jps_fence_d.webp",
+   "w": 90,
+   "h": 18
+  },
+  "jps_fence_e": {
+   "file": "buildings/jps_fence_e.webp",
+   "w": 152,
+   "h": 18
+  },
+  "jps_fence_f": {
+   "file": "buildings/jps_fence_f.webp",
+   "w": 122,
+   "h": 18
+  },
+  "jps_fence_g": {
+   "file": "buildings/jps_fence_g.webp",
+   "w": 114,
+   "h": 18
+  },
+  "jps_shadows": {
+   "file": "tilesets/jps_shadows.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_water_spring": {
+   "file": "tilesets/jps_water_spring.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_fall_spring_sheet": {
+   "file": "sheets/jps_fall_spring_sheet.webp",
+   "w": 96,
+   "h": 58,
+   "frames": 8
+  },
+  "jps_water_summer": {
+   "file": "tilesets/jps_water_summer.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_fall_summer_sheet": {
+   "file": "sheets/jps_fall_summer_sheet.webp",
+   "w": 96,
+   "h": 58,
+   "frames": 8
+  },
+  "jps_water_autumn": {
+   "file": "tilesets/jps_water_autumn.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_fall_autumn_sheet": {
+   "file": "sheets/jps_fall_autumn_sheet.webp",
+   "w": 96,
+   "h": 58,
+   "frames": 8
+  },
+  "jps_water_winter": {
+   "file": "tilesets/jps_water_winter.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "jps_fall_winter_sheet": {
+   "file": "sheets/jps_fall_winter_sheet.webp",
+   "w": 96,
+   "h": 58,
+   "frames": 8
+  },
+  "jps_smoke_sheet": {
+   "file": "sheets/jps_smoke_sheet.webp",
+   "w": 15,
+   "h": 36,
+   "frames": 36,
+   "fps": 12,
+   "originX": 0.533,
+   "originY": 0.972
+  },
+  "jps_steam_sheet": {
+   "file": "sheets/jps_steam_sheet.webp",
+   "w": 11,
+   "h": 17,
+   "frames": 36,
+   "fps": 12,
+   "originX": 0.455,
+   "originY": 0.941
+  },
+  "jps_kon_sheet": {
+   "file": "sheets/jps_kon_sheet.webp",
+   "w": 16,
+   "h": 14,
+   "frames": 4,
+   "fps": 9,
+   "originX": 0.875,
+   "originY": 0.786
+  }
+ },
+ "objects": [
+  {
+   "key": "jps_wall_terrace",
+   "layer": "buildings",
+   "x": 576,
+   "y": 296,
+   "depth": 0,
+   "solid": [
+    [
+     0,
+     276,
+     548,
+     20
+    ],
+    [
+     612,
+     276,
+     540,
+     20
+    ],
+    [
+     165,
+     296,
+     42,
+     8
+    ],
+    [
+     167,
+     304,
+     42,
+     8
+    ],
+    [
+     168,
+     312,
+     42,
+     8
+    ],
+    [
+     169,
+     320,
+     42,
+     8
+    ],
+    [
+     169,
+     328,
+     42,
+     8
+    ],
+    [
+     169,
+     336,
+     42,
+     8
+    ],
+    [
+     168,
+     344,
+     42,
+     8
+    ],
+    [
+     166,
+     352,
+     42,
+     8
+    ],
+    [
+     163,
+     360,
+     42,
+     8
+    ],
+    [
+     160,
+     368,
+     42,
+     8
+    ],
+    [
+     156,
+     376,
+     42,
+     8
+    ],
+    [
+     152,
+     384,
+     42,
+     8
+    ],
+    [
+     147,
+     392,
+     42,
+     8
+    ],
+    [
+     144,
+     400,
+     42,
+     8
+    ],
+    [
+     140,
+     408,
+     42,
+     8
+    ],
+    [
+     135,
+     440,
+     42,
+     8
+    ],
+    [
+     135,
+     448,
+     42,
+     8
+    ],
+    [
+     135,
+     456,
+     42,
+     8
+    ],
+    [
+     136,
+     464,
+     42,
+     8
+    ],
+    [
+     136,
+     472,
+     42,
+     8
+    ],
+    [
+     136,
+     480,
+     42,
+     8
+    ],
+    [
+     136,
+     488,
+     42,
+     8
+    ],
+    [
+     135,
+     496,
+     42,
+     8
+    ],
+    [
+     134,
+     504,
+     42,
+     8
+    ],
+    [
+     132,
+     512,
+     42,
+     8
+    ],
+    [
+     130,
+     520,
+     42,
+     8
+    ],
+    [
+     129,
+     528,
+     42,
+     8
+    ],
+    [
+     127,
+     536,
+     42,
+     8
+    ],
+    [
+     126,
+     544,
+     42,
+     8
+    ],
+    [
+     126,
+     552,
+     42,
+     8
+    ],
+    [
+     127,
+     560,
+     42,
+     8
+    ],
+    [
+     129,
+     568,
+     42,
+     8
+    ],
+    [
+     131,
+     576,
+     42,
+     8
+    ],
+    [
+     134,
+     584,
+     42,
+     8
+    ],
+    [
+     138,
+     592,
+     42,
+     8
+    ],
+    [
+     142,
+     600,
+     42,
+     8
+    ],
+    [
+     146,
+     608,
+     42,
+     8
+    ],
+    [
+     150,
+     616,
+     42,
+     8
+    ],
+    [
+     153,
+     624,
+     42,
+     8
+    ],
+    [
+     156,
+     632,
+     42,
+     8
+    ],
+    [
+     158,
+     640,
+     42,
+     8
+    ],
+    [
+     159,
+     648,
+     42,
+     8
+    ],
+    [
+     160,
+     656,
+     42,
+     8
+    ],
+    [
+     160,
+     664,
+     42,
+     8
+    ],
+    [
+     159,
+     672,
+     42,
+     8
+    ],
+    [
+     159,
+     680,
+     42,
+     8
+    ],
+    [
+     159,
+     688,
+     42,
+     8
+    ],
+    [
+     159,
+     696,
+     42,
+     8
+    ],
+    [
+     160,
+     704,
+     42,
+     8
+    ],
+    [
+     161,
+     712,
+     42,
+     8
+    ],
+    [
+     129,
+     0,
+     42,
+     8
+    ],
+    [
+     129,
+     8,
+     42,
+     8
+    ],
+    [
+     130,
+     16,
+     42,
+     8
+    ],
+    [
+     131,
+     24,
+     42,
+     8
+    ],
+    [
+     133,
+     32,
+     42,
+     8
+    ],
+    [
+     134,
+     40,
+     42,
+     8
+    ],
+    [
+     135,
+     48,
+     42,
+     8
+    ],
+    [
+     135,
+     56,
+     42,
+     8
+    ],
+    [
+     135,
+     64,
+     42,
+     8
+    ],
+    [
+     135,
+     72,
+     42,
+     8
+    ],
+    [
+     134,
+     80,
+     42,
+     8
+    ],
+    [
+     133,
+     88,
+     42,
+     8
+    ],
+    [
+     132,
+     96,
+     42,
+     8
+    ],
+    [
+     131,
+     104,
+     42,
+     8
+    ],
+    [
+     131,
+     112,
+     42,
+     8
+    ],
+    [
+     132,
+     120,
+     42,
+     8
+    ],
+    [
+     134,
+     128,
+     42,
+     8
+    ],
+    [
+     136,
+     136,
+     42,
+     8
+    ],
+    [
+     139,
+     144,
+     42,
+     8
+    ],
+    [
+     143,
+     152,
+     42,
+     8
+    ],
+    [
+     147,
+     160,
+     42,
+     8
+    ],
+    [
+     151,
+     168,
+     42,
+     8
+    ],
+    [
+     155,
+     176,
+     42,
+     8
+    ],
+    [
+     159,
+     184,
+     42,
+     8
+    ],
+    [
+     162,
+     192,
+     42,
+     8
+    ],
+    [
+     164,
+     200,
+     42,
+     8
+    ],
+    [
+     166,
+     208,
+     42,
+     8
+    ],
+    [
+     167,
+     216,
+     42,
+     8
+    ],
+    [
+     167,
+     224,
+     42,
+     8
+    ],
+    [
+     166,
+     232,
+     42,
+     8
+    ],
+    [
+     165,
+     240,
+     42,
+     8
+    ],
+    [
+     164,
+     248,
+     42,
+     8
+    ],
+    [
+     163,
+     256,
+     42,
+     8
+    ],
+    [
+     163,
+     264,
+     42,
+     8
+    ],
+    [
+     163,
+     272,
+     42,
+     8
+    ],
+    [
+     953,
+     376,
+     70,
+     9
+    ],
+    [
+     930,
+     385,
+     116,
+     9
+    ],
+    [
+     917,
+     394,
+     143,
+     9
+    ],
+    [
+     908,
+     403,
+     160,
+     9
+    ],
+    [
+     903,
+     412,
+     170,
+     9
+    ],
+    [
+     900,
+     421,
+     175,
+     9
+    ],
+    [
+     900,
+     430,
+     175,
+     9
+    ],
+    [
+     903,
+     439,
+     170,
+     9
+    ],
+    [
+     908,
+     448,
+     160,
+     9
+    ],
+    [
+     917,
+     457,
+     143,
+     9
+    ],
+    [
+     930,
+     466,
+     116,
+     9
+    ],
+    [
+     953,
+     475,
+     70,
+     9
+    ],
+    [
+     16,
+     318,
+     108,
+     70
+    ],
+    [
+     16,
+     400,
+     108,
+     74
+    ],
+    [
+     16,
+     486,
+     108,
+     78
+    ],
+    [
+     16,
+     576,
+     108,
+     72
+    ],
+    [
+     212,
+     592,
+     92,
+     66
+    ],
+    [
+     318,
+     604,
+     160,
+     76
+    ],
+    [
+     860,
+     612,
+     120,
+     72
+    ],
+    [
+     992,
+     612,
+     118,
+     72
+    ]
+   ]
+  },
+  {
+   "key": "jps_litter",
+   "layer": "trees",
+   "x": 576,
+   "y": 720,
+   "depth": 0.5,
+   "solid": []
+  },
+  {
+   "key": "jps_stairs",
+   "layer": "buildings",
+   "x": 581,
+   "y": 300,
+   "depth": 1,
+   "solid": [
+    [
+     544,
+     274,
+     5,
+     22
+    ],
+    [
+     611,
+     274,
+     5,
+     22
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 916,
+   "y": 62,
+   "depth": 61,
+   "solid": [
+    [
+     905,
+     54,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1092,
+   "y": 62,
+   "depth": 61,
+   "solid": [
+    [
+     1080,
+     54,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 503,
+   "y": 63,
+   "depth": 62,
+   "solid": [
+    [
+     491,
+     55,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 70,
+   "y": 65,
+   "depth": 64,
+   "solid": [
+    [
+     59,
+     57,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1029,
+   "y": 65,
+   "depth": 64,
+   "solid": [
+    [
+     1017,
+     57,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 301,
+   "y": 67,
+   "depth": 66,
+   "solid": [
+    [
+     290,
+     59,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 351,
+   "y": 68,
+   "depth": 67,
+   "solid": [
+    [
+     340,
+     60,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 457,
+   "y": 68,
+   "depth": 67,
+   "solid": [
+    [
+     445,
+     60,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1151,
+   "y": 68,
+   "depth": 67,
+   "solid": [
+    [
+     1139,
+     60,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 242,
+   "y": 69,
+   "depth": 68,
+   "solid": [
+    [
+     231,
+     61,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 803,
+   "y": 69,
+   "depth": 68,
+   "solid": [
+    [
+     791,
+     61,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 613,
+   "y": 70,
+   "depth": 68,
+   "solid": [
+    [
+     606,
+     63,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 853,
+   "y": 70,
+   "depth": 69,
+   "solid": [
+    [
+     842,
+     62,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 407,
+   "y": 71,
+   "depth": 70,
+   "solid": [
+    [
+     396,
+     63,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 678,
+   "y": 71,
+   "depth": 70,
+   "solid": [
+    [
+     667,
+     63,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 20,
+   "y": 72,
+   "depth": 71,
+   "solid": [
+    [
+     9,
+     64,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 969,
+   "y": 72,
+   "depth": 71,
+   "solid": [
+    [
+     958,
+     64,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 741,
+   "y": 74,
+   "depth": 73,
+   "solid": [
+    [
+     730,
+     66,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 720,
+   "y": 86,
+   "depth": 84,
+   "solid": [
+    [
+     711,
+     79,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 455,
+   "y": 105,
+   "depth": 102,
+   "solid": [
+    [
+     455,
+     97,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 804,
+   "y": 104,
+   "depth": 103,
+   "solid": [
+    [
+     792,
+     96,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 240,
+   "y": 105,
+   "depth": 104,
+   "solid": [
+    [
+     229,
+     97,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 1070,
+   "y": 106,
+   "depth": 105,
+   "solid": [
+    [
+     1059,
+     98,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 14,
+   "y": 107,
+   "depth": 106,
+   "solid": [
+    [
+     3,
+     99,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 750,
+   "y": 107,
+   "depth": 106,
+   "solid": [
+    [
+     738,
+     99,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 78,
+   "y": 108,
+   "depth": 107,
+   "solid": [
+    [
+     67,
+     100,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 916,
+   "y": 108,
+   "depth": 107,
+   "solid": [
+    [
+     905,
+     100,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 984,
+   "y": 108,
+   "depth": 107,
+   "solid": [
+    [
+     972,
+     100,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 1140,
+   "y": 110,
+   "depth": 109,
+   "solid": [
+    [
+     1129,
+     102,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1030,
+   "y": 111,
+   "depth": 110,
+   "solid": [
+    [
+     1018,
+     103,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_torii",
+   "layer": "buildings",
+   "x": 566,
+   "y": 114,
+   "depth": 110,
+   "solid": [
+    [
+     537,
+     106,
+     14,
+     6
+    ],
+    [
+     581,
+     106,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 300,
+   "y": 112,
+   "depth": 111,
+   "solid": [
+    [
+     288,
+     104,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 364,
+   "y": 112,
+   "depth": 111,
+   "solid": [
+    [
+     353,
+     104,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 473,
+   "y": 113,
+   "depth": 112,
+   "solid": [
+    [
+     461,
+     105,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 415,
+   "y": 114,
+   "depth": 113,
+   "solid": [
+    [
+     404,
+     106,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 686,
+   "y": 115,
+   "depth": 114,
+   "solid": [
+    [
+     675,
+     107,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 867,
+   "y": 116,
+   "depth": 115,
+   "solid": [
+    [
+     855,
+     108,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 393,
+   "y": 129,
+   "depth": 128,
+   "solid": [
+    [
+     381,
+     121,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 291,
+   "y": 132,
+   "depth": 131,
+   "solid": [
+    [
+     278,
+     124,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 943,
+   "y": 132,
+   "depth": 131,
+   "solid": [
+    [
+     932,
+     124,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 715,
+   "y": 135,
+   "depth": 133,
+   "solid": [
+    [
+     706,
+     128,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 879,
+   "y": 135,
+   "depth": 134,
+   "solid": [
+    [
+     868,
+     127,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 62,
+   "y": 137,
+   "depth": 136,
+   "solid": [
+    [
+     51,
+     129,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 238,
+   "y": 137,
+   "depth": 136,
+   "solid": [
+    [
+     225,
+     129,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 437,
+   "y": 137,
+   "depth": 136,
+   "solid": [
+    [
+     426,
+     129,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 758,
+   "y": 138,
+   "depth": 137,
+   "solid": [
+    [
+     746,
+     130,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 997,
+   "y": 138,
+   "depth": 137,
+   "solid": [
+    [
+     986,
+     130,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 364,
+   "y": 140,
+   "depth": 138,
+   "solid": [
+    [
+     355,
+     133,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 1121,
+   "y": 142,
+   "depth": 139,
+   "solid": [
+    [
+     1116,
+     134,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 335,
+   "y": 143,
+   "depth": 140,
+   "solid": [
+    [
+     330,
+     135,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 496,
+   "y": 141,
+   "depth": 140,
+   "solid": [
+    [
+     485,
+     133,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 20,
+   "y": 142,
+   "depth": 141,
+   "solid": [
+    [
+     8,
+     134,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 1065,
+   "y": 142,
+   "depth": 141,
+   "solid": [
+    [
+     1054,
+     134,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 824,
+   "y": 143,
+   "depth": 142,
+   "solid": [
+    [
+     813,
+     135,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 794,
+   "y": 146,
+   "depth": 144,
+   "solid": [
+    [
+     785,
+     139,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 301,
+   "y": 148,
+   "depth": 147,
+   "solid": [
+    [
+     290,
+     140,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 463,
+   "y": 148,
+   "depth": 147,
+   "solid": [
+    [
+     452,
+     140,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 850,
+   "y": 149,
+   "depth": 148,
+   "solid": [
+    [
+     839,
+     141,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 906,
+   "y": 149,
+   "depth": 148,
+   "solid": [
+    [
+     895,
+     141,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 664,
+   "y": 150,
+   "depth": 149,
+   "solid": [
+    [
+     653,
+     142,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 725,
+   "y": 153,
+   "depth": 152,
+   "solid": [
+    [
+     713,
+     145,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 1019,
+   "y": 153,
+   "depth": 152,
+   "solid": [
+    [
+     1008,
+     145,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 416,
+   "y": 154,
+   "depth": 153,
+   "solid": [
+    [
+     405,
+     146,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 506,
+   "y": 154,
+   "depth": 153,
+   "solid": [
+    [
+     495,
+     146,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1068,
+   "y": 154,
+   "depth": 153,
+   "solid": [
+    [
+     1056,
+     146,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 19,
+   "y": 155,
+   "depth": 154,
+   "solid": [
+    [
+     7,
+     147,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 786,
+   "y": 155,
+   "depth": 154,
+   "solid": [
+    [
+     774,
+     147,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 368,
+   "y": 157,
+   "depth": 156,
+   "solid": [
+    [
+     357,
+     149,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 557,
+   "y": 158,
+   "depth": 156,
+   "solid": [
+    [
+     550,
+     151,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 232,
+   "y": 158,
+   "depth": 157,
+   "solid": [
+    [
+     221,
+     150,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 1130,
+   "y": 158,
+   "depth": 157,
+   "solid": [
+    [
+     1119,
+     150,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 971,
+   "y": 159,
+   "depth": 158,
+   "solid": [
+    [
+     960,
+     151,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 128,
+   "y": 160,
+   "depth": 159,
+   "solid": [
+    [
+     117,
+     152,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 73,
+   "y": 161,
+   "depth": 160,
+   "solid": [
+    [
+     61,
+     153,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 430,
+   "y": 175,
+   "depth": 172,
+   "solid": [
+    [
+     425,
+     167,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 735,
+   "y": 179,
+   "depth": 176,
+   "solid": [
+    [
+     735,
+     171,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1095,
+   "y": 180,
+   "depth": 177,
+   "solid": [
+    [
+     1095,
+     172,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 250,
+   "y": 179,
+   "depth": 178,
+   "solid": [
+    [
+     239,
+     171,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 1049,
+   "y": 180,
+   "depth": 179,
+   "solid": [
+    [
+     1037,
+     172,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 887,
+   "y": 181,
+   "depth": 180,
+   "solid": [
+    [
+     880,
+     173,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1003,
+   "y": 182,
+   "depth": 181,
+   "solid": [
+    [
+     990,
+     174,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 23,
+   "y": 183,
+   "depth": 182,
+   "solid": [
+    [
+     10,
+     175,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 143,
+   "y": 186,
+   "depth": 185,
+   "solid": [
+    [
+     130,
+     178,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 227,
+   "y": 188,
+   "depth": 187,
+   "solid": [
+    [
+     216,
+     180,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 995,
+   "y": 188,
+   "depth": 187,
+   "solid": [
+    [
+     983,
+     180,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 71,
+   "y": 190,
+   "depth": 187,
+   "solid": [
+    [
+     71,
+     182,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 942,
+   "y": 189,
+   "depth": 188,
+   "solid": [
+    [
+     929,
+     181,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 17,
+   "y": 190,
+   "depth": 189,
+   "solid": [
+    [
+     6,
+     182,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 124,
+   "y": 191,
+   "depth": 190,
+   "solid": [
+    [
+     113,
+     183,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 942,
+   "y": 191,
+   "depth": 190,
+   "solid": [
+    [
+     931,
+     183,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_torii",
+   "layer": "buildings",
+   "x": 596,
+   "y": 194,
+   "depth": 190,
+   "solid": [
+    [
+     567,
+     186,
+     14,
+     6
+    ],
+    [
+     611,
+     186,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1105,
+   "y": 195,
+   "depth": 192,
+   "solid": [
+    [
+     1105,
+     187,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 69,
+   "y": 196,
+   "depth": 195,
+   "solid": [
+    [
+     58,
+     188,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 893,
+   "y": 196,
+   "depth": 195,
+   "solid": [
+    [
+     882,
+     188,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 1105,
+   "y": 196,
+   "depth": 195,
+   "solid": [
+    [
+     1093,
+     188,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 284,
+   "y": 197,
+   "depth": 196,
+   "solid": [
+    [
+     272,
+     189,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 1048,
+   "y": 200,
+   "depth": 199,
+   "solid": [
+    [
+     1037,
+     192,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 260,
+   "y": 205,
+   "depth": 202,
+   "solid": [
+    [
+     255,
+     197,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 880,
+   "y": 211,
+   "depth": 208,
+   "solid": [
+    [
+     875,
+     203,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 65,
+   "y": 223,
+   "depth": 220,
+   "solid": [
+    [
+     65,
+     215,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_d",
+   "layer": "trees",
+   "x": 536,
+   "y": 223,
+   "depth": 222,
+   "solid": [
+    [
+     524,
+     215,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_e",
+   "layer": "trees",
+   "x": 624,
+   "y": 223,
+   "depth": 222,
+   "solid": [
+    [
+     612,
+     215,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_b",
+   "layer": "trees",
+   "x": 492,
+   "y": 225,
+   "depth": 224,
+   "solid": [
+    [
+     480,
+     217,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_f",
+   "layer": "trees",
+   "x": 445,
+   "y": 227,
+   "depth": 226,
+   "solid": [
+    [
+     434,
+     219,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_g",
+   "layer": "trees",
+   "x": 668,
+   "y": 227,
+   "depth": 226,
+   "solid": [
+    [
+     658,
+     219,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_c",
+   "layer": "trees",
+   "x": 397,
+   "y": 229,
+   "depth": 228,
+   "solid": [
+    [
+     386,
+     221,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1015,
+   "y": 231,
+   "depth": 228,
+   "solid": [
+    [
+     1015,
+     223,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 1083,
+   "y": 230,
+   "depth": 229,
+   "solid": [
+    [
+     1076,
+     222,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_h",
+   "layer": "trees",
+   "x": 765,
+   "y": 231,
+   "depth": 230,
+   "solid": [
+    [
+     754,
+     223,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 989,
+   "y": 231,
+   "depth": 230,
+   "solid": [
+    [
+     978,
+     223,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 1145,
+   "y": 231,
+   "depth": 230,
+   "solid": [
+    [
+     1133,
+     223,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 877,
+   "y": 232,
+   "depth": 231,
+   "solid": [
+    [
+     864,
+     224,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1041,
+   "y": 232,
+   "depth": 231,
+   "solid": [
+    [
+     1028,
+     224,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_a",
+   "layer": "trees",
+   "x": 349,
+   "y": 235,
+   "depth": 234,
+   "solid": [
+    [
+     338,
+     227,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_far_i",
+   "layer": "trees",
+   "x": 808,
+   "y": 235,
+   "depth": 234,
+   "solid": [
+    [
+     800,
+     227,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 917,
+   "y": 235,
+   "depth": 234,
+   "solid": [
+    [
+     910,
+     227,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 23,
+   "y": 239,
+   "depth": 237,
+   "solid": [
+    [
+     14,
+     232,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 77,
+   "y": 238,
+   "depth": 237,
+   "solid": [
+    [
+     70,
+     230,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 304,
+   "y": 238,
+   "depth": 237,
+   "solid": [
+    [
+     292,
+     230,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 140,
+   "y": 239,
+   "depth": 238,
+   "solid": [
+    [
+     128,
+     231,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 248,
+   "y": 241,
+   "depth": 240,
+   "solid": [
+    [
+     237,
+     233,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 480,
+   "y": 243,
+   "depth": 242,
+   "solid": [
+    [
+     468,
+     235,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_e",
+   "layer": "trees",
+   "x": 623,
+   "y": 247,
+   "depth": 246,
+   "solid": [
+    [
+     614,
+     239,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_f",
+   "layer": "trees",
+   "x": 368,
+   "y": 249,
+   "depth": 248,
+   "solid": [
+    [
+     360,
+     241,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 529,
+   "y": 251,
+   "depth": 250,
+   "solid": [
+    [
+     522,
+     243,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_d",
+   "layer": "trees",
+   "x": 436,
+   "y": 252,
+   "depth": 250,
+   "solid": [
+    [
+     423,
+     245,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_e",
+   "layer": "trees",
+   "x": 719,
+   "y": 261,
+   "depth": 258,
+   "solid": [
+    [
+     721,
+     253,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 789,
+   "y": 265,
+   "depth": 264,
+   "solid": [
+    [
+     778,
+     257,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 18,
+   "y": 265,
+   "depth": 264,
+   "solid": [
+    [
+     7,
+     257,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 943,
+   "y": 267,
+   "depth": 264,
+   "solid": [
+    [
+     938,
+     259,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 1043,
+   "y": 266,
+   "depth": 265,
+   "solid": [
+    [
+     1036,
+     258,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 335,
+   "y": 267,
+   "depth": 266,
+   "solid": [
+    [
+     322,
+     259,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 872,
+   "y": 268,
+   "depth": 267,
+   "solid": [
+    [
+     865,
+     260,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 127,
+   "y": 270,
+   "depth": 269,
+   "solid": [
+    [
+     114,
+     262,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 989,
+   "y": 270,
+   "depth": 269,
+   "solid": [
+    [
+     978,
+     262,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 1113,
+   "y": 272,
+   "depth": 269,
+   "solid": [
+    [
+     1108,
+     264,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_hokora",
+   "layer": "buildings",
+   "x": 662,
+   "y": 271,
+   "depth": 271,
+   "solid": [
+    [
+     648,
+     260,
+     28,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_g",
+   "layer": "trees",
+   "x": 825,
+   "y": 273,
+   "depth": 272,
+   "solid": [
+    [
+     814,
+     265,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_f",
+   "layer": "trees",
+   "x": 806,
+   "y": 275,
+   "depth": 272,
+   "solid": [
+    [
+     807,
+     267,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_a",
+   "layer": "trees",
+   "x": 629,
+   "y": 273,
+   "depth": 272,
+   "solid": [
+    [
+     622,
+     267,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 539,
+   "y": 274,
+   "depth": 273,
+   "solid": [
+    [
+     531,
+     268,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_torii",
+   "layer": "buildings",
+   "x": 580,
+   "y": 278,
+   "depth": 274,
+   "solid": [
+    [
+     551,
+     270,
+     14,
+     6
+    ],
+    [
+     595,
+     270,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_wall_dobei",
+   "layer": "buildings",
+   "x": 447,
+   "y": 276,
+   "depth": 274,
+   "solid": [
+    [
+     368,
+     266,
+     158,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_a",
+   "layer": "buildings",
+   "x": 746,
+   "y": 276,
+   "depth": 274,
+   "solid": [
+    [
+     696,
+     268,
+     100,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_c",
+   "layer": "trees",
+   "x": 689,
+   "y": 275,
+   "depth": 274,
+   "solid": [
+    [
+     679,
+     269,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 241,
+   "y": 276,
+   "depth": 274,
+   "solid": [
+    [
+     232,
+     269,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_d",
+   "layer": "trees",
+   "x": 333,
+   "y": 277,
+   "depth": 276,
+   "solid": [
+    [
+     321,
+     271,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_e",
+   "layer": "trees",
+   "x": 357,
+   "y": 277,
+   "depth": 276,
+   "solid": [
+    [
+     348,
+     271,
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 844,
+   "y": 278,
+   "depth": 276,
+   "solid": [
+    [
+     835,
+     271,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 292,
+   "y": 278,
+   "depth": 277,
+   "solid": [
+    [
+     281,
+     270,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 65,
+   "y": 279,
+   "depth": 278,
+   "solid": [
+    [
+     52,
+     271,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 90,
+   "y": 303,
+   "depth": 300,
+   "solid": [
+    [
+     85,
+     295,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 17,
+   "y": 309,
+   "depth": 308,
+   "solid": [
+    [
+     4,
+     301,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 81,
+   "y": 309,
+   "depth": 308,
+   "solid": [
+    [
+     73,
+     303,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_b",
+   "layer": "buildings",
+   "x": 70,
+   "y": 310,
+   "depth": 308,
+   "solid": [
+    [
+     20,
+     302,
+     100,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_f",
+   "layer": "trees",
+   "x": 813,
+   "y": 311,
+   "depth": 310,
+   "solid": [
+    [
+     800,
+     305,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_g",
+   "layer": "trees",
+   "x": 481,
+   "y": 311,
+   "depth": 310,
+   "solid": [
+    [
+     473,
+     305,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_h",
+   "layer": "trees",
+   "x": 667,
+   "y": 311,
+   "depth": 310,
+   "solid": [
+    [
+     658,
+     305,
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_i",
+   "layer": "trees",
+   "x": 787,
+   "y": 314,
+   "depth": 314,
+   "solid": [
+    [
+     778,
+     309,
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 1020,
+   "y": 320,
+   "depth": 319,
+   "solid": [
+    [
+     1012,
+     314,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_j",
+   "layer": "trees",
+   "x": 357,
+   "y": 320,
+   "depth": 320,
+   "solid": [
+    [
+     347,
+     315,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 525,
+   "y": 322,
+   "depth": 320,
+   "solid": [
+    [
+     518,
+     315,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 632,
+   "y": 322,
+   "depth": 320,
+   "solid": [
+    [
+     625,
+     315,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 1131,
+   "y": 321,
+   "depth": 320,
+   "solid": [
+    [
+     1124,
+     313,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 1133,
+   "y": 323,
+   "depth": 322,
+   "solid": [
+    [
+     1120,
+     317,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bonsai_a",
+   "layer": "trees",
+   "x": 505,
+   "y": 326,
+   "depth": 324,
+   "solid": [
+    [
+     498,
+     319,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 877,
+   "y": 327,
+   "depth": 324,
+   "solid": [
+    [
+     877,
+     319,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 958,
+   "y": 325,
+   "depth": 324,
+   "solid": [
+    [
+     950,
+     319,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 1114,
+   "y": 330,
+   "depth": 328,
+   "solid": [
+    [
+     1105,
+     323,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_l",
+   "layer": "trees",
+   "x": 653,
+   "y": 331,
+   "depth": 330,
+   "solid": [
+    [
+     646,
+     325,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 862,
+   "y": 334,
+   "depth": 333,
+   "solid": [
+    [
+     849,
+     328,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 1090,
+   "y": 335,
+   "depth": 334,
+   "solid": [
+    [
+     1083,
+     327,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 131,
+   "y": 337,
+   "depth": 336,
+   "solid": [
+    [
+     123,
+     331,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1122,
+   "y": 339,
+   "depth": 338,
+   "solid": [
+    [
+     1112,
+     333,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 881,
+   "y": 339,
+   "depth": 338,
+   "solid": [
+    [
+     868,
+     333,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 1098,
+   "y": 340,
+   "depth": 339,
+   "solid": [
+    [
+     1090,
+     334,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 250,
+   "y": 343,
+   "depth": 340,
+   "solid": [
+    [
+     245,
+     335,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 914,
+   "y": 341,
+   "depth": 340,
+   "solid": [
+    [
+     906,
+     335,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 864,
+   "y": 342,
+   "depth": 341,
+   "solid": [
+    [
+     856,
+     336,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_n",
+   "layer": "trees",
+   "x": 803,
+   "y": 343,
+   "depth": 342,
+   "solid": [
+    [
+     792,
+     337,
+     20,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 313,
+   "y": 343,
+   "depth": 342,
+   "solid": [
+    [
+     305,
+     337,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_andon",
+   "layer": "props",
+   "x": 659,
+   "y": 348,
+   "depth": 346,
+   "solid": [
+    [
+     653,
+     342,
+     11,
+     5
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 268,
+   "y": 347,
+   "depth": 346,
+   "solid": [
+    [
+     260,
+     341,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 133,
+   "y": 349,
+   "depth": 348,
+   "solid": [
+    [
+     125,
+     343,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 247,
+   "y": 350,
+   "depth": 349,
+   "solid": [
+    [
+     239,
+     344,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 924,
+   "y": 353,
+   "depth": 350,
+   "solid": [
+    [
+     919,
+     345,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 947,
+   "y": 351,
+   "depth": 350,
+   "solid": [
+    [
+     934,
+     345,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 292,
+   "y": 353,
+   "depth": 352,
+   "solid": [
+    [
+     282,
+     347,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1131,
+   "y": 359,
+   "depth": 358,
+   "solid": [
+    [
+     1118,
+     351,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 1139,
+   "y": 359,
+   "depth": 358,
+   "solid": [
+    [
+     1126,
+     353,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1036,
+   "y": 361,
+   "depth": 360,
+   "solid": [
+    [
+     1026,
+     355,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1080,
+   "y": 361,
+   "depth": 360,
+   "solid": [
+    [
+     1070,
+     355,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 284,
+   "y": 373,
+   "depth": 372,
+   "solid": [
+    [
+     274,
+     367,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tsukubai_sheet",
+   "layer": "props",
+   "x": 490,
+   "y": 378,
+   "depth": 376,
+   "solid": [
+    [
+     479,
+     367,
+     22,
+     10
+    ]
+   ],
+   "play": [
+    [
+     5,
+     125
+    ],
+    [
+     0,
+     125
+    ],
+    [
+     1,
+     125
+    ],
+    [
+     4,
+     125
+    ],
+    [
+     2,
+     125
+    ],
+    [
+     3,
+     125
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_h",
+   "layer": "trees",
+   "x": 817,
+   "y": 381,
+   "depth": 380,
+   "solid": [
+    [
+     808,
+     373,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_i",
+   "layer": "trees",
+   "x": 329,
+   "y": 383,
+   "depth": 382,
+   "solid": [
+    [
+     320,
+     375,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 278,
+   "y": 384,
+   "depth": 382,
+   "solid": [
+    [
+     269,
+     377,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1090,
+   "y": 391,
+   "depth": 390,
+   "solid": [
+    [
+     1080,
+     385,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sake",
+   "layer": "props",
+   "x": 812,
+   "y": 398,
+   "depth": 396,
+   "solid": [
+    [
+     805,
+     389,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 1138,
+   "y": 398,
+   "depth": 397,
+   "solid": [
+    [
+     1126,
+     390,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_house_tea",
+   "layer": "buildings",
+   "x": 721,
+   "y": 403,
+   "depth": 398,
+   "solid": [
+    [
+     672,
+     370,
+     96,
+     34
+    ]
+   ],
+   "door": [
+    684,
+    398,
+    72
+   ]
+  },
+  {
+   "key": "jps_sake",
+   "layer": "props",
+   "x": 342,
+   "y": 400,
+   "depth": 398,
+   "solid": [
+    [
+     335,
+     391,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_noren_tea_sheet",
+   "layer": "props",
+   "x": 720,
+   "y": 376,
+   "depth": 398.1,
+   "solid": [],
+   "play": [
+    [
+     0,
+     500
+    ],
+    [
+     2,
+     875
+    ],
+    [
+     1,
+     1125
+    ],
+    [
+     2,
+     875
+    ],
+    [
+     0,
+     625
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 677,
+   "y": 393,
+   "depth": 398.2,
+   "solid": [],
+   "play": [
+    [
+     0,
+     208
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     792
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 765,
+   "y": 393,
+   "depth": 398.2,
+   "solid": [],
+   "play": [
+    [
+     1,
+     333
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     1000
+    ],
+    [
+     1,
+     167
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 226,
+   "y": 402,
+   "depth": 401,
+   "solid": [
+    [
+     216,
+     396,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_house_soba",
+   "layer": "buildings",
+   "x": 415,
+   "y": 409,
+   "depth": 404,
+   "solid": [
+    [
+     364,
+     376,
+     100,
+     28
+    ]
+   ],
+   "door": [
+    402,
+    404,
+    24
+   ]
+  },
+  {
+   "key": "jps_wagasa",
+   "layer": "props",
+   "x": 633,
+   "y": 414,
+   "depth": 404,
+   "solid": [
+    [
+     629,
+     407,
+     6,
+     5
+    ]
+   ]
+  },
+  {
+   "key": "jps_noren_soba_sheet",
+   "layer": "props",
+   "x": 414,
+   "y": 388,
+   "depth": 404.1,
+   "solid": [],
+   "play": [
+    [
+     1,
+     458
+    ],
+    [
+     0,
+     1125
+    ],
+    [
+     1,
+     875
+    ],
+    [
+     2,
+     1125
+    ],
+    [
+     1,
+     417
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 365,
+   "y": 401,
+   "depth": 404.2,
+   "solid": [],
+   "play": [
+    [
+     1,
+     250
+    ],
+    [
+     0,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     1,
+     250
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 465,
+   "y": 401,
+   "depth": 404.2,
+   "solid": [],
+   "play": [
+    [
+     0,
+     583
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     417
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 876,
+   "y": 406,
+   "depth": 405,
+   "solid": [
+    [
+     863,
+     400,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shishi_sheet",
+   "layer": "props",
+   "x": 511,
+   "y": 410,
+   "depth": 406,
+   "solid": [
+    [
+     499,
+     401,
+     22,
+     6
+    ]
+   ],
+   "play": [
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     16,
+     83
+    ],
+    [
+     23,
+     167
+    ],
+    [
+     15,
+     83
+    ],
+    [
+     20,
+     83
+    ],
+    [
+     21,
+     83
+    ],
+    [
+     14,
+     83
+    ],
+    [
+     22,
+     83
+    ],
+    [
+     18,
+     83
+    ],
+    [
+     13,
+     83
+    ],
+    [
+     19,
+     83
+    ],
+    [
+     17,
+     83
+    ],
+    [
+     12,
+     83
+    ],
+    [
+     4,
+     83
+    ],
+    [
+     3,
+     83
+    ],
+    [
+     2,
+     83
+    ],
+    [
+     7,
+     83
+    ],
+    [
+     8,
+     83
+    ],
+    [
+     10,
+     83
+    ],
+    [
+     6,
+     83
+    ],
+    [
+     9,
+     83
+    ],
+    [
+     5,
+     83
+    ],
+    [
+     0,
+     83
+    ],
+    [
+     1,
+     83
+    ],
+    [
+     11,
+     833
+    ]
+   ]
+  },
+  {
+   "key": "jps_bridge",
+   "layer": "props",
+   "x": 158,
+   "y": 442,
+   "depth": 406,
+   "solid": []
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 209,
+   "y": 408,
+   "depth": 406,
+   "solid": [
+    [
+     202,
+     401,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sake",
+   "layer": "props",
+   "x": 358,
+   "y": 410,
+   "depth": 408,
+   "solid": [
+    [
+     351,
+     401,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_board_cha",
+   "layer": "props",
+   "x": 789,
+   "y": 412,
+   "depth": 410,
+   "solid": [
+    [
+     780,
+     407,
+     17,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_sake",
+   "layer": "props",
+   "x": 814,
+   "y": 414,
+   "depth": 412,
+   "solid": [
+    [
+     807,
+     405,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bench",
+   "layer": "props",
+   "x": 652,
+   "y": 416,
+   "depth": 414,
+   "solid": [
+    [
+     634,
+     407,
+     36,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_o",
+   "layer": "trees",
+   "x": 329,
+   "y": 416,
+   "depth": 416,
+   "solid": [
+    [
+     320,
+     411,
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_crate",
+   "layer": "props",
+   "x": 342,
+   "y": 418,
+   "depth": 416,
+   "solid": [
+    [
+     335,
+     408,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 881,
+   "y": 418,
+   "depth": 416,
+   "solid": [
+    [
+     874,
+     411,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 1107,
+   "y": 420,
+   "depth": 418,
+   "solid": [
+    [
+     1100,
+     413,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_kakashi",
+   "layer": "props",
+   "x": 71,
+   "y": 420,
+   "depth": 418,
+   "solid": [
+    [
+     68,
+     415,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_board_soba",
+   "layer": "props",
+   "x": 481,
+   "y": 422,
+   "depth": 420,
+   "solid": [
+    [
+     472,
+     417,
+     17,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_stool",
+   "layer": "props",
+   "x": 386,
+   "y": 422,
+   "depth": 420,
+   "solid": [
+    [
+     374,
+     415,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_stool",
+   "layer": "props",
+   "x": 448,
+   "y": 422,
+   "depth": 420,
+   "solid": [
+    [
+     436,
+     415,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_p",
+   "layer": "trees",
+   "x": 827,
+   "y": 434,
+   "depth": 434,
+   "solid": [
+    [
+     817,
+     429,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1122,
+   "y": 437,
+   "depth": 436,
+   "solid": [
+    [
+     1112,
+     431,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bonsai_b",
+   "layer": "trees",
+   "x": 509,
+   "y": 440,
+   "depth": 438,
+   "solid": [
+    [
+     502,
+     433,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1139,
+   "y": 439,
+   "depth": 438,
+   "solid": [
+    [
+     1126,
+     431,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_c",
+   "layer": "buildings",
+   "x": 336,
+   "y": 442,
+   "depth": 440,
+   "solid": [
+    [
+     320,
+     434,
+     32,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_bonsai_c",
+   "layer": "trees",
+   "x": 727,
+   "y": 442,
+   "depth": 440,
+   "solid": [
+    [
+     720,
+     435,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 661,
+   "y": 443,
+   "depth": 441,
+   "solid": [
+    [
+     654,
+     436,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 129,
+   "y": 450,
+   "depth": 448,
+   "solid": [
+    [
+     122,
+     443,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 313,
+   "y": 455,
+   "depth": 454,
+   "solid": [
+    [
+     303,
+     449,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_g",
+   "layer": "trees",
+   "x": 821,
+   "y": 473,
+   "depth": 470,
+   "solid": [
+    [
+     817,
+     465,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 1090,
+   "y": 475,
+   "depth": 474,
+   "solid": [
+    [
+     1077,
+     469,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 903,
+   "y": 476,
+   "depth": 474,
+   "solid": [
+    [
+     896,
+     469,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 900,
+   "y": 480,
+   "depth": 479,
+   "solid": [
+    [
+     887,
+     474,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1132,
+   "y": 484,
+   "depth": 481,
+   "solid": [
+    [
+     1132,
+     476,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 199,
+   "y": 484,
+   "depth": 483,
+   "solid": [
+    [
+     189,
+     478,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 266,
+   "y": 484,
+   "depth": 483,
+   "solid": [
+    [
+     253,
+     478,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 194,
+   "y": 485,
+   "depth": 484,
+   "solid": [
+    [
+     181,
+     479,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 193,
+   "y": 492,
+   "depth": 491,
+   "solid": [
+    [
+     180,
+     486,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_h",
+   "layer": "trees",
+   "x": 337,
+   "y": 495,
+   "depth": 492,
+   "solid": [
+    [
+     329,
+     487,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_q",
+   "layer": "trees",
+   "x": 475,
+   "y": 499,
+   "depth": 498,
+   "solid": [
+    [
+     466,
+     493,
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 517,
+   "y": 500,
+   "depth": 498,
+   "solid": [
+    [
+     510,
+     493,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 131,
+   "y": 501,
+   "depth": 500,
+   "solid": [
+    [
+     123,
+     495,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 984,
+   "y": 502,
+   "depth": 501,
+   "solid": [
+    [
+     971,
+     496,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 238,
+   "y": 504,
+   "depth": 502,
+   "solid": [
+    [
+     229,
+     497,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 955,
+   "y": 508,
+   "depth": 507,
+   "solid": [
+    [
+     945,
+     502,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 1125,
+   "y": 514,
+   "depth": 513,
+   "solid": [
+    [
+     1118,
+     506,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 234,
+   "y": 518,
+   "depth": 517,
+   "solid": [
+    [
+     226,
+     512,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_house_kura",
+   "layer": "buildings",
+   "x": 774,
+   "y": 525,
+   "depth": 520,
+   "solid": [
+    [
+     744,
+     492,
+     58,
+     28
+    ]
+   ],
+   "door": [
+    763,
+    520,
+    20
+   ]
+  },
+  {
+   "key": "jps_andon",
+   "layer": "props",
+   "x": 517,
+   "y": 522,
+   "depth": 520,
+   "solid": [
+    [
+     511,
+     516,
+     11,
+     5
+    ]
+   ]
+  },
+  {
+   "key": "jps_sake",
+   "layer": "props",
+   "x": 818,
+   "y": 526,
+   "depth": 524,
+   "solid": [
+    [
+     811,
+     517,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_crate",
+   "layer": "props",
+   "x": 627,
+   "y": 527,
+   "depth": 525,
+   "solid": [
+    [
+     620,
+     517,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1026,
+   "y": 526,
+   "depth": 525,
+   "solid": [
+    [
+     1016,
+     520,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_house_shop",
+   "layer": "buildings",
+   "x": 677,
+   "y": 539,
+   "depth": 534,
+   "solid": [
+    [
+     642,
+     506,
+     68,
+     28
+    ]
+   ],
+   "door": [
+    691,
+    534,
+    14
+   ]
+  },
+  {
+   "key": "jps_vending",
+   "layer": "props",
+   "x": 726,
+   "y": 536,
+   "depth": 534,
+   "solid": [
+    [
+     717,
+     525,
+     18,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 907,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     895,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 928,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     916,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 949,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     937,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 970,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     958,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 991,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     979,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1012,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     1000,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1033,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     1021,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1054,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     1042,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1075,
+   "y": 535,
+   "depth": 534,
+   "solid": [
+    [
+     1063,
+     529,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_noren_shop_sheet",
+   "layer": "props",
+   "x": 666,
+   "y": 513,
+   "depth": 534.1,
+   "solid": [],
+   "play": [
+    [
+     1,
+     792
+    ],
+    [
+     2,
+     875
+    ],
+    [
+     0,
+     1125
+    ],
+    [
+     2,
+     875
+    ],
+    [
+     1,
+     333
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 643,
+   "y": 531,
+   "depth": 534.2,
+   "solid": [],
+   "play": [
+    [
+     0,
+     875
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     125
+    ]
+   ]
+  },
+  {
+   "key": "jps_crate",
+   "layer": "props",
+   "x": 626,
+   "y": 538,
+   "depth": 536,
+   "solid": [
+    [
+     619,
+     528,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "jps_house_inn",
+   "layer": "buildings",
+   "x": 402,
+   "y": 543,
+   "depth": 538,
+   "solid": [
+    [
+     358,
+     510,
+     86,
+     28
+    ]
+   ],
+   "door": [
+    389,
+    538,
+    24
+   ]
+  },
+  {
+   "key": "jps_noren_inn_sheet",
+   "layer": "props",
+   "x": 401,
+   "y": 522,
+   "depth": 538.1,
+   "solid": [],
+   "play": [
+    [
+     1,
+     458
+    ],
+    [
+     2,
+     1167
+    ],
+    [
+     1,
+     833
+    ],
+    [
+     0,
+     1167
+    ],
+    [
+     1,
+     375
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 359,
+   "y": 537,
+   "depth": 538.2,
+   "solid": [],
+   "play": [
+    [
+     2,
+     833
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     167
+    ]
+   ]
+  },
+  {
+   "key": "jps_chochin_sheet",
+   "layer": "props",
+   "x": 445,
+   "y": 537,
+   "depth": 538.2,
+   "solid": [],
+   "play": [
+    [
+     2,
+     375
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     0,
+     1000
+    ],
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     625
+    ]
+   ]
+  },
+  {
+   "key": "jps_crate",
+   "layer": "props",
+   "x": 814,
+   "y": 542,
+   "depth": 540,
+   "solid": [
+    [
+     807,
+     532,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 275,
+   "y": 543,
+   "depth": 540,
+   "solid": [
+    [
+     275,
+     535,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 872,
+   "y": 542,
+   "depth": 540,
+   "solid": [
+    [
+     863,
+     535,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 224,
+   "y": 542,
+   "depth": 541,
+   "solid": [
+    [
+     216,
+     536,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_board_yado",
+   "layer": "props",
+   "x": 463,
+   "y": 544,
+   "depth": 542,
+   "solid": [
+    [
+     454,
+     539,
+     17,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 898,
+   "y": 544,
+   "depth": 543,
+   "solid": [
+    [
+     888,
+     538,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_r",
+   "layer": "trees",
+   "x": 331,
+   "y": 545,
+   "depth": 544,
+   "solid": [
+    [
+     320,
+     539,
+     20,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bonsai_d",
+   "layer": "trees",
+   "x": 791,
+   "y": 546,
+   "depth": 544,
+   "solid": [
+    [
+     784,
+     539,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_s",
+   "layer": "trees",
+   "x": 827,
+   "y": 547,
+   "depth": 546,
+   "solid": [
+    [
+     817,
+     541,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bonsai_e",
+   "layer": "trees",
+   "x": 473,
+   "y": 548,
+   "depth": 546,
+   "solid": [
+    [
+     466,
+     541,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bicycle",
+   "layer": "props",
+   "x": 675,
+   "y": 548,
+   "depth": 546,
+   "solid": [
+    [
+     659,
+     541,
+     30,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1136,
+   "y": 549,
+   "depth": 548,
+   "solid": [
+    [
+     1123,
+     541,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 1101,
+   "y": 550,
+   "depth": 549,
+   "solid": [
+    [
+     1093,
+     544,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1151,
+   "y": 553,
+   "depth": 552,
+   "solid": [
+    [
+     1141,
+     547,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 911,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     899,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 932,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     920,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 953,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     941,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 974,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     962,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 995,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     983,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1016,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     1004,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1037,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     1025,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1058,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     1046,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1079,
+   "y": 559,
+   "depth": 558,
+   "solid": [
+    [
+     1067,
+     553,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 688,
+   "y": 560,
+   "depth": 559,
+   "solid": [
+    [
+     678,
+     554,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 1057,
+   "y": 562,
+   "depth": 561,
+   "solid": [
+    [
+     1049,
+     556,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 819,
+   "y": 564,
+   "depth": 563,
+   "solid": [
+    [
+     809,
+     558,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 1080,
+   "y": 572,
+   "depth": 571,
+   "solid": [
+    [
+     1070,
+     566,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 875,
+   "y": 575,
+   "depth": 574,
+   "solid": [
+    [
+     862,
+     569,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 420,
+   "y": 578,
+   "depth": 576,
+   "solid": [
+    [
+     411,
+     571,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1081,
+   "y": 581,
+   "depth": 578,
+   "solid": [
+    [
+     1081,
+     573,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_d",
+   "layer": "buildings",
+   "x": 258,
+   "y": 580,
+   "depth": 578,
+   "solid": [
+    [
+     214,
+     572,
+     88,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 750,
+   "y": 583,
+   "depth": 580,
+   "solid": [
+    [
+     745,
+     575,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 796,
+   "y": 581,
+   "depth": 580,
+   "solid": [
+    [
+     788,
+     575,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 329,
+   "y": 581,
+   "depth": 580,
+   "solid": [
+    [
+     316,
+     575,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 1009,
+   "y": 581,
+   "depth": 580,
+   "solid": [
+    [
+     996,
+     575,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 403,
+   "y": 582,
+   "depth": 581,
+   "solid": [
+    [
+     395,
+     576,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 839,
+   "y": 582,
+   "depth": 581,
+   "solid": [
+    [
+     826,
+     576,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 746,
+   "y": 582,
+   "depth": 581,
+   "solid": [
+    [
+     736,
+     576,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 915,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     903,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 936,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     924,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 957,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     945,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 978,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     966,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 999,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     987,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1020,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     1008,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1041,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     1029,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1062,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     1050,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_tea",
+   "layer": "trees",
+   "x": 1083,
+   "y": 583,
+   "depth": 582,
+   "solid": [
+    [
+     1071,
+     577,
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 376,
+   "y": 587,
+   "depth": 586,
+   "solid": [
+    [
+     363,
+     581,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 1132,
+   "y": 593,
+   "depth": 590,
+   "solid": [
+    [
+     1127,
+     585,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 978,
+   "y": 592,
+   "depth": 591,
+   "solid": [
+    [
+     968,
+     586,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_e",
+   "layer": "buildings",
+   "x": 397,
+   "y": 594,
+   "depth": 592,
+   "solid": [
+    [
+     322,
+     586,
+     150,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 814,
+   "y": 599,
+   "depth": 598,
+   "solid": [
+    [
+     801,
+     593,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 537,
+   "y": 600,
+   "depth": 598,
+   "solid": [
+    [
+     530,
+     593,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_f",
+   "layer": "buildings",
+   "x": 920,
+   "y": 602,
+   "depth": 600,
+   "solid": [
+    [
+     860,
+     594,
+     120,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_fence_g",
+   "layer": "buildings",
+   "x": 1052,
+   "y": 602,
+   "depth": 600,
+   "solid": [
+    [
+     996,
+     594,
+     112,
+     7
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 511,
+   "y": 604,
+   "depth": 603,
+   "solid": [
+    [
+     501,
+     598,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1086,
+   "y": 607,
+   "depth": 604,
+   "solid": [
+    [
+     1086,
+     599,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 635,
+   "y": 608,
+   "depth": 607,
+   "solid": [
+    [
+     625,
+     602,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 663,
+   "y": 611,
+   "depth": 610,
+   "solid": [
+    [
+     650,
+     605,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 297,
+   "y": 621,
+   "depth": 620,
+   "solid": [
+    [
+     289,
+     615,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 1134,
+   "y": 627,
+   "depth": 626,
+   "solid": [
+    [
+     1122,
+     619,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 491,
+   "y": 627,
+   "depth": 626,
+   "solid": [
+    [
+     483,
+     621,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 847,
+   "y": 631,
+   "depth": 630,
+   "solid": [
+    [
+     839,
+     625,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 811,
+   "y": 634,
+   "depth": 633,
+   "solid": [
+    [
+     798,
+     628,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 1119,
+   "y": 635,
+   "depth": 634,
+   "solid": [
+    [
+     1111,
+     629,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 301,
+   "y": 637,
+   "depth": 636,
+   "solid": [
+    [
+     293,
+     631,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 780,
+   "y": 641,
+   "depth": 640,
+   "solid": [
+    [
+     767,
+     635,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_sheaf",
+   "layer": "props",
+   "x": 499,
+   "y": 643,
+   "depth": 642,
+   "solid": [
+    [
+     491,
+     637,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_toro",
+   "layer": "props",
+   "x": 627,
+   "y": 648,
+   "depth": 646,
+   "solid": [
+    [
+     620,
+     641,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_kakashi",
+   "layer": "props",
+   "x": 1045,
+   "y": 656,
+   "depth": 654,
+   "solid": [
+    [
+     1042,
+     651,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 783,
+   "y": 658,
+   "depth": 657,
+   "solid": [
+    [
+     775,
+     652,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_kakashi",
+   "layer": "props",
+   "x": 401,
+   "y": 662,
+   "depth": 660,
+   "solid": [
+    [
+     398,
+     657,
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 826,
+   "y": 662,
+   "depth": 661,
+   "solid": [
+    [
+     816,
+     656,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 1127,
+   "y": 671,
+   "depth": 668,
+   "solid": [
+    [
+     1127,
+     663,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 114,
+   "y": 678,
+   "depth": 677,
+   "solid": [
+    [
+     104,
+     672,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 518,
+   "y": 680,
+   "depth": 679,
+   "solid": [
+    [
+     505,
+     674,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 753,
+   "y": 684,
+   "depth": 683,
+   "solid": [
+    [
+     740,
+     678,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 496,
+   "y": 684,
+   "depth": 683,
+   "solid": [
+    [
+     486,
+     678,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 73,
+   "y": 685,
+   "depth": 684,
+   "solid": [
+    [
+     60,
+     679,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 793,
+   "y": 685,
+   "depth": 684,
+   "solid": [
+    [
+     780,
+     679,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 256,
+   "y": 685,
+   "depth": 684,
+   "solid": [
+    [
+     246,
+     679,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 16,
+   "y": 692,
+   "depth": 691,
+   "solid": [
+    [
+     3,
+     684,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 54,
+   "y": 694,
+   "depth": 693,
+   "solid": [
+    [
+     41,
+     688,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_k",
+   "layer": "trees",
+   "x": 829,
+   "y": 701,
+   "depth": 700,
+   "solid": [
+    [
+     816,
+     695,
+     24,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 764,
+   "y": 701,
+   "depth": 700,
+   "solid": [
+    [
+     754,
+     695,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 1134,
+   "y": 706,
+   "depth": 703,
+   "solid": [
+    [
+     1129,
+     698,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 769,
+   "y": 705,
+   "depth": 704,
+   "solid": [
+    [
+     762,
+     697,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 30,
+   "y": 706,
+   "depth": 705,
+   "solid": [
+    [
+     18,
+     698,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 786,
+   "y": 706,
+   "depth": 705,
+   "solid": [
+    [
+     776,
+     700,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_m",
+   "layer": "trees",
+   "x": 105,
+   "y": 706,
+   "depth": 705,
+   "solid": [
+    [
+     95,
+     700,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 648,
+   "y": 707,
+   "depth": 706,
+   "solid": [
+    [
+     637,
+     699,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_d",
+   "layer": "trees",
+   "x": 77,
+   "y": 710,
+   "depth": 709,
+   "solid": [
+    [
+     70,
+     702,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 784,
+   "y": 711,
+   "depth": 710,
+   "solid": [
+    [
+     776,
+     705,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_shrub_b",
+   "layer": "trees",
+   "x": 142,
+   "y": 711,
+   "depth": 710,
+   "solid": [
+    [
+     134,
+     705,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 407,
+   "y": 714,
+   "depth": 711,
+   "solid": [
+    [
+     402,
+     706,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_a",
+   "layer": "trees",
+   "x": 822,
+   "y": 714,
+   "depth": 712,
+   "solid": [
+    [
+     813,
+     707,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_c",
+   "layer": "trees",
+   "x": 295,
+   "y": 717,
+   "depth": 714,
+   "solid": [
+    [
+     290,
+     709,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 123,
+   "y": 716,
+   "depth": 715,
+   "solid": [
+    [
+     111,
+     708,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_momiji_b",
+   "layer": "trees",
+   "x": 456,
+   "y": 718,
+   "depth": 715,
+   "solid": [
+    [
+     456,
+     710,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 235,
+   "y": 717,
+   "depth": 716,
+   "solid": [
+    [
+     224,
+     709,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1091,
+   "y": 718,
+   "depth": 717,
+   "solid": [
+    [
+     1078,
+     710,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_c",
+   "layer": "trees",
+   "x": 704,
+   "y": 718,
+   "depth": 717,
+   "solid": [
+    [
+     693,
+     710,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_a",
+   "layer": "trees",
+   "x": 979,
+   "y": 718,
+   "depth": 717,
+   "solid": [
+    [
+     967,
+     710,
+     24,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "jps_bamboo_b",
+   "layer": "trees",
+   "x": 1035,
+   "y": 718,
+   "depth": 717,
+   "solid": [
+    [
+     1022,
+     710,
+     24,
+     8
+    ]
+   ]
+  }
+ ],
+ "fx": {
+  "glows": [
+   {
+    "x": 612,
+    "y": 51,
+    "r": 24
+   },
+   {
+    "x": 556,
+    "y": 139,
+    "r": 24
+   },
+   {
+    "x": 524,
+    "y": 303,
+    "r": 24
+   },
+   {
+    "x": 631,
+    "y": 303,
+    "r": 24
+   },
+   {
+    "x": 658,
+    "y": 334,
+    "r": 25
+   },
+   {
+    "x": 676,
+    "y": 379,
+    "r": 22
+   },
+   {
+    "x": 764,
+    "y": 379,
+    "r": 22
+   },
+   {
+    "x": 364,
+    "y": 387,
+    "r": 22
+   },
+   {
+    "x": 464,
+    "y": 387,
+    "r": 22
+   },
+   {
+    "x": 208,
+    "y": 389,
+    "r": 24
+   },
+   {
+    "x": 880,
+    "y": 399,
+    "r": 24
+   },
+   {
+    "x": 1106,
+    "y": 401,
+    "r": 24
+   },
+   {
+    "x": 660,
+    "y": 424,
+    "r": 24
+   },
+   {
+    "x": 128,
+    "y": 431,
+    "r": 24
+   },
+   {
+    "x": 902,
+    "y": 457,
+    "r": 24
+   },
+   {
+    "x": 516,
+    "y": 481,
+    "r": 24
+   },
+   {
+    "x": 516,
+    "y": 508,
+    "r": 25
+   },
+   {
+    "x": 726,
+    "y": 516,
+    "r": 22
+   },
+   {
+    "x": 642,
+    "y": 517,
+    "r": 22
+   },
+   {
+    "x": 358,
+    "y": 523,
+    "r": 22
+   },
+   {
+    "x": 444,
+    "y": 523,
+    "r": 22
+   },
+   {
+    "x": 536,
+    "y": 581,
+    "r": 24
+   },
+   {
+    "x": 626,
+    "y": 629,
+    "r": 24
+   },
+   {
+    "x": 414,
+    "y": 390,
+    "r": 20
+   },
+   {
+    "x": 382,
+    "y": 390,
+    "r": 18
+   },
+   {
+    "x": 445,
+    "y": 390,
+    "r": 24
+   },
+   {
+    "x": 698,
+    "y": 380,
+    "r": 26
+   },
+   {
+    "x": 742,
+    "y": 380,
+    "r": 26
+   },
+   {
+    "x": 401,
+    "y": 524,
+    "r": 20
+   },
+   {
+    "x": 374,
+    "y": 525,
+    "r": 18
+   },
+   {
+    "x": 429,
+    "y": 525,
+    "r": 18
+   },
+   {
+    "x": 401,
+    "y": 492,
+    "r": 30
+   },
+   {
+    "x": 698,
+    "y": 520,
+    "r": 20
+   },
+   {
+    "x": 666,
+    "y": 520,
+    "r": 26
+   }
+  ],
+  "fall": {
+   "x": 137,
+   "y": 271,
+   "fps": 11
+  },
+  "river": {
+   "rows": [
+    [
+     129,
+     171
+    ],
+    [
+     129,
+     171
+    ],
+    [
+     130,
+     172
+    ],
+    [
+     131,
+     173
+    ],
+    [
+     133,
+     175
+    ],
+    [
+     134,
+     176
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     134,
+     176
+    ],
+    [
+     133,
+     175
+    ],
+    [
+     132,
+     174
+    ],
+    [
+     131,
+     173
+    ],
+    [
+     131,
+     173
+    ],
+    [
+     132,
+     174
+    ],
+    [
+     134,
+     176
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     139,
+     181
+    ],
+    [
+     143,
+     185
+    ],
+    [
+     147,
+     189
+    ],
+    [
+     151,
+     193
+    ],
+    [
+     155,
+     197
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     162,
+     204
+    ],
+    [
+     164,
+     206
+    ],
+    [
+     166,
+     208
+    ],
+    [
+     167,
+     209
+    ],
+    [
+     167,
+     209
+    ],
+    [
+     166,
+     208
+    ],
+    [
+     165,
+     207
+    ],
+    [
+     164,
+     206
+    ],
+    [
+     163,
+     205
+    ],
+    [
+     163,
+     205
+    ],
+    [
+     163,
+     205
+    ],
+    [
+     163,
+     205
+    ],
+    [
+     164,
+     206
+    ],
+    [
+     165,
+     207
+    ],
+    [
+     167,
+     209
+    ],
+    [
+     168,
+     210
+    ],
+    [
+     169,
+     211
+    ],
+    [
+     169,
+     211
+    ],
+    [
+     169,
+     211
+    ],
+    [
+     168,
+     210
+    ],
+    [
+     166,
+     208
+    ],
+    [
+     163,
+     205
+    ],
+    [
+     160,
+     202
+    ],
+    [
+     156,
+     198
+    ],
+    [
+     152,
+     194
+    ],
+    [
+     147,
+     189
+    ],
+    [
+     144,
+     186
+    ],
+    [
+     140,
+     182
+    ],
+    [
+     138,
+     180
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     136,
+     178
+    ],
+    [
+     135,
+     177
+    ],
+    [
+     134,
+     176
+    ],
+    [
+     132,
+     174
+    ],
+    [
+     130,
+     172
+    ],
+    [
+     129,
+     171
+    ],
+    [
+     127,
+     169
+    ],
+    [
+     126,
+     168
+    ],
+    [
+     126,
+     168
+    ],
+    [
+     127,
+     169
+    ],
+    [
+     129,
+     171
+    ],
+    [
+     131,
+     173
+    ],
+    [
+     134,
+     176
+    ],
+    [
+     138,
+     180
+    ],
+    [
+     142,
+     184
+    ],
+    [
+     146,
+     188
+    ],
+    [
+     150,
+     192
+    ],
+    [
+     153,
+     195
+    ],
+    [
+     156,
+     198
+    ],
+    [
+     158,
+     200
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     160,
+     202
+    ],
+    [
+     160,
+     202
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     159,
+     201
+    ],
+    [
+     160,
+     202
+    ],
+    [
+     161,
+     203
+    ]
+   ],
+   "cuts": [
+    [
+     396,
+     448
+    ],
+    [
+     264,
+     332
+    ]
+   ]
+  },
+  "smoke": [
+   {
+    "key": "jps_smoke_sheet",
+    "x": 384,
+    "y": 339
+   },
+   {
+    "key": "jps_steam_sheet",
+    "x": 644,
+    "y": 398
+   }
+  ],
+  "kon": {
+   "key": "jps_kon_sheet",
+   "x": 501,
+   "y": 400,
+   "period": 6,
+   "at": 5.12
+  }
+ }
+}

@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:single": "node scripts/build.mjs --single",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "test:ranch": "node scripts/test-ranch.mjs"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

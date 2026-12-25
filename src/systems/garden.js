@@ -1,45 +1,127 @@
 // nông trại kiểu Stardew Valley: cuốc đất ở bất cứ đâu cho phép, gieo hạt, tưới nước rồi thu hoạch.
 // Dữ liệu lưu theo từng ô đất 16×16 (khóa "tx,ty"), không còn giới hạn số ô như bản cũ.
+// Bộ cây trồng, rau củ quả & hoa hướng dương mới từ Plants.png (giai đoạn trồng) + Supplies.png (icon củ/quả rời không dính đất)
 export const SEEDS = [
-  { kind: 'rice', idx: 12, name: 'Lúa nước (Thóc)', desc: 'Thu hoạch cho +3 Thóc vào kho • Chín sau 45s', grain: 3, price: 6, grow: [18e3, 45e3] },
-  { kind: 'corn', idx: 13, cropSheet: [0, 30], name: 'Ngô ngọt', desc: 'Thu hoạch cho +2 Thóc & 10 Xu • Chín sau 65s', grain: 2, price: 8, grow: [25e3, 65e3] },
-  { kind: 'wheat', idx: 28, wheatSheet: true, name: 'Lúa mì vàng', desc: 'Thu hoạch cho +3 Thóc vào kho • Chín sau 48s', grain: 3, price: 7, grow: [20e3, 48e3] },
-  { kind: 'radish', idx: 14, cropSheet: [0, 8], name: 'Củ cải đỏ', desc: 'Nhỏ giòn chín nhanh • Chín sau 36s', price: 8, grow: [14e3, 36e3] },
-  { kind: 'carrot', idx: 15, cropSheet: [0, 6], name: 'Cà rốt', desc: 'Cam tươi ngọt giòn • Chín sau 42s', price: 8, grow: [16e3, 42e3] },
-  { kind: 'potato', idx: 16, cropSheet: [0, 0], name: 'Khoai tây', desc: 'Dễ trồng, chắc củ • Chín sau 50s', price: 9, grow: [20e3, 50e3] },
-  { kind: 'onion', idx: 17, cropSheet: [0, 13], name: 'Hành tây', desc: 'Củ vàng thơm nức • Chín sau 52s', price: 10, grow: [20e3, 52e3] },
-  { kind: 'beet', idx: 18, cropSheet: [0, 9], name: 'Củ dền', desc: 'Đỏ tím bổ dưỡng • Chín sau 56s', price: 11, grow: [22e3, 56e3] },
-  { kind: 'cabbage', idx: 19, cropSheet: [1, 6], name: 'Bắp cải xanh', desc: 'Bắp cuộn dày mát mắt • Chín sau 64s', price: 12, grow: [26e3, 64e3] },
-  { kind: 'pepper', idx: 20, cropSheet: [0, 19], name: 'Ớt chuông đỏ', desc: 'Sai quả bóng đẹp • Chín sau 68s', price: 13, grow: [28e3, 68e3] },
-  { kind: 'eggplant', idx: 21, cropSheet: [1, 16], name: 'Cà tím', desc: 'Tím bóng mọng nước • Chín sau 74s', price: 14, grow: [30e3, 74e3] },
-  { kind: 'tomato', idx: 22, cropSheet: [1, 27], name: 'Cà chua', desc: 'Đỏ mọng cả bụi • Chín sau 76s', price: 14, grow: [30e3, 76e3] },
-  { kind: 'strawberry', idx: 23, cropSheet: [1, 20], name: 'Dâu tây', desc: 'Ngọt lịm bán được giá • Chín sau 80s', price: 15, grow: [32e3, 80e3] },
-  { kind: 'watermelon', idx: 24, cropSheet: [0, 23], name: 'Dưa hấu', desc: 'Trái to giải nhiệt mùa hè • Chín sau 95s', price: 18, grow: [38e3, 95e3] },
-  { kind: 'pumpkin', idx: 25, cropSheet: [0, 27], name: 'Bí ngô', desc: 'Bí mùa thu vàng rực • Chín sau 110s', price: 20, grow: [44e3, 110e3] },
-  { kind: 'pineapple', idx: 26, cropSheet: [2, 30], name: 'Dứa (Thơm)', desc: 'Cây nhiệt đới quý • Chín sau 125s', price: 22, grow: [50e3, 125e3] },
-  { kind: 'coffee', idx: 27, cropSheet: [2, 29], name: 'Cà phê', desc: 'Cây hạt rang thơm lừng • Chín sau 130s', price: 24, grow: [52e3, 130e3] },
-  { kind: 'daisy', idx: 2, name: 'Cúc trắng', desc: 'Cúc hoạ mi trong trẻo • Chín sau 38s', price: 9, grow: [15e3, 38e3] },
-  { kind: 'cosmos', idx: 0, name: 'Cúc hồng', desc: 'Cánh hồng tươi dịu mắt • Chín sau 50s', price: 10, grow: [20e3, 50e3] },
-  { kind: 'daffodil', idx: 1, name: 'Thuỷ tiên vàng', desc: 'Rực nắng, mang lại may mắn • Chín sau 55s', price: 10, grow: [22e3, 55e3] },
-  { kind: 'pansy', idx: 7, name: 'Păng-xê tím', desc: 'Cánh bướm tím nhuỵ vàng • Chín sau 58s', price: 10, grow: [24e3, 58e3] },
-  { kind: 'poppy', idx: 8, name: 'Anh túc đỏ', desc: 'Đỏ rực nổi bật trên nền đất • Chín sau 62s', price: 11, grow: [26e3, 62e3] },
-  { kind: 'tulip', idx: 11, name: 'Tulip hồng', desc: 'Dáng búp thanh lịch mùa xuân • Chín sau 68s', price: 12, grow: [28e3, 68e3] },
-  { kind: 'lavender', idx: 3, name: 'Oải hương', desc: 'Tím biếc, thơm dịu nhẹ • Chín sau 78s', price: 12, grow: [32e3, 78e3] },
-  { kind: 'lotv', idx: 5, name: 'Linh lan', desc: 'Chuông trắng nhỏ xinh rũ nhẹ • Chín sau 84s', price: 13, grow: [34e3, 84e3] },
-  { kind: 'lily', idx: 4, name: 'Bách hợp trắng', desc: 'Thanh tao, cánh xoè rộng • Chín sau 92s', price: 14, grow: [38e3, 92e3] },
-  { kind: 'sunflower', idx: 10, name: 'Hướng dương', desc: 'Cao lớn, vàng rực như mặt trời • Chín sau 105s', price: 14, grow: [42e3, 105e3] },
-  { kind: 'rose', idx: 9, name: 'Hoa hồng đỏ', desc: 'Cổ điển, lãng mạn • Chín sau 120s', price: 16, grow: [48e3, 120e3] },
-  { kind: 'orchid', idx: 6, name: 'Phong lan tím', desc: 'Đài hoa tím hồng rực rỡ • Chín sau 140s', price: 18, grow: [56e3, 140e3] },
+  {
+    kind: 'wheat', name: 'Lúa mì vàng', desc: 'Thu hoạch cho +3 Thóc vào kho • Chín sau 45s', grain: 3, price: 6, grow: [18e3, 45e3],
+    plantRects: [[0, 352, 32, 30], [32, 352, 32, 30], [64, 352, 32, 30]],
+  },
+  {
+    kind: 'radish', name: 'Củ cải đỏ', desc: 'Củ nhỏ giòn chín nhanh • Chín sau 36s', price: 8, grow: [14e3, 36e3],
+    plantRects: [[144, 400, 16, 32], [160, 400, 16, 32], [176, 400, 16, 32]],
+    iconRect: [272, 192, 16, 16],
+  },
+  {
+    kind: 'onion', name: 'Hành tây', desc: 'Củ vàng thơm nức • Chín sau 42s', price: 9, grow: [16e3, 42e3],
+    plantRects: [[144, 368, 16, 32], [160, 368, 16, 32], [176, 368, 16, 32]],
+    iconRect: [48, 208, 16, 16],
+  },
+  {
+    kind: 'mushroom', name: 'Nấm nâu', desc: 'Nấm rừng thơm béo • Chín sau 46s', price: 10, grow: [18e3, 46e3],
+    plantRects: [[224, 368, 16, 32], [240, 368, 16, 32], [256, 368, 16, 32]],
+    iconRect: [144, 208, 16, 16],
+  },
+  {
+    kind: 'white_mushroom', name: 'Nấm trắng', desc: 'Nấm nút trắng giòn ngọt • Chín sau 50s', price: 11, grow: [20e3, 50e3],
+    plantRects: [[224, 400, 16, 32], [240, 400, 16, 32], [256, 400, 16, 32]],
+    iconRect: [192, 192, 16, 16],
+  },
+  {
+    kind: 'cauliflower', name: 'Súp lơ trắng', desc: 'Bông trắng xốp bổ dưỡng • Chín sau 56s', price: 12, grow: [22e3, 56e3],
+    plantRects: [[0, 128, 32, 32], [32, 128, 32, 32], [64, 128, 32, 32]],
+    iconRect: [0, 192, 16, 16],
+  },
+  {
+    kind: 'broccoli', name: 'Bông cải xanh', desc: 'Xanh mướt mát mắt • Chín sau 60s', price: 13, grow: [24e3, 60e3],
+    plantRects: [[0, 208, 32, 32], [32, 208, 32, 32], [64, 208, 32, 32]],
+    iconRect: [48, 192, 16, 16],
+  },
+  {
+    kind: 'pea', name: 'Đậu hà lan', desc: 'Quả đậu xanh non ngọt • Chín sau 62s', price: 13, grow: [24e3, 62e3],
+    plantRects: [[0, 164, 32, 44], [32, 164, 32, 44], [64, 164, 32, 44]],
+    iconRect: [0, 208, 16, 16],
+  },
+  {
+    kind: 'chili', name: 'Ớt đỏ', desc: 'Trái đỏ cay nồng sai quả • Chín sau 68s', price: 14, grow: [28e3, 68e3],
+    plantRects: [[0, 96, 32, 32], [32, 96, 32, 32], [64, 96, 32, 32]],
+    iconRect: [192, 158, 16, 16],
+  },
+  {
+    kind: 'cucumber_vine', name: 'Dưa leo giàn', desc: 'Giàn leo xanh mát nhiều trái • Chín sau 72s', price: 15, grow: [30e3, 72e3],
+    plantRects: [[0, 48, 32, 48], [32, 48, 32, 48], [64, 48, 32, 48]],
+    iconRect: [240, 144, 16, 16],
+  },
+  {
+    kind: 'zucchini', name: 'Bí xanh', desc: 'Trái dài giòn ngọt • Chín sau 78s', price: 16, grow: [32e3, 78e3],
+    plantRects: [[0, 236, 32, 36], [32, 236, 32, 36], [64, 236, 32, 36]],
+    iconRect: [96, 208, 16, 16],
+  },
+  {
+    kind: 'grape', name: 'Nho tím', desc: 'Chùm nho tím mọng bán được giá • Chín sau 88s', price: 18, grow: [36e3, 88e3],
+    plantRects: [[0, 0, 32, 48], [32, 0, 32, 48], [64, 0, 32, 48]],
+    iconRect: [240, 204, 16, 20],
+  },
+  {
+    kind: 'melon', name: 'Dưa vàng', desc: 'Trái vàng thơm lịm mùa hè • Chín sau 98s', price: 20, grow: [40e3, 98e3],
+    plantRects: [[0, 280, 32, 40], [32, 280, 32, 40], [64, 280, 32, 40]],
+    iconRect: [64, 164, 20, 20],
+  },
+  {
+    kind: 'pineapple', name: 'Dứa (Thơm)', desc: 'Trái nhiệt đới quý giá cao • Chín sau 115s', price: 22, grow: [46e3, 115e3],
+    plantRects: [[0, 320, 32, 32], [32, 320, 32, 32], [64, 320, 32, 32]],
+    iconRect: [240, 160, 16, 28],
+  },
+  {
+    kind: 'sunflower', name: 'Hoa hướng dương', desc: 'Hoa cao vàng rực như mặt trời • Chín sau 70s', price: 14, grow: [28e3, 70e3],
+    plantRects: [[0, 392, 32, 40], [32, 392, 32, 40], [64, 392, 32, 40]],
+  },
+  // 5 cây ăn quả thân gỗ to (đủ 3 giai đoạn lớn trong Plants.png + quả rời trong Supplies.png)
+  {
+    kind: 'plum_tree', name: 'Cây mận tím', desc: 'Cây gỗ sai quả mận tím • Chín sau 120s', price: 35, grow: [48e3, 120e3], isTree: true,
+    plantRects: [[134, 54, 17, 20], [202, 29, 38, 51], [325, 14, 52, 66]],
+    iconRect: [192, 208, 16, 16],
+  },
+  {
+    kind: 'lemon_tree', name: 'Cây chanh vàng', desc: 'Cây chanh vàng thơm mát • Chín sau 130s', price: 38, grow: [52e3, 130e3], isTree: true,
+    plantRects: [[135, 119, 14, 20], [204, 96, 35, 47], [328, 82, 48, 62]],
+    iconRect: [240, 128, 16, 16],
+  },
+  {
+    kind: 'apple_tree', name: 'Cây táo đỏ', desc: 'Cây táo đỏ giòn ngọt • Chín sau 140s', price: 42, grow: [56e3, 140e3], isTree: true,
+    plantRects: [[135, 180, 14, 22], [204, 162, 38, 44], [327, 149, 48, 59]],
+    iconRect: [192, 142, 16, 16],
+  },
+  {
+    kind: 'banana_tree', name: 'Cây chuối', desc: 'Buồng chuối vàng trĩu quả • Chín sau 150s', price: 45, grow: [60e3, 150e3], isTree: true,
+    plantRects: [[135, 263, 16, 20], [207, 236, 31, 49], [327, 219, 50, 69]],
+    iconRect: [0, 172, 16, 20],
+  },
+  {
+    kind: 'coconut_tree', name: 'Cây dừa', desc: 'Cây dừa nhiệt đới quý • Chín sau 165s', price: 50, grow: [66e3, 165e3], isTree: true,
+    plantRects: [[135, 341, 15, 21], [207, 319, 33, 48], [324, 298, 53, 70]],
+    iconRect: [192, 174, 16, 16],
+  },
 ];
 
-
-const SEED_IDX = Object.fromEntries(SEEDS.map(s => [s.kind, s.idx]));
-SEED_IDX.sun = 10;
+// Ánh xạ các loại hạt cũ đã lưu trong localStorage sang bộ cây mới
+const LEGACY_KIND = {
+  rice: 'wheat', corn: 'wheat',
+  carrot: 'radish', potato: 'onion', beet: 'radish',
+  cabbage: 'broccoli', pepper: 'chili', eggplant: 'grape', tomato: 'chili',
+  strawberry: 'grape', watermelon: 'melon', pumpkin: 'melon', coffee: 'grape',
+  daisy: 'sunflower', cosmos: 'sunflower', daffodil: 'sunflower', pansy: 'sunflower',
+  poppy: 'sunflower', tulip: 'sunflower', lavender: 'sunflower', lotv: 'sunflower',
+  lily: 'sunflower', rose: 'sunflower', orchid: 'sunflower', sun: 'sunflower',
+};
+const SEED_MAP = Object.fromEntries(SEEDS.map(s => [s.kind, s]));
+const resolveSeed = kind => SEED_MAP[kind] || SEED_MAP[LEGACY_KIND[kind]] || null;
 
 // mốc thời gian (ms) mặc định kể từ lúc được tưới nước: thành cây non rồi chín
 export const GROW = [22e3, 55e3];
-const SEED_MAP = Object.fromEntries(SEEDS.map(s => [s.kind, s]));
-export const growFor = kind => (SEED_MAP[kind] && SEED_MAP[kind].grow) ? SEED_MAP[kind].grow : GROW;
+export const growFor = kind => {
+  const s = resolveSeed(kind);
+  return (s && s.grow) ? s.grow : GROW;
+};
 // đất đã cuốc nhưng bỏ trống sẽ tự hồi về nền thường sau khoảng thời gian này (ms)
 export const SOIL_DECAY = 120e3;
 export const MAX_WATER = 10;
@@ -72,9 +154,16 @@ export const Garden = {
   data: load(),
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch { /* bỏ qua */ } },
   get(tx, ty) { return this.data.tiles[kx(tx, ty)] || null; },
+  beds: new Set(),
+  ensureBeds(list) {
+    this.beds = new Set(list.map(([x, y]) => kx(x, y)));
+    let dirty = false;
+    for (const k of this.beds) if (!this.data.tiles[k]) { this.data.tiles[k] = { tilledAt: Date.now() }; dirty = true; }
+    if (dirty) this.save();
+  },
   isTilled(tx, ty) { return !!this.get(tx, ty); },
   till(tx, ty) { if (!this.get(tx, ty)) { this.data.tiles[kx(tx, ty)] = { tilledAt: Date.now() }; this.save(); } },
-  untill(tx, ty) { const t = this.get(tx, ty); if (t && !t.kind) { delete this.data.tiles[kx(tx, ty)]; this.save(); return true; } return false; },
+  untill(tx, ty) { const t = this.get(tx, ty); if (t && !t.kind && !this.beds.has(kx(tx, ty))) { delete this.data.tiles[kx(tx, ty)]; this.save(); return true; } return false; },
   entries() { return Object.entries(this.data.tiles).map(([k, t]) => { const [tx, ty] = k.split(',').map(Number); return { tx, ty, t }; }); },
   waterLeft() { return this.data.water ?? MAX_WATER; },
   refillWater() { this.data.water = this.data.maxWater || MAX_WATER; this.save(); },
@@ -146,7 +235,7 @@ export const Garden = {
   decayEmpty(now = Date.now()) {
     let dirty = false, removed = 0;
     for (const [k, t] of Object.entries(this.data.tiles)) {
-      if (t && t.kind) continue;
+      if ((t && t.kind) || this.beds.has(k)) continue;
       if (!t || typeof t.tilledAt !== 'number') {
         this.data.tiles[k] = { tilledAt: now };
         dirty = true;
@@ -164,13 +253,30 @@ export const Garden = {
 };
 
 // ô đất đã cuốc: mép tối khi bên cạnh là đất chưa cuốc, luống nổi theo hàng, ướt thì sẫm hơn
-let soilSheet = null;
+let soilSheet = null;      // soil_tiles: 16 cột theo mask, hàng khô và hàng ướt
+let treeSoilSheet = null;  // soil_trees: đất gốc cây ăn quả (assets/codixel_soil/export.cjs)
+const TREE_SOIL = ['apple_tree', 'plum_tree', 'lemon_tree', 'coconut_tree', 'banana_tree'], TS_W = 56, TS_H = 80;
 let youngWheatSheet = null;
 let ripeWheatSheet = null;
 const soilCache = {};
 export function setSoilSheet(img) {
   soilSheet = img;
   for (const k of Object.keys(soilCache)) delete soilCache[k];
+}
+export function setTreeSoilSheet(img) {
+  treeSoilSheet = img;
+  for (const k of Object.keys(soilCache)) delete soilCache[k];
+  cache.clear();
+}
+// vạt đất dưới gốc cây đã lớn (stage 1, 2): vẽ sát mặt đất, thay cho ô cuốc vuông.
+// Ảnh 56×80, đáy khung cây của plantCanvas nằm cao hơn đáy ảnh 8px.
+export function treeSoil(kind, stage) {
+  const key = `tree_${kind}_${stage}`;
+  if (soilCache[key]) return soilCache[key];
+  const [c, x] = mk(TS_W, TS_H), col = TREE_SOIL.indexOf(kind);
+  if (!treeSoilSheet || col < 0) return c;
+  x.drawImage(treeSoilSheet, col * TS_W, (stage - 1) * 2 * TS_H, TS_W, TS_H, 0, 0, TS_W, TS_H);
+  return (soilCache[key] = c);
 }
 export function setWheatSheets(youngImg, ripeImg) {
   youngWheatSheet = youngImg;
@@ -181,33 +287,19 @@ export function soilTile(mask, wet) {
   const key = mask + (wet ? 'w' : 'd') + (soilSheet ? 's' : 'p');
   if (soilCache[key]) return soilCache[key];
   const [c, x] = mk(16, 16);
-  const dark = wet ? '#33210f' : '#5a3a20', light = wet ? '#5e4129' : '#94653d', edge = '#2f1f12';
   if (soilSheet) {
-    // lấy ô luống đất cày trung tâm (32,96,32,32) từ plowed_soil.png
-    x.imageSmoothingEnabled = false;
-    x.drawImage(soilSheet, 32, 96, 32, 32, 0, 0, 16, 16);
-    if (wet) {
-      x.fillStyle = 'rgba(28,16,8,0.36)';
-      x.fillRect(0, 0, 16, 16);
-      for (const [px, py] of [[3, 5], [10, 9], [6, 13]]) R(x, '#6b9cc0', px, py, 2, 1);
-    }
-  } else {
-    const base = wet ? '#4a3220' : '#7a5232';
-    R(x, base, 0, 0, 16, 16);
-    for (let y = 1; y < 16; y += 4) { R(x, dark, 0, y + 2, 16, 1); R(x, light, 0, y, 16, 1); }
-    let sd = mask * 7 + (wet ? 3 : 0);
-    for (let i = 0; i < 14; i++) { sd = (sd * 16807) % 2147483647; R(x, i % 2 ? dark : light, sd % 14 + 1, (sd >> 4) % 14 + 1, 2, 1); }
-    if (wet) for (const [px, py] of [[3, 5], [10, 9], [6, 13]]) R(x, '#6b9cc0', px, py, 2, 1);
+    // mép, góc bo đã vẽ sẵn trong soil_tiles (assets/codixel_soil)
+    x.drawImage(soilSheet, mask * 16, wet ? 16 : 0, 16, 16, 0, 0, 16, 16);
+    return soilCache[key] = c;
   }
-  if (!(mask & 1)) { R(x, edge, 0, 0, 16, 1); R(x, light, 0, 1, 16, 1); }
-  if (!(mask & 4)) { R(x, edge, 0, 15, 16, 1); R(x, dark, 0, 14, 16, 1); }
-  if (!(mask & 8)) { R(x, edge, 0, 0, 1, 16); R(x, light, 1, 0, 1, 16); }
-  if (!(mask & 2)) { R(x, edge, 15, 0, 1, 16); R(x, dark, 14, 0, 1, 16); }
-  const cl = (cx, cy) => x.clearRect(cx, cy, 1, 1);
-  if (!(mask & 1) && !(mask & 8)) cl(0, 0);
-  if (!(mask & 1) && !(mask & 2)) cl(15, 0);
-  if (!(mask & 4) && !(mask & 8)) cl(0, 15);
-  if (!(mask & 4) && !(mask & 2)) cl(15, 15);
+  // chưa tải được ảnh: vẽ tạm ô đất phẳng
+  const dark = wet ? '#33210f' : '#5a3a20', light = wet ? '#5e4129' : '#94653d', edge = '#2f1f12';
+  R(x, wet ? '#4a3220' : '#7a5232', 0, 0, 16, 16);
+  for (let y = 1; y < 16; y += 4) { R(x, dark, 0, y + 2, 16, 1); R(x, light, 0, y, 16, 1); }
+  if (!(mask & 1)) R(x, edge, 0, 0, 16, 1);
+  if (!(mask & 4)) R(x, edge, 0, 15, 16, 1);
+  if (!(mask & 8)) R(x, edge, 0, 0, 1, 16);
+  if (!(mask & 2)) R(x, edge, 15, 0, 1, 16);
   return soilCache[key] = c;
 }
 
@@ -222,7 +314,10 @@ export function dropIcon() {
 
 let flowerSheet = null;
 let cropSheet = null;
+let plantsSheet = null;
+let suppliesSheet = null;
 const cache = new Map();
+const iconCache = new Map();
 export function setFlowerSheet(img) {
   flowerSheet = img;
   cache.clear();
@@ -231,21 +326,37 @@ export function setCropSheet(img) {
   cropSheet = img;
   cache.clear();
 }
+export function setPlantsSheet(img) {
+  plantsSheet = img;
+  cache.clear();
+  iconCache.clear();
+}
+export function setSuppliesSheet(img) {
+  suppliesSheet = img;
+  iconCache.clear();
+}
 
-// Cắt gọn vùng ảnh pixel của ô 32×64 trong crops_sheet.png rồi vẽ sắc nét vào canvas 24×28
-function drawCropSheetCell(ctx, tier, col, stage) {
-  const rowMap = [0, 2, 3]; // 0: mầm, 1: đang lớn, 2: chín thu hoạch
-  const row = rowMap[Math.max(0, Math.min(2, stage))];
-  const sx = col * 32;
-  const sy = tier * 320 + row * 64;
-  const [tmp, tx] = mk(32, 64);
+// Plants.png vẽ sẵn mảng đất đỏ (đúng hai màu này) dưới mỗi gốc cây, lệch với đất ruộng, luống và chậu
+const SHEET_SOIL = [[0x85, 0x47, 0x38], [0x6c, 0x38, 0x33]];
+const isSheetSoil = (d, i) => SHEET_SOIL.some(([r, g, b]) => Math.abs(d[i] - r) < 4 && Math.abs(d[i + 1] - g) < 4 && Math.abs(d[i + 2] - b) < 4);
+function eraseSheetSoil(ctx, w, h) {
+  const img = ctx.getImageData(0, 0, w, h);
+  for (let i = 0; i < img.data.length; i += 4) if (img.data[i + 3] && isSheetSoil(img.data, i)) img.data[i + 3] = 0;
+  ctx.putImageData(img, 0, 0);
+}
+
+// Cắt gọn vùng pixel trong sheet rồi vẽ sắc nét căn giữa-đáy vào canvas (w × h).
+// soil: 'keepBox' xoá đất sau khi đo khung (cây giữ nguyên cỡ và chỗ đứng), 'trim' xoá trước (icon căn theo thân lá)
+function drawTrimmedRect(ctx, img, sx, sy, sw, sh, dstW, dstH, alignBottom = true, soil = null) {
+  const [tmp, tx] = mk(sw, sh);
   tx.imageSmoothingEnabled = false;
-  tx.drawImage(cropSheet, sx, sy, 32, 64, 0, 0, 32, 64);
-  const imgData = tx.getImageData(0, 0, 32, 64).data;
-  let minX = 32, minY = 64, maxX = -1, maxY = -1;
-  for (let y = 0; y < 64; y++) {
-    for (let x = 0; x < 32; x++) {
-      if (imgData[(y * 32 + x) * 4 + 3] > 0) {
+  tx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  if (soil === 'trim') eraseSheetSoil(tx, sw, sh);
+  const imgData = tx.getImageData(0, 0, sw, sh).data;
+  let minX = sw, minY = sh, maxX = -1, maxY = -1;
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      if (imgData[(y * sw + x) * 4 + 3] > 0) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -256,71 +367,164 @@ function drawCropSheetCell(ctx, tier, col, stage) {
   if (maxX < minX) return false;
   const bw = maxX - minX + 1;
   const bh = maxY - minY + 1;
-  const scale = Math.min(1, 22 / bw, 26 / bh);
-  const dw = Math.max(1, Math.round(bw * scale));
-  const dh = Math.max(1, Math.round(bh * scale));
-  const dx = Math.round((24 - dw) / 2);
-  const dy = 27 - dh;
+  const pad = alignBottom ? 1 : 2;
+  const scale = Math.min((dstW - pad) / bw, (dstH - pad) / bh);
+  const clamped = alignBottom ? Math.min(1, scale) : Math.min(1.6, scale);
+  const dw = Math.max(1, Math.round(bw * clamped));
+  const dh = Math.max(1, Math.round(bh * clamped));
+  const dx = Math.round((dstW - dw) / 2);
+  const dy = alignBottom ? (dstH - 1 - dh) : Math.round((dstH - dh) / 2);
+  if (soil === 'keepBox') eraseSheetSoil(tx, sw, sh);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, minX, minY, bw, bh, dx, dy, dw, dh);
   return true;
 }
 
-export function plantCanvas(kind, stage) {
-  const key = `${kind}_${stage}_${flowerSheet ? 1 : 0}_${cropSheet ? 1 : 0}_${youngWheatSheet ? 1 : 0}_${ripeWheatSheet ? 1 : 0}`;
+// Icon quả/củ/hoa rời KHÔNG dính đất (ưu tiên cắt từ Supplies.png)
+export function harvestIconCanvas(kind) {
+  const key = `${kind}_${suppliesSheet ? 1 : 0}_${plantsSheet ? 1 : 0}`;
+  if (iconCache.has(key)) return iconCache.get(key);
+  const def = resolveSeed(kind);
+  const [c, x] = mk(20, 20);
+  if (def && def.iconRect && suppliesSheet) {
+    const [sx, sy, sw, sh] = def.iconRect;
+    if (drawTrimmedRect(x, suppliesSheet, sx, sy, sw, sh, 20, 20, false)) {
+      iconCache.set(key, c);
+      return c;
+    }
+  }
+  if (def && def.plantRects && plantsSheet) {
+    const [sx, sy, sw, sh] = def.plantRects[2];
+    if (drawTrimmedRect(x, plantsSheet, sx, sy, sw, sh, 20, 20, false, 'trim')) {
+      iconCache.set(key, c);
+      return c;
+    }
+  }
+  // Fallback: dùng stage 2
+  const fallback = plantCanvas(kind, 2);
+  x.imageSmoothingEnabled = false;
+  x.drawImage(fallback, 0, 0, fallback.width, fallback.height, 1, 0, 18, 20);
+  iconCache.set(key, c);
+  return c;
+}
+
+// đất dưới gốc cây rau: giữ dáng mô đất vẽ sẵn trong Plants.png, tô lại cho khớp màu ô cuốc
+const MOUND = ['#462b1e', '#5a3428', '#744a33', '#8c5e3c', '#a47450'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+function dressSoil(tx, w, h, wet) {
+  const src = tx.getImageData(0, 0, w, h).data, W = w + 4, H = h + 1;
+  const type = new Uint8Array(W * H), rgba = new Uint8ClampedArray(W * H * 4);    // 1 cây, 2 đất, 3 đất bóng
+  let lo = w, hi = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, j = y * W + x + 2;
+    if (!src[i + 3]) continue;
+    rgba.set(src.subarray(i, i + 4), j * 4);
+    type[j] = isSheetSoil(src, i) ? (Math.abs(src[i] - SHEET_SOIL[1][0]) < 4 ? 3 : 2) : 1;
+    if (type[j] > 1) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+  }
+  if (hi - lo < 18) {                                     // mô nhỏ: nới 1px mỗi bên để không lẫn vào luống
+    const base = type.slice();
+    for (let y = 0; y < H - 1; y++) for (let x = 0; x < W; x++) {
+      const j = y * W + x;
+      if (!base[j] && ((x > 0 && base[j - 1] > 1) || (x < W - 1 && base[j + 1] > 1))) type[j] = 2;
+    }
+  }
+  const solid = (x, y) => x >= 0 && y >= 0 && x < W && y < H && type[y * W + x] > 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const j = y * W + x;
+    if (type[j] < 2) continue;
+    let k = type[j] === 3 ? 2 : 3;
+    if (!solid(x, y - 1) || !solid(x - 1, y)) k = 4;      // gờ bắt sáng trên trái
+    if (!solid(x + 1, y)) k = 1;
+    if (!solid(x, y + 1)) k = 0;                          // chân mô
+    const c = MOUND[k];
+    rgba.set(wet ? [c[0] * 0.68, c[1] * 0.68, c[2] * 0.76, 255] : [c[0], c[1], c[2], 255], j * 4);
+  }
+  const [out, ox] = mk(W, H);
+  ox.putImageData(new ImageData(rgba, W, H), 0, 0);
+  return out;
+}
+
+// khung cắt theo phần có hình (tính cả mô đất gốc)
+function cropPlant(img, [sx, sy, sw, sh]) {
+  const [tmp, tx] = mk(sw, sh);
+  tx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const d = tx.getImageData(0, 0, sw, sh).data;
+  let x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (d[(y * sw + x) * 4 + 3]) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  if (x1 < 0) return null;
+  const [c, cx] = mk(x1 - x0 + 1, y1 - y0 + 1);
+  cx.drawImage(tmp, -x0, -y0);
+  return [c, cx];
+}
+
+// cây rau và cây non. soil: 'farm' | 'wet' (mô đất tô lại, khung 28×28, đáy là mặt đất),
+// 'bare' (không đất, khung 28×30, chân thân ở (14, 27): chậu và luống nhà kính tự đắp đất)
+function drawCrop(ctx, img, rect, soil) {
+  const crop = cropPlant(img, rect);
+  if (!crop) return false;
+  const [src, sx] = crop, w = src.width, h = src.height;
+  ctx.imageSmoothingEnabled = false;
+  if (soil !== 'bare') {
+    const im = dressSoil(sx, w, h, soil === 'wet'), k = Math.min(1, 23 / w, 28 / (h + 1));
+    const dw = Math.round(im.width * k), dh = Math.round(im.height * k);
+    ctx.drawImage(im, 0, 0, im.width, im.height, Math.round((28 - dw) / 2), 28 - dh, dw, dh);
+    return true;
+  }
+  eraseSheetSoil(sx, w, h);
+  const k = Math.min(1, 23 / w, 27 / h), dw = Math.max(1, Math.round(w * k)), dh = Math.max(1, Math.round(h * k));
+  const [small, s] = mk(dw, dh);
+  s.imageSmoothingEnabled = false;
+  s.drawImage(src, 0, 0, w, h, 0, 0, dw, dh);
+  const d = s.getImageData(0, 0, dw, dh).data, on = (x, y) => d[(y * dw + x) * 4 + 3] > 0;
+  let foot = dh - 1;
+  while (foot > 0 && !Array.from({ length: dw }, (_, x) => on(x, foot)).some(Boolean)) foot--;
+  let lo = dw, hi = 0;
+  for (let y = Math.max(0, foot - 2); y <= foot; y++) for (let x = 0; x < dw; x++) if (on(x, y)) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+  ctx.drawImage(small, 14 - Math.round((lo + hi) / 2), 27 - foot);
+  return true;
+}
+
+export function plantCanvas(kind, stage, soil = 'farm') {
+  const key = `${kind}_${stage}_${soil}_${plantsSheet ? 1 : 0}_${treeSoilSheet ? 1 : 0}_${flowerSheet ? 1 : 0}_${cropSheet ? 1 : 0}_${youngWheatSheet ? 1 : 0}_${ripeWheatSheet ? 1 : 0}`;
   if (cache.has(key)) return cache.get(key);
-  const [c, x] = mk(24, 28);
-  const def = SEED_MAP[kind];
-  if (def && def.cropSheet && cropSheet) {
-    if (drawCropSheetCell(x, def.cropSheet[0], def.cropSheet[1], stage)) {
+  const def = resolveSeed(kind);
+  const st = Math.max(0, Math.min(2, stage));
+  // Cây ăn quả thân gỗ to: dùng canvas lớn hơn (không bị ép nhỏ vào 24×28); cây rau theo drawCrop
+  const grownTree = !!(def && def.isTree && st >= 1);
+  const cw = grownTree ? (st === 2 ? 54 : 40) : (soil === 'bare' || (def && def.plantRects && plantsSheet) ? 28 : 24);
+  const ch = grownTree ? (st === 2 ? 72 : 52) : (soil === 'bare' ? 30 : 28);
+  const [c, x] = mk(cw, ch);
+  if (def && def.plantRects && plantsSheet) {
+    const [sx, sy, sw, sh] = def.plantRects[st];
+    const drawn = grownTree
+      ? drawTrimmedRect(x, plantsSheet, sx, sy, sw, sh, cw, ch, true, 'keepBox')
+      : drawCrop(x, plantsSheet, def.plantRects[st], soil);
+    if (drawn) {
+      // gờ đất đè lên chân thân (vạt đất phía sau do treeSoil vẽ riêng, sát mặt đất)
+      const col = grownTree && treeSoilSheet ? TREE_SOIL.indexOf(kind) : -1;
+      if (col >= 0) x.drawImage(treeSoilSheet, col * TS_W + (TS_W - cw) / 2, ((st - 1) * 2 + 1) * TS_H + 72 - ch, cw, ch, 0, 0, cw, ch);
       cache.set(key, c);
       return c;
     }
   }
-  if ((kind === 'wheat' || (kind === 'rice' && stage < 2)) && youngWheatSheet && ripeWheatSheet) {
-    x.imageSmoothingEnabled = false;
-    if (stage === 0) x.drawImage(youngWheatSheet, 0, 160, 32, 32, 0, 4, 24, 24);
-    else if (stage === 1) x.drawImage(youngWheatSheet, 64, 160, 32, 32, 0, 3, 24, 24);
-    else x.drawImage(ripeWheatSheet, 0, 32, 32, 32, 0, 2, 24, 24);
-    cache.set(key, c);
-    return c;
-  }
-
-  if (stage === 0) {
+  if (st === 0) {
     R(x, '#3d2210', 8, 24, 8, 3);
     R(x, '#4e8a5a', 11, 19, 2, 6);
     R(x, '#6db86a', 8, 18, 3, 2);
     R(x, '#6db86a', 13, 18, 3, 2);
-  } else if (stage === 1) {
+  } else if (st === 1) {
     R(x, '#3d2210', 8, 24, 8, 3);
     R(x, '#3d7047', 11, 12, 2, 13);
     R(x, '#5fa85c', 6, 17, 5, 3);
     R(x, '#5fa85c', 13, 15, 5, 3);
     R(x, '#78c973', 10, 9, 4, 4);
     R(x, '#a6e398', 11, 10, 2, 2);
-  } else if (kind === 'rice') {
-    // lúa nước vàng trĩu bông
-    R(x, '#4e7834', 7, 14, 2, 12); R(x, '#4e7834', 11, 12, 2, 14); R(x, '#4e7834', 15, 14, 2, 12);
-    R(x, '#d4a632', 5, 9, 4, 6); R(x, '#f5d25b', 6, 8, 3, 5);
-    R(x, '#d4a632', 10, 7, 4, 6); R(x, '#f5d25b', 11, 6, 3, 5);
-    R(x, '#d4a632', 15, 9, 4, 6); R(x, '#f5d25b', 15, 8, 3, 5);
-  } else if (kind === 'corn') {
-    // cây ngô vàng xanh
-    R(x, '#3d7047', 11, 8, 2, 19);
-    R(x, '#5fa85c', 6, 15, 5, 3); R(x, '#5fa85c', 13, 13, 5, 3);
-    R(x, '#5fa85c', 7, 20, 4, 3); R(x, '#5fa85c', 13, 19, 4, 3);
-    R(x, '#e0a92b', 9, 10, 6, 7); R(x, '#ffe066', 10, 11, 4, 5);
-    R(x, '#f0d878', 11, 5, 2, 4);
   } else {
-    const fi = SEED_IDX[kind];
-    if (flowerSheet && fi !== undefined && fi < 12) {
-      x.imageSmoothingEnabled = false;
-      x.drawImage(flowerSheet, fi * 24, 0, 24, 28, 0, 0, 24, 28);
-    } else {
-      R(x, '#4e8a5a', 11, 13, 2, 14);
-      E_(x, 12, 9, 5, 5, '#e8a0b0');
-      E_(x, 12, 9, 2, 2, '#ffd25a');
-    }
+    R(x, '#4e8a5a', 11, 13, 2, 14);
+    E_(x, 12, 9, 5, 5, '#e8a0b0');
+    E_(x, 12, 9, 2, 2, '#ffd25a');
   }
   cache.set(key, c);
   return c;

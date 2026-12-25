@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quán cà phê pixel</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #1f1a24; color: #efe6c6; font: 14px/1.4 ui-monospace, Menlo, monospace; }
+  canvas { image-rendering: pixelated; cursor: pointer; touch-action: manipulation; }
+  #hud { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; padding: 0 8px; text-align: center; }
+  #money { font-size: 18px; color: #f4d27a; }
+  button { font: inherit; color: #2c1c22; background: #e8cf8f; border: 2px solid #7a4a2c; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  #help { opacity: .8; min-height: 2.8em; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <span id="money"></span><span id="stats"></span>
+  <button id="table"></button><button id="hire"></button><button id="reset">Chơi lại</button>
+</div>
+<canvas id="c" width="384" height="288" aria-label="Quán cà phê: bấm khách để nhận order, bấm cửa để pha"></canvas>
+<div id="help"><div>Bấm khách có dấu ? để nhận order, bấm lại để pha và bưng ra. Bấm cửa quán để pha sẵn 2 ly.</div><div id="message"></div></div>
+<script src="pixel.js"></script>
+<script src="sim.js"></script>
+<script src="cafe.js"></script>
+<!--DATA-->
+<script>
+  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  const buf = new P.Buf(Cafe.W, Cafe.H), sprites = {};
+
+  // phóng theo số nguyên; cửa sổ nhỏ hơn cảnh thì thu vừa khung
+  function fit() {
+    const other = document.getElementById("hud").offsetHeight + document.getElementById("help").offsetHeight + 24;
+    const r = Math.min(innerWidth / Cafe.W, (innerHeight - other) / Cafe.H), s = r >= 1 ? Math.floor(r) : r;
+    canvas.style.width = Cafe.W * s + "px";
+    canvas.style.height = Cafe.H * s + "px";
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  async function load([name, url]) {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width; c.height = img.height;
+    const x = c.getContext("2d");
+    x.drawImage(img, 0, 0);
+    const b = new P.Buf(img.width, img.height);
+    b.px.set(new Uint32Array(x.getImageData(0, 0, img.width, img.height).data.buffer));
+    sprites[name] = b;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  let sim;
+  function newGame() {
+    sim = Sim.create({ seed: Date.now() % 100000, guests: CAST.guests, waiter: CAST.waiter, game: true });
+    for (let i = 0; i < 60; i++) sim.step();           // mở trang là đã có khách đang vào
+    window.cafeSim = sim;
+  }
+  function hud() {
+    $("money").textContent = sim.money + " xu";
+    $("stats").textContent = "Đã phục vụ " + sim.served + " · Bỏ đi " + sim.lost;
+    const table = sim.tablePrice(), hire = sim.waiterPrice();
+    $("table").textContent = table === null ? "Đã đủ bàn" : "Thêm bàn: " + table + " xu";
+    $("table").disabled = table === null || sim.money < table;
+    $("hire").textContent = hire === null ? "Đã có nhân viên" : "Thuê nhân viên: " + hire + " xu";
+    $("hire").disabled = hire === null || sim.money < hire;
+    $("message").textContent = sim.message;
+  }
+  const paint = () => { P.blit(Cafe.draw(buf, sim, sprites, CAST), ctx); hud(); };
+  $("table").onclick = () => { sim.buyTable(); paint(); };
+  $("hire").onclick = () => { sim.hire(); paint(); };
+  $("reset").onclick = () => { newGame(); paint(); };
+  canvas.addEventListener("pointerdown", (e) => {
+    const box = canvas.getBoundingClientRect();
+    sim.click((e.clientX - box.left) * Cafe.W / box.width, (e.clientY - box.top) * Cafe.H / box.height);
+  });
+
+  Promise.all(Object.entries(SPRITES).map(load)).then(() => {
+    newGame();
+    paint();
+    fit();
+    let last = 0;
+    (function loop(now = 0) {
+      if (!last || now - last > 1000) last = now - Cafe.DELAY;   // quay lại tab thì không tua bù
+      let moved = false;
+      while (now - last >= Cafe.DELAY) { sim.step(); last += Cafe.DELAY; moved = true; }
+      if (moved) paint();
+      requestAnimationFrame(loop);
+    })();
+  });
+</script>
+</body>
+</html>

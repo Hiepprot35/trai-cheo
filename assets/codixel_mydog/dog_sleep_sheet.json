@@ -1,0 +1,10 @@
+{
+  "image": "dog_sleep_sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 47,
+  "frames": 40,
+  "columns": 8,
+  "rows": 5,
+  "frameDelayMs": 150,
+  "loop": true
+}

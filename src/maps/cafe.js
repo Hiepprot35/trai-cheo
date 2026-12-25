@@ -10,6 +10,7 @@ export const MENU = [
 ];
 
 // logo treo tường: ảnh do main.js nạp từ logo.png (thay file đó để đổi logo)
+export const MENU_SPOT = { x: 260, y: 148 }; // trước quầy pha chế
 let logoImg = null;
 export const setLogo = img => { logoImg = img; };
 let cafeBgImg = null;
@@ -146,9 +147,9 @@ export function buildCafe() {
     // khách ngồi ghế, khách dạo quanh quán và nhân viên sau quầy: bấm E gần để nghe họ nói
     guests: [
       { x: 136, y: 170, sprite: 'guy', action: 'sip', line: 'Cà phê ở đây ngon lắm, nhất là món sữa đá!' },
-      { x: 344, y: 170, sprite: 'glasses', action: 'wander', line: 'Trời lạnh, ngồi đây ấm hơn hẳn.' },
+      { x: 344, y: 184, sprite: 'glasses', action: 'wander', line: 'Trời lạnh, ngồi đây ấm hơn hẳn.' },
       { x: 84, y: 206, tint: 0xffe6a8, action: 'music', line: 'Mấy bé Chẻo hay ghé quán lắm đó.' },
-      { x: 396, y: 206, sprite: 'guy', tint: 0xd8f0d8, action: 'wander', line: 'Tớ đang đợi bánh flan, thơm quá!' },
+      { x: 396, y: 188, sprite: 'guy', tint: 0xd8f0d8, action: 'wander', line: 'Tớ đang đợi bánh flan, thơm quá!' },
       { x: 46, y: 150, sprite: 'glasses', tint: 0xffd6d6, action: 'wave', line: 'Đêm Giáng Sinh mà ngồi quán thế này thì nhất.' },
       { x: 80, y: 186, sprite: 'guy', action: 'wander', line: 'Quán trang trí Giáng Sinh xinh quá, đang phân vân chọn bánh!' },
       { x: 90, y: 126, sprite: 'guy', action: 'wander', line: 'Quán trang trí Giáng Sinh xinh quá, đang phân vân chọn bánh!' },

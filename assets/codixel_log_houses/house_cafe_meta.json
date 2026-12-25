@@ -1,0 +1,64 @@
+{
+  "name": "house_cafe",
+  "sheet": "house_cafe_sheet.png",
+  "frameWidth": 246,
+  "frameHeight": 190,
+  "columns": 8,
+  "rows": 5,
+  "states": {
+    "idle": {
+      "row": 0,
+      "start": 0,
+      "frames": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "glow": {
+      "row": 1,
+      "start": 8,
+      "frames": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "smoke": {
+      "row": 2,
+      "start": 16,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "door": {
+      "row": 3,
+      "start": 24,
+      "frames": 8,
+      "fps": 10,
+      "loop": false
+    },
+    "live": {
+      "row": 4,
+      "start": 32,
+      "frames": 8,
+      "fps": 7,
+      "loop": true
+    }
+  },
+  "anchor": {
+    "x": 123,
+    "y": 190,
+    "originX": 0.5,
+    "originY": 1
+  },
+  "body": {
+    "x": 8,
+    "y": 32,
+    "width": 230,
+    "height": 158
+  },
+  "door": {
+    "x": 69,
+    "y": 153,
+    "w": 22,
+    "h": 32
+  },
+  "replaces": "house_cafe"
+}

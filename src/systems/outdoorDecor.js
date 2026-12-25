@@ -12,6 +12,13 @@ export const OUTDOOR_CATS = [
 ];
 
 export const OUTDOOR_ITEMS = [
+  // Đèn sáng mạnh
+  { id: 'cx_lamp_post', tex: 'cx_lamp_post', name: 'Đèn cột sáng', desc: 'Sáng rõ, tỏa rộng khi trời tối', price: 90, cat: 'lamp', catLabel: 'Đèn', w: 8, h: 6, scale: 1, walkable: false, glow: { dy: -34, r: 84, c: 1 } },
+  { id: 'cx_lamp_double', tex: 'cx_lamp_double', name: 'Đèn hai bóng', desc: 'Sáng rõ, tỏa rộng khi trời tối', price: 140, cat: 'lamp', catLabel: 'Đèn', w: 8, h: 6, scale: 1, walkable: false, glow: { dy: -26, r: 110, c: 1 } },
+  { id: 'cx_lamp_red', tex: 'cx_lamp_red', name: 'Đèn lồng đỏ', desc: 'Sáng rõ, tỏa rộng khi trời tối', price: 100, cat: 'lamp', catLabel: 'Đèn', w: 8, h: 6, scale: 1, walkable: false, glow: { dy: -24, r: 80, c: 2 } },
+  { id: 'cx_lamp_torch', tex: 'cx_lamp_torch', name: 'Đuốc lửa', desc: 'Sáng rõ, tỏa rộng khi trời tối', price: 60, cat: 'lamp', catLabel: 'Đèn', w: 8, h: 6, scale: 1, walkable: false, glow: { dy: -30, r: 72, c: 2 } },
+  { id: 'cx_bush_0', tex: 'cx_bush_spring_0', name: 'Bụi rậm nhỏ', desc: 'Bụi lá xanh đậm', price: 12, cat: 'tree', catLabel: 'Cây cối', w: 16, h: 8, scale: 1, walkable: false },
+  { id: 'cx_bush_1', tex: 'cx_bush_spring_1', name: 'Bụi rậm lớn', desc: 'Bụi lá xanh đậm', price: 20, cat: 'tree', catLabel: 'Cây cối', w: 24, h: 8, scale: 1, walkable: false },
   // Đèn sân vườn & phố (có ánh sáng tự bật khi trời tối)
   { id: 'prop_stone_lantern', tex: 'prop_stone_lantern', name: 'Đèn đá vườn', desc: 'Tự sáng ánh vàng ấm khi trời tối', price: 65, cat: 'lamp', catLabel: 'Đèn', w: 14, h: 8, scale: 0.95, walkable: false, glow: { dy: -16, r: 44, c: 0 } },
   { id: 'lamp_post', tex: 'lamp_post', name: 'Đèn đường cổ điển', desc: 'Cột đèn sân trại tỏa sáng dịu ban đêm', price: 80, cat: 'lamp', catLabel: 'Đèn', w: 8, h: 6, scale: 1, walkable: false, glow: { dy: -31, r: 58, c: 1 } },
@@ -28,7 +35,7 @@ export const OUTDOOR_ITEMS = [
   { id: 'prop_flowers_lavender', tex: 'prop_flowers_lavender', name: 'Khóm oải hương', desc: 'Đi qua được, sắc tím dịu mắt', price: 30, cat: 'prop', catLabel: 'Tiểu cảnh', w: 20, h: 10, scale: 1, walkable: true },
   { id: 'prop_mushrooms', tex: 'prop_mushrooms', name: 'Cụm nấm rừng', desc: 'Đi qua được, đặt dưới gốc cây cực hợp', price: 20, cat: 'prop', catLabel: 'Tiểu cảnh', w: 22, h: 10, scale: 1, walkable: true },
   { id: 'prop_reeds', tex: 'prop_reeds', name: 'Bụi lau ven ao', desc: 'Đi qua được, trang trí bờ nước tự nhiên', price: 20, cat: 'prop', catLabel: 'Tiểu cảnh', w: 20, h: 10, scale: 1, walkable: true },
-  // Đá lát lối đi (tách từ tilesets/road_copiar.webp)
+  // Đá lát lối đi (tách từ assets/source/tilesets/road_copiar.webp)
   { id: 'road_stone_1', tex: 'road_stone_1', name: 'Phiến đá lát 1', desc: 'Đi qua được, lát lối đi sân vườn tự nhiên', price: 10, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
   { id: 'road_stone_2', tex: 'road_stone_2', name: 'Phiến đá lát 2', desc: 'Đi qua được, lát lối đi xen kẽ cho đỡ đơn điệu', price: 10, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
   { id: 'road_stone_pair_1', tex: 'road_stone_pair_1', name: 'Cặp đá lát chéo', desc: 'Đi qua được, rải ven lối đi rất xinh', price: 8, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
@@ -57,9 +64,18 @@ export const OUTDOOR_ITEMS = [
 
   // Hàng rào & cổng gỗ tự động nối liền theo ô 16×16 (từ bộ submission_daneeklu)
   { id: 'ff_fence_h', tex: 'ff_at_fence_10', autoFence: 'fence', name: 'Hàng rào gỗ', desc: 'Tự động nối liền ngang/dọc/góc/chữ T/+ khi đặt sát nhau', price: 10, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
-  { id: 'ff_fence_gate', tex: 'ff_fence_gate', fenceGroup: 'fence', name: 'Cổng gỗ vòm', desc: 'Đi xuyên qua được, tự nối với hàng rào gỗ hai bên', price: 25, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: true },
-  { id: 'ff_picket_h', tex: 'ff_at_picket_10', autoFence: 'picket', name: 'Rào nan nhọn', desc: 'Tự động nối liền ngang/dọc/góc/chữ T/+ khi đặt sát nhau', price: 12, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
-  { id: 'ff_picket_gate', tex: 'ff_picket_gate', fenceGroup: 'picket', name: 'Cổng rào nhọn', desc: 'Đi xuyên qua được, tự nối với rào nan nhọn hai bên', price: 28, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: true },
+  { id: 'ff_fence_gate', tex: 'ff_fence_gate', fenceGroup: 'fence', name: 'Cổng gỗ', desc: 'Đi xuyên qua được, tự nối với hàng rào gỗ hai bên', price: 25, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: true },
+  { id: 'ff_picket_h', tex: 'ff_at_picket_10', autoFence: 'picket', name: 'Rào trắng', desc: 'Tự động nối liền ngang/dọc/góc/chữ T/+ khi đặt sát nhau', price: 12, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
+  { id: 'ff_picket_gate', tex: 'ff_picket_gate', fenceGroup: 'picket', name: 'Cổng rào trắng', desc: 'Đi xuyên qua được, tự nối với rào trắng hai bên', price: 28, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: true },
+  { id: 'ff_stone_h', tex: 'ff_at_stone_10', autoFence: 'stone', name: 'Tường rào đá', desc: 'Tường đá thấp, tự nối liền khi đặt sát nhau', price: 16, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
+  { id: 'ff_bamboo_h', tex: 'ff_at_bamboo_10', autoFence: 'bamboo', name: 'Rào tre', desc: 'Rào tre xanh, tự nối liền khi đặt sát nhau', price: 11, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
+  // Mảng nền đất 3×3 ô, đi qua được
+  { id: 'nen_cam', tex: 'nen_cam_0', autoTile: 'nen_cam', name: 'Nền đất cam', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 2, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
+  { id: 'nen_cay', tex: 'nen_cay_0', autoTile: 'nen_cay', name: 'Nền đất cày', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 2, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
+  { id: 'nen_am', tex: 'nen_am_0', autoTile: 'nen_am', name: 'Nền đất ẩm', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 2, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
+  { id: 'nen_nut', tex: 'nen_nut_0', autoTile: 'nen_nut', name: 'Nền đất nứt', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 2, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
+  { id: 'nen_soi', tex: 'nen_soi_0', autoTile: 'nen_soi', name: 'Nền đất sỏi', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 3, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
+  { id: 'nen_rom', tex: 'nen_rom_0', autoTile: 'nen_rom', name: 'Nền rơm', desc: 'Đi qua được, lát từng ô, đặt sát nhau tự liền', price: 2, cat: 'prop', catLabel: 'Tiểu cảnh', w: 16, h: 16, scale: 1, walkable: true },
   // Giữ tương thích cho đồ rào cũ đã mua/đặt (tự nối liền luôn)
   { id: 'ff_fence_h_short', tex: 'ff_at_fence_10', autoFence: 'fence', name: 'Rào gỗ (cũ - nối tự động)', desc: 'Tự động nối liền khi đặt cạnh nhau', price: 10, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },
   { id: 'ff_fence_v', tex: 'ff_at_fence_5', autoFence: 'fence', name: 'Rào gỗ dọc (cũ - nối tự động)', desc: 'Tự động nối liền khi đặt cạnh nhau', price: 10, cat: 'fence', catLabel: 'Hàng rào', w: 16, h: 8, scale: 1, walkable: false },

@@ -134,441 +134,9 @@ function giantPine() {
 const bush = () => { const sp = propsSheetImg && propCanvas('bush'); if (sp) return sp; const [c, x] = mk(20, 16); R(x, '#4d7a5a', 2, 6, 16, 8); R(x, '#5f9070', 4, 4, 11, 6); R(x, '#3d6648', 2, 11, 16, 3); R(x, C.snowHi, 4, 3, 10, 3); R(x, C.snowSh, 12, 5, 4, 2); R(x, '#cf4a4a', 6, 9, 2, 2); R(x, '#cf4a4a', 12, 8, 2, 2); return outline(c, '#17342b'); };
 const rock = () => { const sp = propsSheetImg && propCanvas('rock'); if (sp) return sp; const [c, x] = mk(16, 12); R(x, '#9aa0ab', 2, 4, 12, 6); R(x, '#b7bdc7', 3, 3, 8, 4); R(x, C.snowHi, 3, 1, 8, 3); R(x, '#7b818c', 3, 8, 11, 2); return outline(c, '#3b3f4a'); };
 
-/* ---------- nhà gỗ ---------- */
-function cabin(wt, roof, label) {
-  const W = wt * T, H = 6 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  const wall = '#c9905a', wallD = '#a8703f', wallL = '#dba573';
-  // tường
-  R(x, wall, o + 6, 44 + o, W - 12, 42);
-  for (let px = 6; px < W - 6; px += 6) { R(x, wallD, o + px, 44 + o, 1, 42); R(x, wallL, o + px + 1, 44 + o, 1, 42); }
-  R(x, wallD, o + 6, 44 + o, W - 12, 2); R(x, '#8d8478', o + 6, 82 + o, W - 12, 4); R(x, '#a89f93', o + 6, 82 + o, W - 12, 1);
-  R(x, '#7c4a2a', o + 4, 44 + o, 3, 42); R(x, '#7c4a2a', o + W - 7, 44 + o, 3, 42);
-  // mái ngói đỏ có tuyết (đỉnh bo gọn, mái loe nhẹ, bóng đổ dưới diềm)
-  for (let r = 0; r < 46; r++) {
-    const t = r / 45;
-    const curve = Math.pow(1 - t, 1.08);
-    const ins = Math.round(curve * (W / 2 - 8));
-    const x0 = Math.max(0, ins), x1 = Math.min(W, W - ins);
-    const band = Math.floor(r / 5), off = band % 2 ? 4 : 0;
-    const mid = W / 2;
-    for (let px = x0; px < x1; px++) {
-      const seg = (px + off) % 7;
-      const rightSide = px > mid + 2;
-      let col = seg === 0 || r % 5 === 4 ? roof[2] : seg > 4 ? roof[1] : (rightSide ? roof[1] : roof[0]);
-      if (px < x0 + 2 || px >= x1 - 2) col = '#4f2c19';
-      x.fillStyle = col;
-      x.fillRect(o + px, o + 4 + r, 1, 1);
-    }
-    if (r < 22) {
-      for (let px = x0 + 1; px < x1 - 1; px++) {
-        const wave = 10 + Math.sin(px * 0.25) * 2.5 + ((px * 5) % 3);
-        if (r < wave) {
-          x.fillStyle = r >= wave - 2.2 ? C.snowSh : r >= wave - 4 ? '#dbe8f4' : C.snowHi;
-          x.fillRect(o + px, o + 4 + r, 1, 1);
-        }
-      }
-    }
-  }
-  R(x, '#4f2c19', o + Math.floor(W / 2) - 9, o + 3, 18, 3);
-  R(x, C.snowHi, o + Math.floor(W / 2) - 8, o + 2, 16, 2);
-  R(x, '#4f2c19', o + 1, o + 48, W - 2, 2);
-  R(x, '#00000028', o + 6, o + 50, W - 12, 2);
-  for (let px = 2; px < W - 2; px += 5) {
-    const drop = (px % 10 === 0) ? 3 : 2;
-    R(x, C.snowSh, o + px, o + 46, 5, drop);
-    R(x, C.snowHi, o + px, o + 46, 5, 1);
-  }
-  // ống khói
-  R(x, '#8a5a4a', o + W - 28, o - 0, 12, 24); R(x, '#a8705c', o + W - 28, o, 4, 24); R(x, C.snowHi, o + W - 30, o - 1, 16, 4); R(x, C.snowSh, o + W - 30, o + 2, 16, 1);
-  // cửa sổ
-  const win = wx => { R(x, '#f4ead3', o + wx, 54 + o, 18, 18); R(x, '#8fb8d0', o + wx + 2, 56 + o, 14, 14); R(x, '#b8d8e8', o + wx + 2, 56 + o, 14, 5); R(x, '#f4ead3', o + wx + 8, 56 + o, 2, 14); R(x, '#f4ead3', o + wx + 2, 62 + o, 14, 2); R(x, C.snowHi, o + wx - 1, 72 + o, 20, 2); R(x, '#a05a3a', o + wx - 1, 71 + o, 20, 1); };
-  win(14); win(W - 32);
-  // cửa chính
-  const dx = Math.floor(W / 2) - 8;
-  R(x, '#4d2615', o + dx - 2, 56 + o, 20, 30); R(x, '#8a4a2a', o + dx, 58 + o, 16, 28); R(x, '#a05c35', o + dx, 58 + o, 7, 28); R(x, '#6b3820', o + dx + 7, 58 + o, 2, 28);
-  R(x, '#ffd25a', o + dx + 12, 72 + o, 2, 2);
-  R(x, '#2f6b4a', o + dx + 3, 61 + o, 10, 8); R(x, '#8a4a2a', o + dx + 5, 63 + o, 6, 4); R(x, '#d8324a', o + dx + 6, 69 + o, 4, 3); R(x, '#ff6b6b', o + dx + 3, 62 + o, 1, 1); R(x, '#ffe27a', o + dx + 11, 62 + o, 1, 1);
-  R(x, '#cfc6b8', o + dx - 3, 86 + o, 22, 4); R(x, '#e6dfd2', o + dx - 3, 86 + o, 22, 1);
-  // đèn hiên
-  R(x, '#3a2a20', o + dx - 8, 60 + o, 2, 6); R(x, '#ffd980', o + dx - 9, 66 + o, 4, 4);
-  outline(c, '#3a2318');
-  if (label) { const t = pixText(label, '#5a2f14', 8); const bw = t.width + 8, [b, bx] = mk(bw, 14); R(bx, '#d9a066', 0, 0, bw, 12); R(bx, '#f0c58c', 1, 1, bw - 2, 2); R(bx, '#8a5a30', 0, 11, bw, 1); bx.drawImage(t, 4, 2); outline(b, '#3a2318'); x.drawImage(b, Math.floor((W - bw) / 2), 40); R(x, '#3a2318', Math.floor(W / 2) - bw / 2 + 3, 38, 1, 3); R(x, '#3a2318', Math.floor(W / 2) + bw / 2 - 4, 38, 1, 3); }
-  return c;
-}
-
-/* ---------- nhà tầng / biệt thự khu đô thị ---------- */
-function townhouse(wt, roof, label) {
-  const W = wt * T, H = 9 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  const wall2 = '#f2e1c4', wall2D = '#d9c29f', wall1 = '#c9905a', wall1D = '#a8703f', wall1L = '#dba573';
-  // tầng 1 (y: 92..136)
-  R(x, wall1, o + 6, 92 + o, W - 12, 44);
-  for (let px = 6; px < W - 6; px += 6) { R(x, wall1D, o + px, 92 + o, 1, 44); R(x, wall1L, o + px + 1, 92 + o, 1, 44); }
-  R(x, '#8d8478', o + 6, 132 + o, W - 12, 5); R(x, '#a89f93', o + 6, 132 + o, W - 12, 1);
-  R(x, '#7c4a2a', o + 4, 92 + o, 3, 44); R(x, '#7c4a2a', o + W - 7, 92 + o, 3, 44);
-  // tầng 2 (y: 48..92)
-  R(x, wall2, o + 8, 48 + o, W - 16, 44);
-  for (let px = 8; px < W - 8; px += 8) R(x, wall2D, o + px, 48 + o, 1, 44);
-  R(x, '#7c4a2a', o + 6, 48 + o, 3, 44); R(x, '#7c4a2a', o + W - 9, 48 + o, 3, 44);
-  // sàn & lan can ban công tầng 2
-  R(x, '#6e4426', o + 4, 88 + o, W - 8, 6);
-  R(x, '#a8703f', o + 4, 88 + o, W - 8, 2);
-  R(x, '#5a3822', o + 12, 74 + o, W - 24, 2);
-  for (let px = 14; px < W - 12; px += 6) R(x, '#8a5a35', o + px, 76 + o, 2, 12);
-  // chậu hoa nhỏ trên ban công
-  for (const fx of [22, W - 34]) {
-    R(x, '#9e5339', o + fx, 70 + o, 12, 5);
-    R(x, '#3d8052', o + fx + 1, 67 + o, 10, 4);
-    R(x, '#ff7ca8', o + fx + 2, 66 + o, 2, 2);
-    R(x, '#ffe066', o + fx + 7, 67 + o, 2, 2);
-  }
-  // mái ngói 2 tầng có tuyết (đỉnh bo gọn, xà gỗ, tuyết sóng tự nhiên)
-  for (let r = 0; r < 46; r++) {
-    const t = r / 45;
-    const curve = Math.pow(1 - t, 1.08);
-    const ins = Math.round(curve * (W / 2 - 10));
-    const x0 = Math.max(0, ins), x1 = Math.min(W, W - ins);
-    const band = Math.floor(r / 5), off = band % 2 ? 4 : 0;
-    const mid = W / 2;
-    for (let px = x0; px < x1; px++) {
-      const seg = (px + off) % 7;
-      const rightSide = px > mid + 2;
-      let col = seg === 0 || r % 5 === 4 ? roof[2] : seg > 4 ? roof[1] : (rightSide ? roof[1] : roof[0]);
-      if (px < x0 + 2 || px >= x1 - 2) col = '#4f2c19';
-      x.fillStyle = col;
-      x.fillRect(o + px, o + 4 + r, 1, 1);
-    }
-    if (r < 22) {
-      for (let px = x0 + 1; px < x1 - 1; px++) {
-        const wave = 10 + Math.sin(px * 0.22 + 1) * 2.5 + ((px * 3) % 3);
-        if (r < wave) {
-          x.fillStyle = r >= wave - 2.2 ? C.snowSh : r >= wave - 4 ? '#dbe8f4' : C.snowHi;
-          x.fillRect(o + px, o + 4 + r, 1, 1);
-        }
-      }
-    }
-  }
-  R(x, '#4f2c19', o + Math.floor(W / 2) - 11, o + 3, 22, 3);
-  R(x, C.snowHi, o + Math.floor(W / 2) - 10, o + 2, 20, 2);
-  R(x, '#4f2c19', o + 1, o + 48, W - 2, 2);
-  R(x, '#00000028', o + 8, o + 50, W - 16, 2);
-  for (let px = 2; px < W - 2; px += 5) {
-    const drop = (px % 10 === 0) ? 3 : 2;
-    R(x, C.snowSh, o + px, o + 46, 5, drop);
-    R(x, C.snowHi, o + px, o + 46, 5, 1);
-  }
-  // ống khói
-  R(x, '#8a5a4a', o + W - 28, o, 12, 24); R(x, '#a8705c', o + W - 28, o, 4, 24); R(x, C.snowHi, o + W - 30, o - 1, 16, 4);
-  // cửa sổ tầng 2 & cửa kính ban công
-  const win = (wx, wy) => { R(x, '#f4ead3', o + wx, wy + o, 18, 18); R(x, '#8fb8d0', o + wx + 2, wy + 2 + o, 14, 14); R(x, '#b8d8e8', o + wx + 2, wy + 2 + o, 14, 5); R(x, '#f4ead3', o + wx + 8, wy + 2 + o, 2, 14); R(x, '#f4ead3', o + wx + 2, wy + 8 + o, 14, 2); R(x, C.snowHi, o + wx - 1, wy + 18 + o, 20, 2); };
-  win(18, 54); win(W - 36, 54);
-  const bx0 = Math.floor(W / 2) - 10;
-  R(x, '#5e3c23', o + bx0, 56 + o, 20, 32); R(x, '#8fb8d0', o + bx0 + 2, 58 + o, 16, 28); R(x, '#ffe699', o + bx0 + 2, 70 + o, 16, 16); R(x, '#5e3c23', o + bx0 + 9, 58 + o, 2, 28);
-  // cửa sổ tầng 1
-  win(14, 102); win(W - 32, 102);
-  // cửa chính tầng 1
-  const dx = Math.floor(W / 2) - 9;
-  R(x, '#4d2615', o + dx - 2, 104 + o, 22, 32); R(x, '#8a4a2a', o + dx, 106 + o, 18, 30); R(x, '#a05c35', o + dx, 106 + o, 8, 30); R(x, '#6b3820', o + dx + 8, 106 + o, 2, 30);
-  R(x, '#ffd25a', o + dx + 13, 121 + o, 2, 2);
-  R(x, '#2f6b4a', o + dx + 4, 110 + o, 10, 8); R(x, '#8a4a2a', o + dx + 6, 112 + o, 6, 4); R(x, '#d8324a', o + dx + 7, 118 + o, 4, 3);
-  R(x, '#cfc6b8', o + dx - 4, 136 + o, 26, 4); R(x, '#e6dfd2', o + dx - 4, 136 + o, 26, 1);
-  // đèn hiên
-  R(x, '#3a2a20', o + dx - 9, 108 + o, 2, 6); R(x, '#ffd980', o + dx - 10, 114 + o, 4, 4);
-  R(x, '#3a2a20', o + dx + 24, 108 + o, 2, 6); R(x, '#ffd980', o + dx + 23, 114 + o, 4, 4);
-  outline(c, '#3a2318');
-  if (label) { const t = pixText(label, '#5a2f14', 8); const bw = t.width + 8, [b, bx] = mk(bw, 14); R(bx, '#d9a066', 0, 0, bw, 12); R(bx, '#f0c58c', 1, 1, bw - 2, 2); R(bx, '#8a5a30', 0, 11, bw, 1); bx.drawImage(t, 4, 2); outline(b, '#3a2318'); x.drawImage(b, Math.floor((W - bw) / 2), 90); }
-  return c;
-}
-
-/* ---------- chung cư mini 3 tầng kiểu đô thị ---------- */
-function apartment(wt, wallCol = '#e6d8c3', accentCol = '#4f6d8a', label) {
-  const W = wt * T, H = 11 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  const wallD = '#c7b69d', trim = '#f5efe4';
-  R(x, wallCol, o + 6, 22 + o, W - 12, 148);
-  R(x, wallD, o + W - 14, 22 + o, 8, 148);
-  for (const fy of [68, 114]) { R(x, accentCol, o + 4, fy + o, W - 8, 5); R(x, '#ffffff30', o + 4, fy + o, W - 8, 1); }
-  R(x, '#7d828c', o + 6, 158 + o, W - 12, 12);
-  R(x, '#9ea4b0', o + 6, 158 + o, W - 12, 2);
-  R(x, accentCol, o + 2, 14 + o, W - 4, 10);
-  R(x, '#ffffff35', o + 2, 14 + o, W - 4, 2);
-  R(x, '#32485e', o + 2, 22 + o, W - 4, 2);
-  for (let px = 6; px < W - 6; px += 8) R(x, '#32485e', o + px, 20 + o, 3, 2);
-  R(x, '#00000024', o + 6, 24 + o, W - 12, 3);
-  for (let px = 2; px < W - 2; px++) {
-    const h = 3 + ((px % 11 === 0) ? 1 : 0);
-    R(x, C.snowHi, o + px, 11 + o, 1, h);
-    R(x, C.snowSh, o + px, 11 + o + h, 1, 1);
-  }
-  R(x, '#8c96a6', o + 18, 2 + o, 14, 10); R(x, '#b8c2d1', o + 20, 3 + o, 4, 8); R(x, C.snowHi, o + 17, 1 + o, 16, 2);
-  R(x, '#7a523e', o + W - 28, 3 + o, 10, 9); R(x, C.snowHi, o + W - 29, 2 + o, 12, 2);
-  const cols = Math.max(2, Math.floor((W - 28) / 28));
-  const gap = Math.floor((W - 20 - cols * 18) / (cols + 1));
-  for (const wy of [34, 80]) {
-    for (let i = 0; i < cols; i++) {
-      const wx = 10 + gap + i * (18 + gap);
-      R(x, trim, o + wx, wy + o, 18, 22);
-      R(x, '#7da8c4', o + wx + 2, wy + 2 + o, 14, 18);
-      R(x, (i + wy) % 3 === 0 ? '#ffe596' : '#a8d0e6', o + wx + 2, wy + 2 + o, 14, 10);
-      R(x, trim, o + wx + 8, wy + 2 + o, 2, 18);
-      R(x, trim, o + wx + 2, wy + 10 + o, 14, 2);
-      R(x, C.snowHi, o + wx - 1, wy + 22 + o, 20, 2);
-      R(x, '#5a6370', o + wx - 1, wy + 23 + o, 20, 1);
-    }
-  }
-  R(x, '#cfd6de', o + W - 24, 58 + o, 10, 7); R(x, '#6e7682', o + W - 22, 60 + o, 4, 4);
-  R(x, '#cfd6de', o + 14, 104 + o, 10, 7); R(x, '#6e7682', o + 16, 106 + o, 4, 4);
-  const dx = Math.floor(W / 2) - 11;
-  R(x, accentCol, o + dx - 6, 128 + o, 34, 8);
-  R(x, C.snowHi, o + dx - 6, 126 + o, 34, 3);
-  R(x, '#3d281a', o + dx, 136 + o, 22, 34);
-  R(x, '#9bc6e0', o + dx + 2, 138 + o, 8, 28); R(x, '#9bc6e0', o + dx + 12, 138 + o, 8, 28);
-  R(x, '#ffe699', o + dx + 2, 152 + o, 8, 12); R(x, '#ffe699', o + dx + 12, 152 + o, 8, 12);
-  R(x, '#ffd25a', o + dx + 10, 152 + o, 2, 4);
-  R(x, '#cfc6b8', o + dx - 4, 169 + o, 30, 3);
-  if (W >= 100) {
-    for (const wx of [14, W - 30]) {
-      R(x, trim, o + wx, 132 + o, 16, 18);
-      R(x, '#8ab4cf', o + wx + 2, 134 + o, 12, 14);
-      R(x, '#ffe596', o + wx + 2, 140 + o, 12, 8);
-      R(x, trim, o + wx + 7, 134 + o, 2, 14);
-    }
-  }
-  outline(c, '#2d241e');
-  if (label) {
-    const t = pixText(label, '#ffffff', 7, true);
-    const bw = Math.min(W - 10, t.width + 8), [b, bx] = mk(bw, 13);
-    R(bx, accentCol, 0, 0, bw, 11); R(bx, '#ffffff38', 1, 1, bw - 2, 2);
-    bx.drawImage(t, Math.floor((bw - t.width) / 2), 2);
-    outline(b, '#1f2833');
-    x.drawImage(b, Math.floor((W - bw) / 2), 116);
-  }
-  return c;
-}
-
-/* ---------- nhà phố kinh doanh / shophouse 2 tầng có mái hiên sọc ---------- */
-function shopHouse(wt, awnA = '#c44d3b', awnB = '#fff4e4', wallCol = '#f2e1c4', label) {
-  const W = wt * T, H = 8.5 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  const roof = '#4f5d70', roofD = '#394554';
-  R(x, wallCol, o + 6, 28 + o, W - 12, 54);
-  R(x, '#00000018', o + W - 14, 28 + o, 8, 54);
-  // mái Mansard ngói đá phiến vát cạnh
-  for (let r = 0; r < 16; r++) {
-    const ins = Math.max(0, Math.round((1 - r / 15) * 4));
-    const band = Math.floor(r / 4), off = band % 2 ? 4 : 0;
-    for (let px = 2 + ins; px < W - 2 - ins; px++) {
-      const seg = (px + off) % 8;
-      let col = seg === 0 || r % 4 === 3 ? '#2c3745' : seg > 5 ? roofD : '#5d6e85';
-      if (px === 2 + ins || px === W - 3 - ins) col = '#2c3745';
-      x.fillStyle = col;
-      x.fillRect(o + px, o + 14 + r, 1, 1);
-    }
-  }
-  R(x, '#6e8096', o + 5, 12 + o, W - 10, 2);
-  R(x, '#2c3745', o + 1, 29 + o, W - 2, 2);
-  R(x, '#00000024', o + 6, 31 + o, W - 12, 3);
-  for (let px = 5; px < W - 5; px++) {
-    const d = (px % 9 < 3) ? 1 : 0;
-    R(x, C.snowHi, o + px, 10 + o, 1, 3 + d);
-    R(x, C.snowSh, o + px, 13 + o + d, 1, 1);
-  }
-  for (let px = 2; px < W - 2; px += 7) R(x, C.snowHi, o + px, 28 + o, 4, 1);
-  const winCount = W >= 110 ? 3 : 2;
-  const gap = Math.floor((W - 18 - winCount * 16) / (winCount + 1));
-  for (let i = 0; i < winCount; i++) {
-    const wx = 9 + gap + i * (16 + gap);
-    R(x, '#ffffff', o + wx, 38 + o, 16, 20);
-    R(x, '#8bb6d1', o + wx + 2, 40 + o, 12, 16);
-    R(x, i % 2 ? '#ffe599' : '#c0e1f2', o + wx + 2, 40 + o, 12, 8);
-    R(x, '#ffffff', o + wx + 7, 40 + o, 2, 16);
-    R(x, '#ffffff', o + wx + 2, 48 + o, 12, 2);
-    R(x, '#965138', o + wx - 1, 58 + o, 18, 4);
-    R(x, '#3d7d50', o + wx + 1, 56 + o, 14, 3);
-    R(x, '#ff7ca8', o + wx + 3, 55 + o, 2, 2);
-    R(x, '#ffd966', o + wx + 11, 56 + o, 2, 2);
-  }
-  R(x, '#7c5338', o + 5, 76 + o, W - 10, 56);
-  R(x, '#5a3a26', o + 5, 126 + o, W - 10, 6);
-  for (let px = 4; px < W - 4; px += 6) {
-    const stripe = ((px >> 1) % 2 === 0) ? awnA : awnB;
-    R(x, stripe, o + px, 72 + o, 6, 12);
-    R(x, '#00000020', o + px, 82 + o, 6, 2);
-  }
-  R(x, C.snowHi, o + 4, 70 + o, W - 8, 3);
-  const dw = 20, dx = Math.floor(W / 2) - 10;
-  R(x, '#42281a', o + dx - 2, 88 + o, dw + 4, 42);
-  R(x, '#ffe9a8', o + dx, 90 + o, dw, 38);
-  R(x, '#a9d3ea', o + dx, 90 + o, dw, 14);
-  R(x, '#42281a', o + dx + 9, 90 + o, 2, 38);
-  R(x, '#ffd25a', o + dx + 13, 110 + o, 2, 3);
-  if (dx - 12 > 14) {
-    const sw = dx - 14;
-    for (const sx of [10, dx + dw + 4]) {
-      R(x, '#42281a', o + sx - 1, 92 + o, sw + 2, 28);
-      R(x, '#fff0c4', o + sx, 93 + o, sw, 26);
-      R(x, '#a9d3ea', o + sx, 93 + o, sw, 10);
-      R(x, awnA, o + sx + 3, 110 + o, Math.max(4, sw - 12), 7);
-      R(x, '#6e9c78', o + sx + sw - 7, 106 + o, 5, 11);
-    }
-  }
-  R(x, '#cfc6b8', o + dx - 4, 130 + o, dw + 8, 4);
-  outline(c, '#332218');
-  if (label) {
-    const t = pixText(label, '#fff8e8', 7, true);
-    const bw = Math.min(W - 8, t.width + 8), [b, bx] = mk(bw, 13);
-    R(bx, awnA, 0, 0, bw, 11); R(bx, '#ffffff35', 1, 1, bw - 2, 2);
-    bx.drawImage(t, Math.floor((bw - t.width) / 2), 2);
-    outline(b, '#2e1d14');
-    x.drawImage(b, Math.floor((W - bw) / 2), 62);
-  }
-  return c;
-}
-
-/* ---------- nhà phố hiện đại 2 tầng mái bằng ---------- */
-function villaModern(wt, wallCol = '#e9e4da', roofCol = '#4a5568', label) {
-  const W = wt * T, H = 8 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  R(x, wallCol, o + 6, 20 + o, W - 12, 102);
-  R(x, '#cfc8bc', o + W - 16, 20 + o, 10, 102);
-  R(x, '#9c6e46', o + 8, 22 + o, 24, 98);
-  for (let px = 10; px < 32; px += 4) R(x, '#7d5432', o + px, 22 + o, 1, 98);
-  // mái bằng hiện đại có viền coping + bóng đổ
-  R(x, '#64748b', o + 1, 14 + o, W - 2, 3);
-  R(x, roofCol, o + 2, 17 + o, W - 4, 5);
-  R(x, '#2d3748', o + 2, 21 + o, W - 4, 2);
-  R(x, '#00000024', o + 6, 23 + o, W - 12, 3);
-  for (let px = 1; px < W - 1; px++) {
-    const d = (px % 13 < 4) ? 1 : 0;
-    R(x, C.snowHi, o + px, 11 + o, 1, 3 + d);
-    R(x, C.snowSh, o + px, 14 + o + d, 1, 1);
-  }
-  R(x, '#2d3748', o + 38, 30 + o, W - 52, 28);
-  R(x, '#8cc2de', o + 40, 32 + o, W - 56, 24);
-  R(x, '#ffe79e', o + 40, 42 + o, W - 56, 14);
-  R(x, '#2d3748', o + 38 + Math.floor((W - 52) / 2), 30 + o, 2, 28);
-  R(x, roofCol, o + 4, 62 + o, W - 8, 6);
-  R(x, C.snowHi, o + 38, 59 + o, W - 46, 3);
-  const dx = Math.floor(W / 2) - 8;
-  R(x, '#4f3320', o + dx - 1, 86 + o, 18, 34);
-  R(x, '#8f5a34', o + dx + 1, 88 + o, 14, 32);
-  R(x, '#ffd25a', o + dx + 12, 104 + o, 2, 2);
-  R(x, '#ffe27a', o + dx - 6, 94 + o, 3, 4);
-  R(x, '#ffe27a', o + dx + 20, 94 + o, 3, 4);
-  if (W >= 96) {
-    R(x, '#2d3748', o + W - 34, 82 + o, 22, 22);
-    R(x, '#9bc6e0', o + W - 32, 84 + o, 18, 18);
-    R(x, '#ffe599', o + W - 32, 92 + o, 18, 10);
-  }
-  R(x, '#7d828c', o + 6, 118 + o, W - 12, 4);
-  R(x, '#cfc6b8', o + dx - 4, 121 + o, 24, 3);
-  outline(c, '#2d2926');
-  if (label) {
-    const t = pixText(label, '#f7fafc', 7, true);
-    const bw = Math.min(W - 8, t.width + 8), [b, bx] = mk(bw, 12);
-    R(bx, roofCol, 0, 0, bw, 10); bx.drawImage(t, Math.floor((bw - t.width) / 2), 1);
-    outline(b, '#1f242d');
-    x.drawImage(b, Math.floor((W - bw) / 2), 62);
-  }
-  return c;
-}
-
 /* ---------- nhà 2 tầng nhìn mặt ngang (side-view horizontal townhouse) ---------- */
 
 /* ---------- nhà 2 tầng góc nhìn ngang thẳng (orthographic 2.5D side-view) ---------- */
-
-/* ---------- dãy nhà phố 2 tầng nằm ngang (side-view rowhouse) ---------- */
-function rowHouseH(wt = 10, roof = ['#4e8a5a', '#3f7249', '#2e5436'], label) {
-  const W = wt * T, H = 8.5 * T, [c, x] = mk(W + 2, H + 2), o = 1;
-  const walls2 = ['#f4e8d4', '#e8dfd1', '#f7ede0'];
-  const walls1 = ['#d9b388', '#caa176', '#dbb992'];
-  const trim = '#5f3b22';
-  const units = 3, uw = Math.floor((W - 12) / units);
-
-  // ---- Tường & cửa từng căn liền kề 2 tầng ----
-  for (let u = 0; u < units; u++) {
-    const ux = 6 + u * uw;
-    // tầng 2
-    R(x, walls2[u % walls2.length], o + ux, 42 + o, uw, 42);
-    R(x, '#00000018', o + ux, 42 + o, uw, 3);
-    // tầng 1
-    R(x, walls1[u % walls1.length], o + ux, 84 + o, uw, 44);
-    R(x, '#8d8478', o + ux, 122 + o, uw, 6);
-    R(x, '#a89f93', o + ux, 122 + o, uw, 1);
-    // cột ngăn giữa các căn
-    R(x, trim, o + ux, 42 + o, 2, 86);
-    if (u === units - 1) R(x, trim, o + ux + uw - 2, 42 + o, 2, 86);
-
-    // 2 cửa sổ tầng 2 mỗi căn
-    for (let wi = 0; wi < 2; wi++) {
-      const wx = ux + 6 + wi * 20;
-      if (wx + 16 > ux + uw - 4) continue;
-      R(x, '#f5efe4', o + wx, 52 + o, 14, 18);
-      R(x, '#8ab4cf', o + wx + 2, 54 + o, 10, 14);
-      R(x, (u + wi) % 2 ? '#ffe599' : '#c0e1f2', o + wx + 2, 60 + o, 10, 8);
-      R(x, '#f5efe4', o + wx + 6, 54 + o, 2, 14);
-      R(x, '#965138', o + wx - 1, 70 + o, 16, 3);
-    }
-    // cửa chính + 1 cửa sổ tầng 1
-    const dx = ux + 6;
-    R(x, '#4d2615', o + dx, 94 + o, 16, 32);
-    R(x, u === 1 ? '#4a627a' : '#8a4a2a', o + dx + 1, 95 + o, 14, 31);
-    R(x, '#ffd25a', o + dx + 11, 112 + o, 2, 2);
-    R(x, roof[0], o + dx - 2, 91 + o, 20, 4);
-    R(x, C.snowHi, o + dx - 2, 89 + o, 20, 2);
-    const wx1 = ux + 26;
-    if (wx1 + 16 < ux + uw - 2) {
-      R(x, '#f5efe4', o + wx1, 95 + o, 16, 18);
-      R(x, '#8ab4cf', o + wx1 + 2, 97 + o, 12, 14);
-      R(x, '#ffe599', o + wx1 + 2, 103 + o, 12, 8);
-      R(x, '#f5efe4', o + wx1 + 7, 97 + o, 2, 14);
-    }
-  }
-  // gờ ngang phân tầng 1 & 2 liền mạch
-  R(x, trim, o + 3, 81 + o, W - 6, 5);
-  R(x, '#8a5a35', o + 3, 81 + o, W - 6, 2);
-  // mái dài liền mạch vát cạnh, tuyết sóng tự nhiên & 2 ống khói gạch nhỏ
-  for (let r = 0; r < 30; r++) {
-    const ins = Math.max(0, Math.round((1 - r / 29) * 3));
-    const band = Math.floor(r / 5), off = band % 2 ? 4 : 0;
-    for (let px = 2 + ins; px < W - 2 - ins; px++) {
-      const seg = (px + off) % 7;
-      let col = seg === 0 || r % 5 === 4 ? roof[2] : seg > 4 ? roof[1] : roof[0];
-      if (px === 2 + ins || px === W - 3 - ins) col = '#4f2c19';
-      x.fillStyle = col;
-      x.fillRect(o + px, o + 12 + r, 1, 1);
-    }
-    if (r < 16) {
-      for (let px = 3 + ins; px < W - 3 - ins; px++) {
-        const wave = 8 + Math.sin(px * 0.2 + 0.8) * 2.5 + ((px * 5) % 2);
-        if (r < wave) {
-          x.fillStyle = r >= wave - 2 ? C.snowSh : r >= wave - 3.5 ? '#dbe8f4' : C.snowHi;
-          x.fillRect(o + px, o + 12 + r, 1, 1);
-        }
-      }
-    }
-  }
-  for (const chx of [Math.floor(W * 0.24), Math.floor(W * 0.72)]) {
-    R(x, '#8a5a4a', o + chx, o + 2, 10, 12);
-    R(x, '#a8705c', o + chx, o + 2, 4, 12);
-    R(x, C.snowHi, o + chx - 1, o + 1, 12, 3);
-    R(x, C.snowSh, o + chx - 1, o + 3, 12, 1);
-  }
-  R(x, '#4f2c19', o + 4, 10 + o, W - 8, 3);
-  R(x, C.snowHi, o + 5, 9 + o, W - 10, 2);
-  R(x, '#4f2c19', o + 1, 41 + o, W - 2, 2);
-  R(x, '#00000028', o + 6, 43 + o, W - 12, 2);
-  for (let px = 2; px < W - 2; px += 5) {
-    const drop = (px % 10 === 0) ? 3 : 2;
-    R(x, C.snowSh, o + px, 40 + o, 5, drop);
-    R(x, C.snowHi, o + px, 40 + o, 5, 1);
-  }
-  outline(c, '#3a2318');
-  if (label) {
-    const t = pixText(label, '#fff6dc', 7, true);
-    const bw = Math.min(W - 10, t.width + 8), [b, bx] = mk(bw, 11);
-    R(bx, roof[1], 0, 0, bw, 10); bx.drawImage(t, Math.floor((bw - t.width) / 2), 1);
-    outline(b, '#2e1d14');
-    x.drawImage(b, Math.floor((W - bw) / 2), 77);
-  }
-  return c;
-}
 
 /* ---------- biển phân khu đô thị ---------- */
 function zoneSign(label) {
@@ -608,13 +176,6 @@ function snowman() {
   R(x, '#6b4630', 1, 11, 4, 1); R(x, '#6b4630', 16, 10, 4, 1);
   return outline(c, '#3b4a63');
 }
-function lamp() {
-  const sp = propsSheetImg && propCanvas('lamp'); if (sp) return sp;
-  const [c, x] = mk(10, 36);
-  R(x, '#3a3a46', 4, 8, 2, 26); R(x, '#4f4f5e', 2, 33, 6, 2); R(x, '#3a3a46', 2, 4, 6, 4); R(x, '#ffe39a', 3, 1, 4, 5); R(x, '#fff6d5', 4, 2, 2, 2); R(x, C.snowHi, 2, 0, 6, 2);
-  R(x, '#2f6b4a', 3, 14, 4, 3); R(x, '#d8324a', 4, 14, 2, 1);
-  return outline(c, '#22222c');
-}
 function gifts() {
   const sp = propsSheetImg && propCanvas('gifts'); if (sp) return sp;
   const [c, x] = mk(24, 16);
@@ -623,21 +184,12 @@ function gifts() {
   return outline(c, '#3a2318');
 }
 function hay() { const sp = propsSheetImg && propCanvas('hay'); if (sp) return sp; const [c, x] = mk(20, 16); R(x, '#e3bf62', 1, 3, 18, 11); R(x, '#f2d684', 1, 3, 18, 3); R(x, '#c99a3e', 1, 12, 18, 2); for (let i = 0; i < 6; i++) R(x, '#b98a35', 3 + i * 3, 6 + (i % 2) * 2, 1, 5); R(x, C.snowHi, 3, 1, 12, 3); return outline(c, '#4a3326'); }
-function barrel() { const sp = propsSheetImg && propCanvas('barrel'); if (sp) return sp; const [c, x] = mk(14, 18); R(x, '#a8703f', 1, 2, 12, 14); R(x, '#c58a52', 1, 2, 4, 14); R(x, '#6b4630', 1, 5, 12, 1); R(x, '#6b4630', 1, 12, 12, 1); R(x, C.snowHi, 1, 1, 12, 3); return outline(c, '#3a2318'); }
 function bench() { const sp = propsSheetImg && propCanvas('bench'); if (sp) return sp; const [c, x] = mk(28, 16); R(x, '#c58a52', 1, 4, 26, 4); R(x, '#dba573', 1, 4, 26, 1); R(x, '#a8703f', 2, 8, 2, 6); R(x, '#a8703f', 24, 8, 2, 6); R(x, '#a8703f', 1, 1, 26, 2); R(x, C.snowHi, 3, 0, 22, 2); return outline(c, '#3a2318'); }
-function fenceH() { const sp = propsSheetImg && propCanvas('fenceH'); if (sp) return sp; const [c, x] = mk(T, 20); R(x, '#8a5a30', 0, 7, T, 2); R(x, '#8a5a30', 0, 12, T, 2); R(x, '#c58a52', 5, 3, 5, 16); R(x, '#dba573', 5, 3, 2, 16); R(x, C.snowHi, 4, 2, 7, 2); R(x, '#8a5a30', 0, 7, T, 1); return outline(c, '#3a2318'); }
 function ball16(col) { const [c, x] = mk(7, 7); for (let y = 0; y < 7; y++) for (let i = 0; i < 7; i++) if ((i - 3) ** 2 + (y - 3) ** 2 <= 9) R(x, i + y < 5 ? '#ff8a8a' : col, i, y, 1, 1); R(x, '#fff', 2, 1, 2, 1); return outline(c, '#4a1a1a'); }
 function heart() {
   const [c, x] = mk(9, 8), rows = ['.xx...xx.', 'xxxx.xxxx', 'xxxxxxxxx', 'xxxxxxxxx', '.xxxxxxx.', '..xxxxx..', '...xxx...', '....x....'];
   rows.forEach((r, y) => [...r].forEach((ch, i) => { if (ch === 'x') R(x, y < 2 && i < 4 ? '#ff8aa0' : '#ff4f74', i, y, 1, 1); }));
   return outline(c, '#7a1f3a');
-}
-function mat() {
-  const [c, x] = mk(30, 20); R(x, '#8a93b8', 1, 1, 28, 18); R(x, '#6e769c', 1, 1, 28, 1); R(x, '#6e769c', 1, 18, 28, 1);
-  for (let i = 1; i < 29; i += 2) { R(x, '#a3abd0', i, 1, 1, 1); R(x, '#a3abd0', i + 1, 18, 1, 1); }
-  const flower = (fx, fy, r) => { for (let a = 0; a < 6.28; a += 1.05) R(x, '#e9a050', fx + Math.cos(a) * r, fy + Math.sin(a) * r * .8, 3, 3); R(x, '#f6e6c8', fx, fy, 3, 3); };
-  flower(9, 8, 4); flower(21, 12, 3.5);
-  return outline(c, '#46496a');
 }
 function icon(kind) {
   const [c, x] = mk(16, 16);
@@ -668,12 +220,9 @@ const PROP_RECTS = {
   bush: [64, 0, 20, 16],
   rock: [84, 0, 16, 12],
   snowman: [100, 0, 20, 28],
-  lamp: [120, 0, 10, 36],
   gifts: [130, 0, 24, 16],
   hay: [154, 0, 20, 16],
-  barrel: [174, 0, 14, 18],
   bench: [188, 0, 28, 16],
-  fenceH: [216, 0, 16, 20],
   kennel_0: [0, 40, 30, 28],
   kennel_1: [32, 40, 30, 28],
   kennel_2: [64, 40, 30, 28],
@@ -689,9 +238,9 @@ function propCanvas(name) {
   x.drawImage(propsSheetImg, sx, sy, sw, sh, 0, 0, sw, sh);
   return propCache[name] = c;
 }
-/* ---------- NPC & dân làng: assets/characters/chibi/npc/*.png (scripts/chibi/export.py) ----------
-   Ô 32x47: hàng 0 nhìn xuống, 1 nhìn trái (không dùng ở đây), 2 nhìn phải, 3 nhìn lên; cột 0-3 là 4 khung bước. */
-const NPC_CAST_OF = { barista: 'innkeeper', guy: 'carpenter', glasses: 'doctor', blonde: 'baker', blondGuy: 'musician', frenchLady: 'librarian', artist: 'painter', deptHead: 'sailor', chairman: 'mayor', hrm: 'nurse', lead: 'adventurer', girlBlue: 'student', farmer: 'gardener', florist: 'florist', chef: 'chef', student: 'student', elder: 'grandma', postman: 'postman', musician: 'musician', miko: 'princess', baker: 'baker', tourist: 'adventurer', hoodie: 'kid_boy', shopper_girl: 'kid_girl', shopper_boy: 'kid_boy', shopper_aunt: 'innkeeper', shopper_uncle: 'fisherman', shopper_grandma: 'grandma', shopper_baker: 'baker', shopper_tourist: 'adventurer', shopper_hoodie: 'carpenter', shopper_school: 'student', shopper_office: 'guard', npc_bat_trang: 'blacksmith', npc_troll: 'miner', npc_livestock_seller: 'rancher', haku: 'river_spirit', npc_haku: 'river_spirit' };
+/* ---------- NPC & dân làng: assets/codixel_villagers/export/npc/*.png (export.cjs) ----------
+   Sheet 4 cột x 4 hàng, ô 48x48: hàng 0 nhìn xuống, 1 nhìn trái (không dùng ở đây), 2 nhìn phải, 3 nhìn lên; cột 0-3 là 4 khung bước. */
+const NPC_CAST_OF = { barista: 'innkeeper', guy: 'carpenter', glasses: 'doctor', blonde: 'baker', blondGuy: 'musician', frenchLady: 'librarian', artist: 'painter', deptHead: 'sailor', chairman: 'mayor', hrm: 'nurse', lead: 'adventurer', girlBlue: 'student', farmer: 'gardener', florist: 'florist', chef: 'chef', student: 'student', elder: 'grandma', postman: 'postman', musician: 'musician', miko: 'princess', baker: 'baker', tourist: 'adventurer', hoodie: 'kid_boy', shopper_girl: 'kid_girl', shopper_boy: 'kid_boy', shopper_aunt: 'innkeeper', shopper_uncle: 'fisherman', shopper_grandma: 'grandma', shopper_baker: 'baker', shopper_tourist: 'adventurer', shopper_hoodie: 'carpenter', shopper_school: 'student', shopper_office: 'guard', npc_livestock_seller: 'rancher', };
 const NPC_CAST_POOL = [...new Set(Object.values(NPC_CAST_OF))];
 const NPC_CAST_GIRLS = ['florist', 'blonde', 'miko', 'hrm', 'girlBlue', 'barista', 'frenchLady', 'elder'];
 const NPC_FOLK_ALIAS = { npc_postman: 'postman', npc_florist: 'florist', npc_miko: 'miko', npc_musician: 'musician', npc_elder: 'elder', npc_farmer: 'farmer', npc_chef: 'chef', npc_student: 'student' };
@@ -701,6 +250,7 @@ const castCache = {};
 const strHash = str => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; };
 function castNameOf(kind) {
   const k = NPC_FOLK_ALIAS[kind] || kind;
+  if (String(k).startsWith('lang_')) return k;   // dân làng riêng: gọi thẳng theo tên file
   return NPC_CAST_OF[k] || NPC_CAST_POOL[strHash(String(kind)) % NPC_CAST_POOL.length];
 }
 // d: 'down' | 'side' | 'up' | 'idle'; fi: khung bước (0-3), idle dùng khung 0 hoặc 2 (đứng yên, không nhún)
@@ -709,8 +259,11 @@ function castFrame(name, d, fi) {
   if (castCache[key]) return castCache[key];
   const row = d === 'side' ? 2 : d === 'up' ? 3 : 0;
   const col = d === 'idle' ? (fi ? 2 : 0) : fi;
-  const [c, x] = mk(32, 47);
-  x.drawImage(castImgs[name], col * 32, row * 47, 32, 47, 0, 0, 32, 47);
+  // cỡ ô suy từ ảnh (sheet luôn 4 cột x 4 hàng)
+  const img = castImgs[name], w = img.width / 4, h = img.height / 4;
+  const [c, x] = mk(w, h);
+  x.drawImage(img, col * w, row * h, w, h, 0, 0, w, h);
+  c._s = heroScale();   // cùng cỡ với nhân vật chính
   return castCache[key] = c;
 }
 // khung trống cho lúc ảnh chưa nạp xong
@@ -721,9 +274,13 @@ function girl(dir, f, outfitId) {
   if (dir === 'up' || dir === 'side') return castFrame(name, dir, f & 3);
   return castFrame(name, 'idle', (typeof G !== 'undefined' ? Math.floor(G.t * 1.6) : 0) & 1);
 }
-/* ---------- người chơi: assets/characters/chibi/hero.png + hero.json ----------
-   Cỡ ô, hàng và số khung của từng động tác lấy từ HERO_ANIM (scripts/chibi/export.py sinh ra).
+/* ---------- người chơi: assets/codixel_villagers/export/hero.png + hero.json ----------
+   Cỡ ô, điểm đặt chân, hàng và số khung của từng động tác lấy từ HERO_ANIM (assets/codixel_villagers/export.cjs sinh ra).
    Cột = hướng * slots + khung. */
+// điểm đặt chân trong ô; sheet không khai anchor thì chân nằm cách đáy ô 2px
+const heroFoot = () => HERO_ANIM.anchor || [HERO_ANIM.cell[0] / 2, HERO_ANIM.cell[1] - 2];
+// hệ số thu nhỏ riêng của sheet nhân vật chính (nhân thêm với tỉ lệ nhân vật của cảnh)
+const heroScale = () => HERO_ANIM.scale || 1;
 let farmerHeroImg = null;
 const heroCache = {};
 function hero(dir, f, _outfitId, action = 'walk') {
@@ -744,9 +301,10 @@ function heroSit(_outfitId) {
   const base = hero('down', 0, null, 'idle');
   const { width: w, height: h } = base;
   const [c, x] = mk(w, h);
-  // thân trên hạ xuống 4px cho dáng ngồi ghế, đôi ủng (5 hàng cuối) thả trước ghế
-  x.drawImage(base, 0, 0, w, h - 8, 0, 4, w, h - 8);
-  x.drawImage(base, 0, h - 5, w, 5, 0, h - 5, w, 5);
+  // thân trên hạ xuống 4px cho dáng ngồi ghế, đôi ủng (5 hàng quanh điểm đặt chân) thả trước ghế
+  const foot = heroFoot()[1];
+  x.drawImage(base, 0, 0, w, foot - 6, 0, 4, w, foot - 6);
+  x.drawImage(base, 0, foot - 3, w, 5, 0, foot - 3, w, 5);
   return heroSitCache.main = c;
 }
 function girlHoe(dir, f, _outfitId, action = 'hoe') {
@@ -788,7 +346,9 @@ function pixelate(src, w, gamma, sharp = 1, color = false) {
   x.putImageData(img, 0, 0);
   return out;
 }
-const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = src; });
+const PACKED = new Map(); // url ảnh -> blob URL, do src/engine/bootPack.js điền từ gói khởi động
+const assetUrl = url => PACKED.get(url) || url;
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = assetUrl(src); });
 const flipC = c => { const [o, x] = mk(c.width, c.height); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o; };
 const DOGS = { sit: [], sleep: [], head: [] };
 const MODELS = 13; // 0..2 = Chẻo, 3 = Chó Mía, 4 = Chó Mía (nệm & dép), 5 = Khoai (đứng), 6 = Khoai (ngồi), 7 = Chó Đậu, 8 = Chó Đậu (ngồi hết pin), 9 = Chó Chậu, 10 = Khoai (ngồi đợi), 11 = Chó Chậu (ngồi đợi), 12 = Chẻo Tóc Mái (áo ngủ hồng)
@@ -808,7 +368,7 @@ async function hydrateDogData(onProgress) {
   DOGS.head[2] = { c: pixelate(crop(clean, 0, 0, 1, .8), 27, .85, 1.9), nat: 'front' };
   const turn = img => cp(img, (x, im) => { const c = x.canvas; c.width = im.height; c.height = im.width; x.translate(0, c.height); x.rotate(-Math.PI / 2); x.drawImage(im, 0, 0); });
   DOGS.sleep[0] = { c: pixelate(turn(sleep), 40, .6, .8), nat: 'left', hat: [.25, .18] };
-  DOGS.sleep[1] = { c: pixelate(cp(bow), 46, .9, .8, true), nat: 'right', hat: [.72, .43] };
+  if (!DOGS.sleep[1]?.frames) DOGS.sleep[1] = { c: pixelate(cp(bow), 46, .9, .8, true), nat: 'right', hat: [.72, .43] };
   const nobow = cp(bow, (x, im) => {
     x.drawImage(im, 0, 0); const W_ = im.width, H_ = im.height, d = x.getImageData(0, 0, W_, H_), a = d.data;
     for (let yy = 0; yy < H_; yy++) for (let xx = 0; xx < W_; xx++) {
@@ -825,6 +385,14 @@ async function hydrateDogData(onProgress) {
   if (typeof dogCache !== 'undefined') dogCache.clear();
   return true;
 }
+// nền bản đồ ngoài trời theo mùa, nạp trước khi dựng bản đồ
+const HILL_GROUNDS = {};
+// game luôn mở vào mùa xuân: chỉ chờ nền xuân; đông (cảnh ngoài cửa sổ, bản đồ nhỏ) tải ngầm, hè và thu khi đổi mùa mới tải
+const groundJobs = {};
+function loadGround(k) {
+  if (typeof HOUSES === 'undefined') return Promise.resolve();
+  return groundJobs[k] || (groundJobs[k] = loadImg(HOUSES[`hill_ground_${k}`]).then(img => { HILL_GROUNDS[k] = img; }));
+}
 async function initDogs(onProgress) {
   const hasDogData = typeof DOG_SIT !== 'undefined';
   const sheetUrls = [PROPS_SHEET, FARMER_HERO];
@@ -837,20 +405,25 @@ async function initDogs(onProgress) {
     'animal_dau', 'animal_dau_head', 'animal_dau_ngoi', 'animal_dau_ngoi_head', 'animal_dau_sleep',
     'animal_chau', 'animal_chau_head', 'animal_chau_ngoi_doi', 'animal_chau_ngoi_doi_head', 'animal_chau_sleep',
     'animal_bong_sit', 'animal_bong_head', 'animal_bong_sleep',
+    'animal_bow_sleep_sheet', 'animal_bow_mount_sheet',
   ].filter(k => HOUSES[k]) : [];
 
-  const totalImgs = (hasDogData ? 8 : 0) + sheetUrls.length + castEntries.length + animalKeyNames.length;
+  const groundKeys = hasHouses ? ['spring'] : [];
+  const totalImgs = (hasDogData ? 8 : 0) + sheetUrls.length + castEntries.length + animalKeyNames.length + groundKeys.length;
   let loadedImgs = 0;
   const tick = () => { loadedImgs++; if (onProgress) onProgress(loadedImgs, totalImgs); };
   const loadTracked = url => loadImg(url).then(img => { tick(); return img; });
 
-  const [sheets, castLoaded, animalLoaded] = await Promise.all([
+  const [sheets, castLoaded, animalLoaded, groundLoaded] = await Promise.all([
     Promise.all(sheetUrls.map(loadTracked)),
     Promise.all(castEntries.map(async ([k, url]) => [k, await loadTracked(url)])),
     Promise.all(animalKeyNames.map(async k => [k, await loadTracked(HOUSES[k])])),
+    Promise.all(groundKeys.map(async k => [k, await loadTracked(HOUSES[`hill_ground_${k}`])])),
     hasDogData ? hydrateDogData(tick) : Promise.resolve(false),
   ]);
 
+  for (const [k, img] of groundLoaded) HILL_GROUNDS[k] = img;
+  loadGround('winter');
   const [pSheet, fHero] = sheets;
   propsSheetImg = pSheet;
   farmerHeroImg = fHero;
@@ -859,6 +432,7 @@ async function initDogs(onProgress) {
     castReady = true;
   }
   const animalImgs = Object.fromEntries(animalLoaded);
+  MOUNT.sheet = animalImgs.animal_bow_mount_sheet || null;
 
   // Khi dogdata.js tải sau ở nền (bản Netlify split), đặt khung trống tạm để game vào ngay không lỗi
   if (!hasDogData) {
@@ -925,7 +499,78 @@ async function initDogs(onProgress) {
   if (animalImgs.animal_bong_sit) DOGS.sit[12] = { c: cp(animalImgs.animal_bong_sit), nat: 'left', hat: [.30, .14], scale: 0.88 };
   if (animalImgs.animal_bong_head) DOGS.head[12] = { c: cp(animalImgs.animal_bong_head), nat: 'front' };
   if (animalImgs.animal_bong_sleep) DOGS.sleep[12] = { c: cp(animalImgs.animal_bong_sleep), nat: 'right', hat: [.78, .26], scale: 0.86 };
+  // chó nơ Giáng sinh ngủ thở: sheet 8 cột, ô 64x47 (hàng dưới cùng trống), sinh bởi assets/codixel_mydog/anim.cjs
+  if (animalImgs.animal_bow_sleep_sheet) {
+    const sh = animalImgs.animal_bow_sleep_sheet, fw = 64, fh = 47, cols = sh.width / fw;
+    const frames = Array.from({ length: cols * (sh.height / fh) }, (_, i) => {
+      const [c, x] = mk(fw, fh - 1);
+      x.drawImage(sh, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh - 1, 0, 0, fw, fh - 1);
+      return c;
+    });
+    DOGS.sleep[1] = { c: frames[0], frames, frameMs: 150, nat: 'right', hat: [.66, .43], drawScale: .5 };
+  }
 }
+/* ---------- Chẻo Nơ (bé cưỡi được): sheet sinh bởi assets/codixel_mydog/mount.cjs ---------- */
+// ô 68x51; cột: đứng 1, đi 8, kiệu 6, phi 6; hàng: ngang, xuống (sau, trước), lên (sau, trước)
+const MOUNT = {
+  sheet: null, fw: 68, fh: 51, extra: 24, cache: {}, heroBox: {},
+  gait: { stand: { col: 0, n: 1 }, walk: { col: 1, n: 8, stride: 13.8 }, trot: { col: 9, n: 6, stride: 29.7 }, run: { col: 15, n: 6, stride: 46 } },
+  bob: { stand: [0], walk: [0, 1, 0, 0, 0, 1, 0, 0], trot: [0, -1, 0, 0, -1, 0], run: [1, 0, -1, -2, -1, 1] },
+  rows: { side: [0], down: [1, 2], up: [3, 4] },
+  seat: { side: 22, down: 17, up: 25 }, // mép dưới thân người ngồi (px trong ô)
+};
+// đầu + thân nhân vật (bỏ 7 hàng chân) để đặt lên lưng
+function mountRider(dir) {
+  let box = MOUNT.heroBox[dir];
+  const src = hero(dir, 0, null, 'idle');
+  if (!box) {
+    const a = src.getContext('2d').getImageData(0, 0, src.width, src.height).data;
+    let x0 = src.width, y0 = src.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < src.height; y++) for (let x = 0; x < src.width; x++) if (a[(y * src.width + x) * 4 + 3]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    box = MOUNT.heroBox[dir] = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 - 7 };
+  }
+  return { src, box };
+}
+function mountLeg(x, hx, seatY, lean) {
+  const px = (ax, ay, w, h, c) => R(x, c, ax, ay, w, h), OL = '#2e1a28';
+  if (lean) { // nhìn ngang: đùi ngả trước, ống chân và ủng thả bên hông
+    px(hx - 2, seatY - 2, 9, 5, OL); px(hx - 1, seatY - 1, 7, 3, '#464a68');
+    px(hx + 3, seatY + 1, 5, 7, OL); px(hx + 4, seatY + 2, 3, 3, '#f4d0b0'); px(hx + 4, seatY + 4, 3, 1, '#d6a48c'); px(hx + 4, seatY + 5, 3, 2, '#ece8e4');
+    px(hx + 3, seatY + 7, 7, 5, OL); px(hx + 4, seatY + 8, 4, 3, '#683e3a'); px(hx + 6, seatY + 9, 3, 2, '#683e3a'); px(hx + 4, seatY + 8, 4, 1, '#8c5a4c');
+  } else { // nhìn trước/sau: chân thả thẳng hai bên
+    px(hx, seatY - 1, 5, 6, OL); px(hx + 1, seatY, 3, 2, '#464a68'); px(hx + 1, seatY + 2, 3, 2, '#f4d0b0'); px(hx + 1, seatY + 4, 3, 1, '#ece8e4');
+    px(hx, seatY + 5, 5, 5, OL); px(hx + 1, seatY + 6, 3, 3, '#683e3a'); px(hx + 1, seatY + 6, 3, 1, '#8c5a4c');
+  }
+}
+function mountSprite(view, gait, dist, rider) {
+  if (!MOUNT.sheet) return null;
+  const g = MOUNT.gait[gait] || MOUNT.gait.stand, { fw, fh, extra } = MOUNT;
+  const f = g.stride ? Math.floor(dist / g.stride * g.n) % g.n : 0;
+  const key = `${view}|${gait}|${f}|${rider ? 1 : 0}`;
+  if (MOUNT.cache[key]) return MOUNT.cache[key];
+  const [c, x] = mk(fw, fh + extra);
+  const [back, front] = MOUNT.rows[view];
+  const layer = row => x.drawImage(MOUNT.sheet, (g.col + f) * fw, row * fh, fw, fh, 0, extra, fw, fh);
+  layer(back);
+  if (rider) {
+    const bob = MOUNT.bob[gait], lag = gait === 'trot' || gait === 'run' ? (f + g.n - 1) % g.n : f;
+    const { src, box } = mountRider(view === 'side' ? 'right' : view);
+    const seatY = extra + MOUNT.seat[view] + bob[lag];
+    const x0 = Math.round((view === 'side' ? 28 : fw / 2) - box.w / 2);
+    x.drawImage(src, box.x, box.y, box.w, box.h, x0, seatY - box.h, box.w, box.h);
+    if (view === 'side') mountLeg(x, x0 + Math.round(box.w / 2) - 1, seatY, true);
+    else {
+      // đùi nối từ hông ra hai bên, rồi ống chân thả xuống
+      R(x, '#2e1a28', 18, seatY - 2, 32, 5); R(x, '#464a68', 19, seatY - 1, 30, 3);
+      x.drawImage(src, box.x, box.y, box.w, box.h, x0, seatY - box.h, box.w, box.h);
+      mountLeg(x, 17, seatY + 1, false); mountLeg(x, 46, seatY + 1, false);
+    }
+  }
+  if (front !== undefined) layer(front);
+  c._s = heroScale();   // người ngồi lấy từ sheet nhân vật: thu cùng cỡ với lúc đi bộ (cả bé, để lên xuống không đổi cỡ)
+  return MOUNT.cache[key] = { c, fx: fw / 2, fy: extra + 48, sw: view === 'side' ? 40 : 30 };
+}
+
 const E_ = (g, cx, cy, rx, ry, col) => { g.fillStyle = col; for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) { const u = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry; if (u * u + v * v <= 1) g.fillRect(x, y, 1, 1); } };
 function miniHat(g, x, y) { g.fillStyle = '#c62f2f'; for (let r = 0; r < 9; r++) { const hw = Math.round(1 + r * .55); g.fillRect(x - hw, y - 9 + r, hw * 2 + 1, 1); } R(g, '#a02222', x - 3, y - 3, 7, 3); R(g, '#fff', x - 6, y - 1, 13, 2); E_(g, x, y - 9, 2, 2, '#fff'); }
 // thân, bốn chân, đuôi cong của bé khi đi (mặt quay sang trái), gốc toạ độ (ox,oy) là mặt đất
@@ -946,14 +591,23 @@ function walkBody(g, ox, oy, step, golden = false) {
   e(-6, -12, 6, 7, FUR);
 }
 const dogCache = new Map();
-function dogSprite(pose, dir, f, k, hat, happy, model = 0) {
+function dogSprite(pose, dir, f, k, hat, happy, model = 0, phase = 0) {
   if (pose !== "sleep") model %= MODELS;
   const walk = pose === 'walk', right = dir === 'right';
-  const key = [pose, right ? 1 : 0, walk ? f : 0, hat ? 1 : 0, model].join('|');
+  // dáng ngủ có hoạt ảnh: chọn khung theo đồng hồ, phase lệch nhịp giữa các bé
+  const anim = pose === 'sleep' ? DOGS.sleep[model % DOGS.sleep.length]?.frames : null;
+  const af = anim ? (Math.floor(performance.now() / DOGS.sleep[model % DOGS.sleep.length].frameMs) + phase) % anim.length : 0;
+  const key = [pose, right ? 1 : 0, walk ? f : af, hat ? 1 : 0, model].join('|');
   let s = dogCache.get(key); if (s) return s;
-  let c, fx, fy, sw;
+  let c, fx, fy, sw, scale;
   const face = m => m.nat === 'front' ? m.c : (m.nat === 'right') === right ? m.c : flipC(m.c);
-  if (pose === 'sleep') {
+  if (anim) {
+    const m = DOGS.sleep[model % DOGS.sleep.length], im = anim[af];
+    const [c2, g] = mk(im.width, im.height);
+    g.drawImage((m.nat === 'right') === right ? im : flipC(im), 0, 0);
+    if (hat) { const hx = (m.nat === 'right') === right ? m.hat[0] : 1 - m.hat[0]; miniHat(g, Math.round(im.width * hx), Math.round(im.height * m.hat[1])); }
+    c = c2; fx = c.width / 2; fy = c.height; sw = 56; scale = m.drawScale;
+  } else if (pose === 'sleep') {
     const m = DOGS.sleep[model % DOGS.sleep.length] || DOGS.sleep[0], im = m.c;
     const sc = m.scale || 1, dw = Math.round(im.width * sc), dh = Math.round(im.height * sc);
     const [c2, g] = mk(dw, dh + 1);
@@ -992,7 +646,7 @@ function dogSprite(pose, dir, f, k, hat, happy, model = 0) {
     if (hat) miniHat(g, Math.round(ox - hd.width * (m.nat === 'front' ? .12 : .36)), hy + 6);
     c = right ? flipC(c2) : c2; fx = right ? 52 - ox : ox; fy = oy + 1; sw = 26;
   }
-  s = { c, w: c.width, h: c.height, fx, fy, sw };
+  s = { c, w: c.width, h: c.height, fx, fy, sw, scale };
   dogCache.set(key, s); return s;
 }
 

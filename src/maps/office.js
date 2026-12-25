@@ -1,14 +1,15 @@
-// màn Văn phòng lớn (Office): Phòng Chủ tịch, Phòng họp, Khu làm việc mở, Góc HRM, Pantry & Ga Văn phòng
-import { stationImg, drawRail, drawPlatform } from './station.js';
+// màn Văn phòng lớn (Office): Phòng Chủ tịch, Phòng họp, Khu làm việc mở, Góc HRM, Pantry & sảnh thang máy (văn phòng nằm trong toà Golden Palace)
 import { yepGateProp } from './yep.js';
 
 export const OW = 56 * 16, OH = 38 * 16, OHZ = 104, ORAIL = 586;
-export const OSTATION = { x: 448, y: ORAIL - 14 };
+// chỗ bước ra khỏi thang máy (lên từ sảnh Golden Palace); ORAIL chỉ còn là mép nam của sàn
+export const OSTATION = { x: 790, y: 298 };
 export const OSHOPS = [
-  { id: 'checkin', x: 382, y: 516, label: 'Máy chấm công (E)' },
+  { id: 'checkin', x: 726, y: 296, label: 'Máy chấm công (E)' },
   { id: 'workdesk', x: 586, y: 356, label: 'Làm việc tại bàn (E)' },
   { id: 'pantry', x: 744, y: 454, label: 'Pantry cà phê (E)' },
   { id: 'yep', x: 428, y: 218, label: 'Vào Tiệc Tết YEP (E)' },
+  { id: 'exit', x: OSTATION.x, y: OSTATION.y - 6, label: 'Thang máy xuống sảnh (E)' },
 ];
 
 const WORK_KEY = 'trai-cheo-work-v1';
@@ -296,10 +297,6 @@ function officeFloorAndWalls(g) {
         R(g, '#d6cfc2', x + 15, y, 1, 16);
       }
     }
-    // thảm đón khách ở cửa ra vào ga tàu
-    R(g, '#3d5a73', 416, wallTop - 2, 64, 14);
-    R(g, '#527391', 419, wallTop + 1, 58, 8);
-    R(g, '#d9c38f', 421, wallTop + 3, 54, 4);
   });
   R(g, '#bdb6a8', 398, floorTop, 2, wallBot - floorTop);
   R(g, '#e6e1d7', 400, floorTop, 1, wallBot - floorTop);
@@ -332,10 +329,8 @@ function officeFloorAndWalls(g) {
   R(g, '#4f5d70', 638, 272, 240, 3);
 
   // tường kính mặt tiền phía nam ngăn với sân ga (chừa cổng lớn x: 396..500)
-  R(g, '#4f5d70', 0, wallTop, 396, 10);
-  R(g, '#4f5d70', 500, wallTop, OW - 500, 10);
-  R(g, '#96c2de99', 24, wallTop + 2, 366, 5);
-  R(g, '#96c2de99', 506, wallTop + 2, 366, 5);
+  R(g, '#4f5d70', 0, wallTop, OW, 10);
+  R(g, '#96c2de99', 24, wallTop + 2, OW - 48, 5);
 
   // biển tên khu vực treo tường
   const sign = (txt, sx, sy, bgC = '#2c3e55') => {
@@ -350,7 +345,7 @@ function officeFloorAndWalls(g) {
   sign('KHU LÀM VIỆC', 268, 294, '#2f5d58');
   sign('GÓC HRM', 56, 382, '#7d344e');
   sign('PANTRY & CAFÉ', 706, 382, '#735032');
-  sign('CHẤM CÔNG', 344, 464, '#246b57');
+  sign('CHẤM CÔNG', 700, 238, '#246b57');
   sign('BÀN CỦA BẠN', 554, 294, '#365f9e');
 }
 
@@ -578,12 +573,32 @@ function timeClockKiosk() {
   return outline(c, '#1b222b');
 }
 
+// cửa thang máy trên sảnh: lối duy nhất ra vào văn phòng
+function liftDoors() {
+  const [c, g] = mk(72, 48);
+  R(g, '#8a94a6', 2, 2, 68, 46);
+  R(g, '#aeb8c8', 2, 2, 68, 2);
+  R(g, '#2e3845', 6, 4, 60, 13);
+  const label = pixText('THANG MAY', '#fff6dc', 8, true);
+  g.drawImage(label, Math.round((72 - label.width) / 2), 5);
+  for (const x of [9, 39]) {
+    R(g, '#4b5a6e', x, 19, 24, 29);
+    R(g, '#c3ccd9', x + 2, 21, 10, 27); R(g, '#b3bdcc', x + 12, 21, 10, 27);
+    R(g, '#58677a', x + 11, 21, 2, 27);
+    R(g, '#e6ebf2', x + 4, 23, 2, 20);
+  }
+  R(g, '#2e3845', 34, 27, 4, 9);
+  R(g, '#5ce6a0', 35, 29, 2, 2); R(g, '#62c4ff', 35, 33, 2, 2);
+  return outline(c, '#1b222b');
+}
+
 export function buildOffice() {
   const [bg, g] = mk(OW, OH);
   citySky(g);
   officeFloorAndWalls(g);
-  drawRail(g, OW, ORAIL);
-  drawPlatform(g, OSTATION.x, ORAIL);
+  // tường khép sảnh phía nam (chỗ này trước là sân ga)
+  R(g, '#4f5d70', 0, ORAIL - 46, 18, OH - ORAIL + 46); R(g, '#4f5d70', OW - 18, ORAIL - 46, 18, OH - ORAIL + 46);
+  R(g, '#4f5d70', 0, ORAIL - 46, OW, OH - ORAIL + 46); R(g, '#8a94a6', 18, ORAIL - 46, OW - 36, 2);
 
   const props = [], solids = [];
   const add = (img, fx, fy) => props.push({ img, x: Math.round(fx - img.width / 2), y: Math.round(fy - img.height), sy: fy });
@@ -599,8 +614,7 @@ export function buildOffice() {
   solid(558, OHZ + 20, 6, 146);
   solid(558, 262, 24, 13);
   solid(638, 262, 240, 13);
-  solid(0, ORAIL - 56, 396, 10);
-  solid(500, ORAIL - 56, OW - 500, 10);
+  solid(0, ORAIL - 56, OW, 10);
 
   // Phòng Chủ tịch (trên trái)
   add(bookshelf(), 68, 152); solid(40, 124, 56, 28);
@@ -641,8 +655,8 @@ export function buildOffice() {
   add(warmChair, 750, 464);
   add(officeSofa(), 744, 514); solid(712, 488, 64, 24);
 
-  // Máy chấm công đặt ngay cạnh cửa ra vào sảnh chính
-  add(timeClockKiosk(), 382, 514); solid(375, 504, 14, 10);
+  // Máy chấm công đặt ngay cạnh thang máy
+  add(timeClockKiosk(), 726, 294); solid(719, 284, 14, 10);
 
   // Góc sự kiện Tiệc Tết YEP 2.5D có bạt backdrop & dây nhung quây 3 chiều sát tường bắc
   add(yepGateProp(), 428, 222);
@@ -661,11 +675,9 @@ export function buildOffice() {
     solid(px - 8, py - 8, 16, 8);
   }
 
-  // Ga tàu phía nam để đi về trại Chẻo hoặc các nước khác
-  const { img, lanterns } = stationImg('GA VĂN PHÒNG');
-  add(img, OSTATION.x, ORAIL - 30);
-  solid(OSTATION.x - img.width / 2 + 8, ORAIL - 36, 8, 6);
-  solid(OSTATION.x + img.width / 2 - 16, ORAIL - 36, 8, 6);
+  // thang máy xuống sảnh Golden Palace
+  add(liftDoors(), OSTATION.x, OSTATION.y - 20);
+  solid(OSTATION.x - 36, 262, 72, 16);
   props.sort((a, b) => a.sy - b.sy);
 
   // 2 bé Chẻo mascot dạo/ngồi trong văn phòng
@@ -916,14 +928,26 @@ export function buildOffice() {
     { x: 154, y: 170, r: 46, c: 0 },
     { x: 724, y: 196, r: 52, c: 0 },
     { x: 300, y: 344, r: 56, c: 1 },
-    { x: 382, y: 492, r: 22, c: 1 },
+    { x: 726, y: 272, r: 22, c: 1 },
     { x: 586, y: 334, r: 30, c: 1 },
     { x: 744, y: 432, r: 42, c: 0 },
     { x: 428, y: 204, r: 54, c: 2 },
   ];
-  for (const lx of lanterns) glows.push({ x: OSTATION.x + lx, y: ORAIL - 30 - img.height + 30, r: 24, c: 2 });
+  glows.push({ x: OSTATION.x, y: OSTATION.y - 48, r: 22, c: 1 });
 
   const lighting = { mode: 'outdoor', glowMax: 0.55, glowOffset: 0.12, dayTint: [252, 252, 255] };
   const weather = { type: 'none' };
   return { bg, props, solids, glows, lighting, weather, seats, npcs };
 }
+
+export const officePins = () => [
+  { x: 154, y: 204, label: 'Phòng Chủ tịch', color: '#991b1b' },
+  { x: 148, y: 328, label: 'Trưởng phòng', color: '#7c3aed' },
+  { x: 118, y: 456, label: 'Góc HRM', color: '#db2777' },
+  { x: 724, y: 210, label: 'Phòng họp lớn', color: '#2563eb' },
+  { x: 726, y: 296, label: 'Máy chấm công', color: '#059669' },
+  { x: 586, y: 356, label: 'Bàn của bạn', color: '#0284c7' },
+  { x: 744, y: 454, label: 'Pantry & Café', color: '#b45309' },
+  { x: 428, y: 204, label: 'Góc Tiệc Tết YEP', color: '#dc2626' },
+  { x: OSTATION.x, y: OSTATION.y, label: 'Thang máy xuống sảnh', color: '#1d4ed8' },
+];

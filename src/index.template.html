@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#1b2234;font-family:ui-monospace,Menlo,Consolas,monospace;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M2 1h3v2h2v2h2v2h2v2h2v2h2v3h-4v2h1v3h-2v2h-3v-2H8v-2H7v-1H5v2H2z'/%3E%3Cpath fill='%23fff6dc' d='M4 4h2v2h2v2h2v2h2v2h-3v3h1v2H9v-2H8v-2H6v-1H4z'/%3E%3Cpath fill='%23f0c58c' d='M4 12h2v1h2v2h1v2h1v2H9v-2H8v-2H6v-1H4z'/%3E%3C/svg%3E") 2 2,auto}
-.btn,.slot,.bagSlot,.fsTab,.fsItem,.htab,.mapTab,.seedCard,.dlgChoice,#help,#trainBtn,#furnBtn,#mapBtn,#capyStackBtn,.nx,.chip,#dlg,#crownClose,#deskSaleShuffle{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M8 1h4v7h2V7h3v2h3v2h2v6h-1v3h-2v2H9v-2H7v-3H5v-3H3v-3h2V9h3z'/%3E%3Cpath fill='%23fff6dc' d='M9 2h2v8h2V8h2v2h2v1h2v5h-1v3h-2v1h-7v-2H8v-3H6v-3H4v-2h2v2h3z'/%3E%3Cpath fill='%23f0c58c' d='M9 17h7v1H9zm-1-2h1v2H8z'/%3E%3C/svg%3E") 9 1,pointer}
+.btn,.slot,.bagSlot,.fsTab,.fsItem,.htab,.mapTab,.seedCard,.dlgChoice,#help,#trainBtn,#furnBtn,#mapBtn,#capyStackBtn,#mountBtn,.nx,.chip,#dlg,#crownClose,#deskSaleShuffle{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M8 1h4v7h2V7h3v2h3v2h2v6h-1v3h-2v2H9v-2H7v-3H5v-3H3v-3h2V9h3z'/%3E%3Cpath fill='%23fff6dc' d='M9 2h2v8h2V8h2v2h2v1h2v5h-1v3h-2v1h-7v-2H8v-3H6v-3H4v-2h2v2h3z'/%3E%3Cpath fill='%23f0c58c' d='M9 17h7v1H9zm-1-2h1v2H8z'/%3E%3C/svg%3E") 9 1,pointer}
 body.mode-place,body.mode-place #game canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%231d3b1e' d='M10 2h4v6h6v4h-6v6h-4v-6H4V8h6z'/%3E%3Cpath fill='%234ade80' d='M11 3h2v6h6v2h-6v6h-2v-6H5V9h6z'/%3E%3Cpath fill='%23bbf7d0' d='M11 3h2v2h-2zM5 9h2v2H5z'/%3E%3C/svg%3E") 12 10,crosshair}
 body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23450a0a' d='M4 4h4v2h2v2h4V6h2V4h4v4h-2v2h-2v4h2v2h2v4h-4v-2h-2v-2h-4v2H8v2H4v-4h2v-2h2v-4H6V8H4z'/%3E%3Cpath fill='%23f87171' d='M5 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2h-2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v2H9v2H7v2H5v-2h2v-2h2v-2h2v-2H9V9H7V7H5z'/%3E%3C/svg%3E") 12 12,not-allowed}
 #game{position:fixed;inset:0}
@@ -37,7 +37,7 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;max-width:96vw;z-index:5}
 .barSep{width:2px;height:40px;background:#4a2a12;opacity:.45;margin:0 2px;border-radius:2px;flex-shrink:0}
 .slot{position:relative;flex:0 0 48px;width:48px;height:52px;background:#f0c58c;border:2px solid #4a2a12;border-radius:3px;box-shadow:inset 0 0 0 2px #d29b62;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:9px;color:#3a1f0c;transition:transform .08s ease,background .1s ease}
-.slot canvas{width:24px;height:24px;image-rendering:pixelated;pointer-events:none}
+.slot canvas,.slot .toolPix{width:24px;height:24px;image-rendering:pixelated;pointer-events:none}
 .slot.item{flex:0 0 46px;width:46px;height:52px}
 .slot.empty{background:#b8804a;box-shadow:inset 0 2px 4px rgba(58,31,12,.45);border-color:#6b4120}
 .slot:hover:not(.empty){background:#fff2c8}
@@ -47,15 +47,10 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 .slot .sico{font-size:21px;line-height:1;pointer-events:none}
 .slot .sqty{position:absolute;right:2px;bottom:1px;font-size:9px;font-weight:bold;color:#fff;background:#4a2a12;padding:0 3px;border-radius:3px;line-height:1.2;pointer-events:none}
 .slot i{position:absolute;left:2px;top:0;font-style:normal;font-size:9px;font-weight:bold;opacity:.65;pointer-events:none}
-#barTip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);display:none;align-items:center;gap:10px;max-width:min(460px,92vw);padding:6px 10px;background:#f6e3bf;border:3px solid #4a2a12;border-radius:4px;box-shadow:inset 0 0 0 2px #d9b98a,0 3px 0 rgba(0,0,0,.35);color:#3a1f0c;font-size:12px;z-index:6}
-#barTip.on{display:flex}
-#barTip .btInfo{min-width:0;flex:1}
-#barTip .btInfo b{display:block;font-size:12px}
-#barTip .btInfo small{display:block;font-size:10px;font-weight:normal;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#barTip .btIco{font-size:20px;flex-shrink:0}
-#barTip .btClose{padding:1px 5px;font-size:10px}
 #say{position:fixed;left:50%;bottom:124px;transform:translate(-50%,10px);max-width:min(420px,88vw);padding:8px 12px;background:#f6e3bf;border:3px solid #4a2a12;border-radius:3px;box-shadow:inset 0 0 0 2px #d9b98a,0 3px 0 rgba(0,0,0,.35);color:#3a1f0c;font-weight:bold;font-size:13px;opacity:0;transition:.2s;pointer-events:none;text-align:center;z-index:4}
 #say.on{opacity:1;transform:translate(-50%,0)}
+/* đang mở bảng (cửa hàng) thì câu báo phải nổi trên lớp mờ */
+body:has(#menu.on) #say{z-index:34}
 /* Bong bóng thoại kiểu truyện tranh cho NPC */
 #comic{position:fixed;left:0;top:0;max-width:250px;padding:8px 11px 9px;background:#fffdf4;border:3px solid #2b1a14;border-radius:12px;box-shadow:3px 3px 0 #2b1a14;color:#2b1a14;font-weight:bold;font-size:12px;line-height:1.35;pointer-events:none;z-index:12;opacity:0;transform:translate(-50%,-100%) scale(.88);transition:opacity .16s ease,transform .16s ease}
 #comic.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
@@ -84,17 +79,18 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 .bagSlot .itemPix{width:22px;height:22px}
 .bagDetailIco .itemPix{width:30px;height:30px}
 .slot .itemPix{width:28px;height:28px}
-#barTip .itemPix{width:26px;height:26px;flex-shrink:0}
 @keyframes dlgBounce{from{transform:translate(-50%,0)}to{transform:translate(-50%,5px)}}
 @media (max-width:600px){#dlg{bottom:14px;min-height:126px;gap:12px;padding:12px 14px 20px 12px}#dlgPortWrap{width:92px;height:92px}#dlgName{font-size:15px}#dlgStep{font-size:11px}#dlgText{font-size:15px;min-height:60px}#dlgNext{font-size:13px}.dlgChoice{font-size:13px;padding:7px 10px}}
 #enter{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;z-index:6;font-size:13px;padding:7px 12px}
 #stick{position:fixed;left:18px;bottom:96px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);z-index:6;touch-action:none}
 #knob{position:absolute;left:30px;top:30px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.65);border:3px solid #fff}
 #fade{position:fixed;inset:0;background:#10131c;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#mapLoading{position:fixed;inset:0;z-index:21;display:none;align-items:center;justify-content:center;background:#10131c;color:#fff6dc;font-size:14px;font-weight:700;opacity:0}
+#mapLoading.wait{display:flex}
+#mapLoading.on{opacity:1}
 #help{position:fixed;left:10px;top:10px;padding:6px 10px;font-size:12px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:8}
 #help:hover{background:#ebb87f}
 #help .hbadge{font-size:10px;padding:2px 5px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:2px;box-shadow:0 1px 0 #4a2a12}
-#help .hsep{opacity:.45}
 #help .hw{font-size:11px;opacity:.92}
 #help .hcoin{font-size:11px;padding:1px 6px;background:#ffe07a;border:2px solid #4a2a12;border-radius:10px;color:#4a2a12}
 #trainBtn{position:fixed;left:10px;top:48px;padding:6px 10px;font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;z-index:8;background:#f0c58c}
@@ -107,6 +103,8 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 #decorBar.on{display:flex}
 #decorBar span{flex:1;min-width:0}
 #decorBar .btn{font-size:11px;padding:4px 7px;white-space:nowrap}
+/* màn hẹp hoặc cảm ứng: chữ chiếm riêng một hàng, thanh nằm trên cần điều khiển */
+@media (max-width:600px),(pointer:coarse){#decorBar{bottom:204px;width:94vw;flex-wrap:wrap;justify-content:center}#decorBar span{flex-basis:100%;text-align:center}#decorBar .btn{padding:8px 12px}}
 #hub{position:fixed;inset:0;background:rgba(10,14,25,.62);display:none;align-items:center;justify-content:center;z-index:35;backdrop-filter:blur(2px)}
 #hub.on{display:flex}
 #hub .hbox{width:min(580px,94vw);max-height:90vh;display:flex;flex-direction:column;padding:12px;gap:10px;zoom:var(--mk,1)}
@@ -130,7 +128,6 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 #hub .hstat b{display:block;font-size:15px;margin-top:2px;color:#3a1f0c}
 #hub .htip{margin-top:8px;padding:7px 9px;background:#fff2c8;border:2px solid #4a2a12;border-radius:3px;font-size:11px;font-weight:normal;line-height:1.45}
 #hub .hfoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.9}
-.bagHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#fff2c8;border:2px solid #4a2a12;border-radius:3px;margin-bottom:8px;font-size:13px;flex-wrap:wrap}
 .bagGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:0;max-height:none;overflow:visible;background:#fffaf0;border-top:2px solid #2b1a0c;border-left:2px solid #2b1a0c;border-radius:0;box-shadow:none}
 .bagSlot{position:relative;aspect-ratio:1/1;min-height:0;background:#fffaf0;border:0;border-right:2px solid #2b1a0c;border-bottom:2px solid #2b1a0c;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .08s ease}
 .bagSlot:hover:not(.empty){background:#ffeeb8}
@@ -202,7 +199,7 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
   #clock .hw{max-width:74px;font-size:9px}
   #clock .hcoin{font-size:9px;padding:1px 5px}
   #help{padding:4px 7px;font-size:11px;gap:5px}
-  #help .hw,#help .hsep{display:none}
+  #help .hw{display:none}
   #trainBtn{top:42px;padding:4px 7px;font-size:11px}
   #furnBtn{top:72px;padding:4px 7px;font-size:11px}
   #mapBtn{top:102px;padding:4px 7px;font-size:11px}
@@ -318,7 +315,7 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 #trainRoute{margin:0;font-size:15px;text-align:center;color:#3a1f0c}
 #trainCanvas{width:100%;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid #4a2a12;background:#10131c;display:block}
 #trainStatus{font-size:12px;font-weight:bold;color:#5a3a22;min-height:16px;text-align:center}
-/* ===== Showroom / Cửa hàng Nội thất Chẻo ===== */
+/* ===== Danh mục nội thất & công trình ===== */
 #furnShop{position:fixed;inset:0;padding:14px;box-sizing:border-box;background:rgba(14,10,8,.72);display:none;align-items:center;justify-content:center;z-index:34;backdrop-filter:blur(2px);overflow:hidden}
 #furnShop.on{display:flex}
 .fsBox{width:min(900px,95vw);height:min(680px,90vh);max-height:90vh;display:flex;flex-direction:column;background:#f5ead6;border:4px solid #3a2112;border-radius:10px;box-shadow:inset 0 0 0 2px #fff6e5,0 14px 36px rgba(0,0,0,.55);overflow:hidden;color:#3a1f0c}
@@ -330,8 +327,8 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 .fsBrand small{display:block;font-size:11px;font-weight:normal;color:#4f2c16}
 .fsHeadRight{display:flex;align-items:center;gap:8px}
 .fsCoins{padding:4px 10px;background:#ffe07a;border:2px solid #3a2112;border-radius:12px;font-size:12px;font-weight:bold;color:#3a1f0c;box-shadow:0 2px 0 rgba(58,31,12,.25)}
-.fsTabs{display:flex;gap:6px;padding:8px 14px;background:#e8d3b3;border-bottom:2px solid #5c3720;overflow-x:auto;flex-shrink:0}
-.fsTab{padding:5px 11px;font:bold 11px ui-monospace,Menlo,monospace;color:#3a1f0c;background:#f7ebd6;border:2px solid #4a2a12;border-radius:14px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(58,31,12,.25);transition:background .1s,transform .08s}
+.fsTabs{display:flex;gap:4px;padding:8px 14px;background:#e8d3b3;border-bottom:2px solid #5c3720;flex-wrap:wrap;flex-shrink:0}
+.fsTab{padding:5px 8px;font:bold 11px ui-monospace,Menlo,monospace;color:#3a1f0c;background:#f7ebd6;border:2px solid #4a2a12;border-radius:14px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(58,31,12,.25);transition:background .1s,transform .08s}
 .fsTab:hover{background:#fff8e8}
 .fsTab.on{background:#b84639;color:#fff7e8;border-color:#3a2112;transform:translateY(-1px)}
 .fsBody{display:grid;grid-template-columns:1.25fr 0.95fr;gap:0;min-height:0;flex:1;overflow:hidden}
@@ -389,6 +386,11 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 #capyStackBtn.on{background:#b8f0a8}
 #capyStackBtn .hbadge{font-size:10px;padding:1px 5px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:2px;box-shadow:0 1px 0 #4a2a12}
 #capyStackBtn{zoom:var(--k,1)}
+#mountBtn{position:fixed;left:10px;top:200px;padding:6px 10px;font-size:12px;display:none;align-items:center;gap:6px;cursor:pointer;z-index:8;background:#f0c58c;zoom:var(--k,1)}
+#mountBtn:hover{background:#fff2c8}
+#mountBtn.on{background:#b8f0a8}
+#mountBtn .hbadge{font-size:10px;padding:1px 5px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:2px;box-shadow:0 1px 0 #4a2a12}
+@media (max-width:700px){#mountBtn{top:162px;padding:4px 7px;font-size:11px}}
 #mapModal{position:fixed;inset:0;background:rgba(10,14,25,.66);display:none;align-items:center;justify-content:center;z-index:34;backdrop-filter:blur(2px)}
 #mapModal.on{display:flex}
 #mapModal .mbox{width:min(760px,95vw);max-height:92vh;display:flex;flex-direction:column;padding:12px;gap:8px;zoom:var(--mk,1)}
@@ -466,8 +468,9 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
   <span id="hubQuestBadge" class="qbadge" title="Nhiệm vụ có thưởng chưa nhận">0</span>
 </div>
 <button id="trainBtn" class="panel" type="button" title="Mở nhanh menu lên tàu hoả (T)"><span class="hbadge">T</span><span>Lên tàu hoả</span></button>
-<button id="furnBtn" class="panel" type="button" title="Mở cửa hàng nội thất & trang trí nhà (G)"><span class="hbadge">G</span><span>Nội thất</span></button>
+<button id="furnBtn" class="panel" type="button" title="Mua & đặt nội thất ngay trong nhà (G)" style="display:none"><span class="hbadge">G</span><span>Mua &amp; đặt nội thất</span></button>
 <button id="mapBtn" class="panel" type="button" title="Mở bản đồ khu vực & thế giới (M)"><span class="hbadge">M</span><span>Bản đồ</span></button>
+<button id="mountBtn" class="panel" type="button" title="Gọi Chẻo Nơ tới cưỡi, bấm lần nữa để xuống (F)"><span class="hbadge">F</span><span id="mountLbl">Gọi Chẻo cưỡi</span></button>
 <button id="capyStackBtn" class="panel" type="button" title="Xếp chồng / tách hàng 5 bé Capi (C)"><span class="hbadge">C</span><span id="capyStackLbl">Chồng 5 Capi</span></button>
 <div id="clock" class="panel min">
   <div class="head">
@@ -508,7 +511,6 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
   </div>
   <span id="dlgNext">▼</span>
 </div>
-<div id="barTip"></div>
 <div id="decorBar" class="panel" role="status" aria-live="polite"></div>
 <div id="bar" class="panel" aria-label="Thanh hành động & túi đồ"></div>
 <div id="bagDrawer" class="panel" role="dialog" aria-label="Túi đồ">
@@ -535,12 +537,12 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
   <h2><span><span id="menuTitle">Menu</span><span id="menuCoins" class="coinTag" style="display:none">250 Xu</span></span> <button id="menuClose" class="btn">Đóng (Esc)</button></h2>
   <div id="menuList"></div>
 </div></div>
-<div id="furnShop" role="dialog" aria-label="Showroom Nội thất Chẻo"><div class="fsBox">
+<div id="furnShop" role="dialog" aria-label="Danh mục nội thất & công trình"><div class="fsBox">
   <div class="fsAwning"></div>
   <div class="fsHead">
     <div class="fsBrand">
       <span class="fsSign">🛋️</span>
-      <div><b>SHOWROOM NỘI THẤT CHẺO</b><small>Trưng bày &amp; trang trí Nhà Chẻo ấm cúng</small></div>
+      <div><b>NỘI THẤT</b><small></small></div>
     </div>
     <div class="fsHeadRight">
       <span id="fsCoins" class="fsCoins">250 Xu</span>
@@ -613,7 +615,8 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
         <tr><td><kbd>1</kbd>–<kbd>7</kbd> / lăn chuột</td><td>Chọn công cụ: Tay, Cuốc, Bình tưới, Hạt giống, Rìu, Bóng, Chuông</td></tr>
         <tr><td><kbd>I</kbd></td><td>Mở / đóng túi đồ (64 ô nhỏ)</td></tr>
         <tr><td><kbd>T</kbd></td><td>Mở nhanh menu lên tàu hoả</td></tr>
-        <tr><td><kbd>G</kbd></td><td>Mở cửa hàng nội thất &amp; trang trí nhà</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Trong nhà, nhà kính: mua &amp; đặt đồ (ngoài sân: mua ở tiệm Nội Thất, xưởng Thợ Mộc)</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Gọi Chẻo Nơ tới cưỡi ở bất cứ đâu; bấm lần nữa để xuống</td></tr>
         <tr><td><kbd>M</kbd></td><td>Mở bản đồ khu vực hiện tại &amp; thế giới</td></tr>
         <tr><td><kbd>E</kbd></td><td>Đứng gần người, cửa, ga, quầy: nói chuyện, vào ra, mua bán, đi tàu. Còn lại: dùng công cụ đang cầm (Tay để vuốt ve, thu hoạch, cho ăn)</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Mở / đóng bảng Hub, Túi đồ hoặc đóng cửa sổ đang mở</td></tr>
@@ -631,7 +634,7 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
     <div class="hgrid">
       <button id="hubNotes" class="btn">Mở bảng note</button>
       <button id="hubTrain" class="btn">Lên tàu hoả</button>
-      <button id="hubFurn" class="btn">Cửa hàng nội thất</button>
+      <button id="hubFurn" class="btn" style="display:none">Mua &amp; đặt nội thất</button>
       <button id="hubWeatherBtn" class="btn">Đổi thời tiết</button>
       <button id="hubMusic" class="btn">Bật nhạc</button>
       <button id="hubNextMusic" class="btn">♫ Đổi bài nhạc</button>
@@ -673,28 +676,28 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
   </div>
 </div></div>
 <div id="fade"></div>
+<div id="mapLoading" role="status"></div>
 <script>
 const CALL = "/*CALL*/";
 const LOGO = "/*LOGO*/";
 const FLOWERS = "/*FLOWERS*/";
 const CROPS = "/*CROPS*/";
-const PLOWED_SOIL = "/*PLOWED_SOIL*/";
+const PLANTS = "/*PLANTS*/";
+const SUPPLIES = "/*SUPPLIES*/";
+const SOIL_TILES = "/*SOIL_TILES*/";
+const SOIL_TREES = "/*SOIL_TREES*/";
 const CP_TREES = "/*CP_TREES*/";
 const CP_BIRD_JUMP = "/*CP_BIRD_JUMP*/";
 const CP_CROW_FLY = "/*CP_CROW_FLY*/";
-const CP_SMOKE = "/*CP_SMOKE*/";
-const CP_DOOR = "/*CP_DOOR*/";
-const CP_WIN_STONE = "/*CP_WIN_STONE*/";
-const CP_WIN_WOOD = "/*CP_WIN_WOOD*/";
 const WHEAT = "/*WHEAT*/";
 const YOUNG_WHEAT = "/*YOUNG_WHEAT*/";
 const HOUSES = /*HOUSES*/;
+const BEACH = /*BEACH*/;
 const UI_ICONS = /*UI_ICONS*/;
 const BGS = /*BGS*/;
 const FARMER_HERO = "/*FARMER_HERO*/";
 const HERO_ANIM = /*HERO_ANIM*/;
 const NPC_CAST = /*NPC_CAST*/;
-const NPC_AVATARS = /*NPC_AVATARS*/;
 const PROPS_SHEET = "/*PROPS_SHEET*/";
 /*DOGDATA*/
 /*ART*/

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu chợ làng · bản thiết kế màn chơi</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1a1428; color: #eedab8; font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; }
+  h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  h1 small { color: #9a9098; font-weight: 400; margin-left: 8px; }
+  #stage { position: relative; line-height: 0; box-shadow: 0 0 0 1px #3c3b62, 0 8px 32px #0008; }
+  #view { image-rendering: pixelated; background: repeating-conic-gradient(#2a2636 0% 25%, #343042 0% 50%) 0 0 / 16px 16px; }
+  #grid { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  button, .chip { font: inherit; color: inherit; background: #2c2744; border: 1px solid #3c3b62; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover, .chip:hover { background: #3a3458; }
+  .chip { display: flex; gap: 6px; align-items: center; }
+  .chip small { color: #9a9098; }
+  input { accent-color: #de583c; }
+  #info { color: #b89a98; font-variant-numeric: tabular-nums; min-height: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Khu chợ làng<small id="size"></small></h1>
+<div id="stage"><canvas id="view" aria-label="Màn chơi khu chợ làng"></canvas><canvas id="grid"></canvas></div>
+<div class="row" id="layers"></div>
+<div class="row">
+  <label class="chip"><input type="checkbox" id="g16"> Lưới 16×16</label>
+  <button id="pause" type="button">Tạm dừng</button>
+  <button id="save" type="button">Lưu PNG các layer đang bật</button>
+</div>
+<div id="info">Rê chuột lên màn chơi để xem toạ độ pixel và ô.</div>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

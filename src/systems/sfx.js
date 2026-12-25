@@ -271,6 +271,27 @@ export const SFX = {
       return;
     }
 
+    if (name === 'rustle') {
+      // hai tiếng lá sột soạt nối nhau
+      if (!noiseBuf) return;
+      for (const [delay, freq, vol] of [[0, 3200, 0.07], [0.07, 2300, 0.05]]) {
+        const t0 = now + delay;
+        const ns = c.createBufferSource();
+        ns.buffer = noiseBuf;
+        const nf = c.createBiquadFilter();
+        nf.type = 'bandpass';
+        nf.frequency.value = freq * (0.85 + Math.random() * 0.3);
+        nf.Q.value = 0.8;
+        const ng = c.createGain();
+        ng.gain.setValueAtTime(0.0001, t0);
+        ng.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+        ns.connect(nf); nf.connect(ng); ng.connect(c.destination);
+        ns.start(t0, Math.random() * 0.5, 0.13);
+      }
+      return;
+    }
+
     if (name === 'plant') {
       // Earthy soft pat + tiny soil rustle
       const o = c.createOscillator();
@@ -544,3 +565,6 @@ export const SFX = {
     }
   },
 };
+
+// tiếng gọi Chẻo (bấm chuông)
+export const callAudio = new Audio(CALL);

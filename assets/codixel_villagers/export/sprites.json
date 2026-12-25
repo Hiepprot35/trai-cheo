@@ -1,0 +1,129 @@
+{
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "columns": 8,
+  "origin": [
+    0.5,
+    0.9583333333333334
+  ],
+  "shadow": "shadow.png",
+  "characters": {
+    "farmer": {
+      "name": "Nông dân",
+      "role": "Nhân vật chính (nữ)",
+      "idle": {
+        "file": "farmer_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 0
+      },
+      "run": {
+        "file": "farmer_run.png",
+        "frames": 8,
+        "frameDurationMs": 90,
+        "facing": "right",
+        "flipForLeft": true
+      }
+    },
+    "barista": {
+      "name": "Cô Mơ",
+      "role": "Chủ quán cà phê",
+      "idle": {
+        "file": "barista_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 3
+      }
+    },
+    "smith": {
+      "name": "Anh Sắt",
+      "role": "Thợ rèn",
+      "idle": {
+        "file": "smith_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 7
+      }
+    },
+    "seeds": {
+      "name": "Dì Thóc",
+      "role": "Bán hạt giống",
+      "idle": {
+        "file": "seeds_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 11
+      }
+    },
+    "fisher": {
+      "name": "Chú Lưới",
+      "role": "Ngư dân",
+      "idle": {
+        "file": "fisher_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 5
+      }
+    },
+    "carpenter": {
+      "name": "Bác Mộc",
+      "role": "Thợ mộc",
+      "idle": {
+        "file": "carpenter_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 13
+      }
+    },
+    "herbalist": {
+      "name": "Thầy Lá",
+      "role": "Thầy thuốc",
+      "idle": {
+        "file": "herbalist_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 9
+      }
+    },
+    "elder": {
+      "name": "Cụ Đa",
+      "role": "Trưởng làng",
+      "idle": {
+        "file": "elder_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 2
+      }
+    },
+    "kid": {
+      "name": "Bé Nấm",
+      "role": "Trẻ trong làng",
+      "idle": {
+        "file": "kid_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 6
+      }
+    },
+    "baker": {
+      "name": "Chị Bột",
+      "role": "Thợ làm bánh",
+      "idle": {
+        "file": "baker_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 14
+      }
+    },
+    "guard": {
+      "name": "Cậu Canh",
+      "role": "Lính gác",
+      "idle": {
+        "file": "guard_idle.png",
+        "frames": 32,
+        "frameDurationMs": 130,
+        "startFrame": 4
+      }
+    }
+  }
+}

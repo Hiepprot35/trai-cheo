@@ -1,5 +1,6 @@
 // Hệ thống tiền tệ, kho đồ và mua bán lưu bằng localStorage (1 key JSON duy nhất)
 import { SEEDS } from './garden.js';
+import { FISH } from './fishData.js';
 const SAVE_KEY = 'trai-cheo-economy-v1';
 
 export const ITEMS = {
@@ -16,6 +17,7 @@ export const ITEMS = {
   gyoza: { id: 'gyoza', name: 'Gyoza áp chảo', desc: 'Há cảo Nhật giòn cạnh thơm lừng', buy: 22, sell: 11 },
   matcha: { id: 'matcha', name: 'Trà matcha', desc: 'Matcha đánh bọt mịn ngắm cá koi', buy: 24, sell: 12 },
   mochi: { id: 'mochi', name: 'Mochi anh đào', desc: 'Bánh dẻo hồng phấn nhân đậu đỏ', buy: 18, sell: 9 },
+  soba: { id: 'soba', name: 'Soba lạnh', desc: 'Mì kiều mạch trên khay tre, chấm nước tương', buy: 26, sell: 13 },
   // Pháp (Paris)
   croissant: { id: 'croissant', name: 'Croissant bơ', desc: 'Bánh sừng bò giòn rụm mới ra lò', buy: 25, sell: 12 },
   macaron: { id: 'macaron', name: 'Macaron Paris', desc: 'Hộp bánh ngọt đủ màu rực rỡ', buy: 28, sell: 14 },
@@ -24,6 +26,10 @@ export const ITEMS = {
   tteokbokki: { id: 'tteokbokki', name: 'Tteokbokki', desc: 'Bánh gạo cay ngọt nóng hổi Seoul', buy: 26, sell: 13 },
   bingsu: { id: 'bingsu', name: 'Bingsu dâu', desc: 'Đá bào sữa mịn kèm dâu tây tươi', buy: 30, sell: 15 },
   honey_tea: { id: 'honey_tea', name: 'Trà mật ong', desc: 'Trà thanh yên mật ong ấm bụng', buy: 18, sell: 9 },
+  // Sản phẩm chuồng trại: chỉ có khi thu hoạch, không bán ở tiệm
+  egg: { id: 'egg', name: 'Trứng gà', desc: 'Trứng nhặt trong ổ, gà được ăn hôm trước mới đẻ', buy: 0, sell: 12 },
+  farm_milk: { id: 'farm_milk', name: 'Sữa bò trại', desc: 'Sữa vắt từ bò của trại', buy: 0, sell: 18 },
+  wool: { id: 'wool', name: 'Len cừu', desc: 'Cuộn len mềm từ cừu của trại', buy: 0, sell: 20 },
   // Quà tặng Văn phòng
   hand_wash: { id: 'hand_wash', name: 'Sữa rửa tay Dang Dang', desc: 'Tuýp The Orchid Skin màu xanh sữa dịu nhẹ, quà từ HRM', buy: 0, sell: 50 },
   lip_3ce_kuromi: { id: 'lip_3ce_kuromi', name: 'Son 3CE Kuromi Olive Hàn Quốc', desc: 'Son 3CE x Kuromi phiên bản giới hạn Hàn Quốc, quà từ Chủ tịch', buy: 0, sell: 120 },
@@ -31,10 +37,15 @@ export const ITEMS = {
 
 // hạt giống: id seed_<kind>, mua ở tiệm rồi gieo xuống đất đã cuốc
 for (const sd of SEEDS) ITEMS['seed_' + sd.kind] = { id: 'seed_' + sd.kind, name: 'Hạt ' + sd.name.toLowerCase(), desc: sd.desc, buy: sd.price, sell: Math.floor(sd.price / 2) };
-// nông sản rau/củ/quả thu hoạch từ vườn (dùng cropSheet, không phải lúa/ngô)
-const CROP_SELL = { radish: 16, carrot: 17, potato: 19, onion: 21, beet: 23, cabbage: 26, pepper: 28, eggplant: 30, tomato: 31, strawberry: 34, watermelon: 42, pumpkin: 48, pineapple: 55, coffee: 60 };
+// nông sản rau/củ/quả/hoa thu hoạch từ vườn (dùng icon rời từ Supplies.png)
+const CROP_SELL = {
+  radish: 16, onion: 18, mushroom: 20, white_mushroom: 22, cauliflower: 25,
+  broccoli: 27, pea: 28, chili: 30, cucumber_vine: 32, zucchini: 34,
+  grape: 40, melon: 46, pineapple: 56, sunflower: 28,
+  plum_tree: 70, lemon_tree: 76, apple_tree: 84, banana_tree: 90, coconut_tree: 105,
+};
 for (const sd of SEEDS) {
-  if (sd.cropSheet && !sd.grain) {
+  if (!sd.grain) {
     ITEMS['crop_' + sd.kind] = {
       id: 'crop_' + sd.kind,
       name: sd.name,
@@ -48,6 +59,7 @@ for (const sd of SEEDS) {
 Object.assign(ITEMS, {
   can_water: { id: 'can_water', name: 'Nước tưới đầy bình', desc: 'Đổ đầy bình tưới ngay (không cần ra giếng)', buy: 8, sell: 0 },
   grain_bag: { id: 'grain_bag', name: 'Bao thóc 5kg', desc: 'Cộng +5 Thóc vào kho nuôi gia súc', buy: 18, sell: 0 },
+  wood: { id: 'wood', name: 'Gỗ', desc: 'Gỗ tươi chặt từ cây trong trại Chẻo', buy: 0, sell: 6 },
   honey: { id: 'honey', name: 'Mật ong rừng', desc: 'Lọ mật ong ngọt thơm', buy: 26, sell: 13 },
   jam: { id: 'jam', name: 'Mứt dâu', desc: 'Mứt dâu nấu thủ công', buy: 20, sell: 10 },
   milk: { id: 'milk', name: 'Sữa tươi', desc: 'Chai sữa bò tươi trong ngày', buy: 14, sell: 7 },
@@ -66,6 +78,9 @@ Object.assign(ITEMS, {
   kho_muc: { id: 'kho_muc', name: 'Khô mực nướng', desc: 'Mực nướng thơm lừng xé sợi', buy: 32, sell: 16 },
 });
 
+// cá câu ở bãi biển: không bán ở tiệm, chỉ bán ra từ túi đồ
+for (const f of FISH) ITEMS[f.id] = { id: f.id, name: f.name, desc: f.desc, buy: 0, sell: f.sell };
+
 export const OUTFIT_PRICES = {
   noel: 0,
   sakura: 80,
@@ -77,28 +92,27 @@ export const OUTFIT_PRICES = {
 
 export const SHOP_CATALOGS = {
   // cửa hàng mới trong khu phố, vào trong để mua đồ
-  grocery: ['seed_rice', 'seed_wheat', 'seed_corn', 'seed_radish', 'seed_carrot', 'seed_potato', 'seed_onion', 'seed_beet', 'seed_cabbage', 'seed_pepper', 'seed_eggplant', 'seed_tomato', 'seed_strawberry', 'seed_watermelon', 'seed_pumpkin', 'seed_pineapple', 'seed_coffee', 'grain_bag', 'can_water', 'noodle', 'rice_bag', 'milk'],
-  flower: ['seed_tulip', 'seed_daisy', 'seed_sunflower', 'seed_rose', 'seed_lavender', 'seed_lily', 'seed_orchid', 'seed_cosmos', 'seed_daffodil', 'seed_pansy', 'seed_poppy', 'seed_lotv', 'bouquet'],
+  grocery: ['seed_wheat', 'seed_radish', 'seed_onion', 'seed_mushroom', 'seed_white_mushroom', 'seed_cauliflower', 'seed_broccoli', 'seed_pea', 'seed_chili', 'seed_cucumber_vine', 'seed_zucchini', 'seed_grape', 'seed_melon', 'seed_pineapple', 'seed_plum_tree', 'seed_lemon_tree', 'seed_apple_tree', 'seed_banana_tree', 'seed_coconut_tree', 'grain_bag', 'can_water', 'noodle', 'rice_bag', 'milk'],
+  flower: ['seed_sunflower', 'seed_grape', 'seed_melon', 'seed_pineapple', 'seed_plum_tree', 'seed_apple_tree', 'bouquet'],
   boba: ['boba', 'taro_tea', 'flan', 'choco'],
-  market: ['seed_rice', 'seed_wheat', 'seed_corn', 'seed_radish', 'seed_carrot', 'seed_potato', 'seed_onion', 'seed_beet', 'seed_cabbage', 'seed_pepper', 'seed_eggplant', 'seed_tomato', 'seed_strawberry', 'seed_watermelon', 'seed_pumpkin', 'seed_pineapple', 'seed_coffee', 'grain_bag', 'can_water', 'milk', 'honey', 'jam', 'rice_bag', 'noodle', 'banh_mi'],
+  market: ['seed_wheat', 'seed_radish', 'seed_onion', 'seed_mushroom', 'seed_white_mushroom', 'seed_cauliflower', 'seed_broccoli', 'seed_pea', 'seed_chili', 'seed_cucumber_vine', 'seed_zucchini', 'seed_grape', 'seed_melon', 'seed_pineapple', 'seed_sunflower', 'seed_plum_tree', 'seed_lemon_tree', 'seed_apple_tree', 'seed_banana_tree', 'seed_coconut_tree', 'grain_bag', 'can_water', 'milk', 'honey', 'jam', 'rice_bag', 'noodle', 'banh_mi'],
   pharmacy: ['band_aid', 'vitamin', 'honey'],
   bakery_shop: ['banh_mi', 'flan', 'croissant', 'macaron', 'jam'],
   cafe: ['cf_sua', 'tra_dao', 'choco', 'banh_mi', 'flan'],
   beer: ['bia_hoi', 'bia_tuoi', 'lac_rang', 'nem_chua', 'kho_muc'],
-  ramen: ['ramen', 'gyoza'],
   jp_tea: ['matcha', 'mochi'],
-  bakery: ['croissant', 'macaron'],
-  fr_cafe: ['espresso', 'croissant'],
-  kr_food: ['tteokbokki', 'ramen'],
-  kr_tea: ['bingsu', 'honey_tea'],
+  // phố cổ Nhật
+  jp_soba: ['soba', 'gyoza'],
+  jp_goods: ['noodle', 'milk', 'rice_bag', 'honey', 'jam'],
 };
 
 export const DOG_PRICE = 400;
 
 export const LIVESTOCK_TYPES = [
-  { kind: 'cow', name: 'Bò sữa', price: 250, sp: 15, shW: 26, shH: 8, fps: 6.8, desc: 'Cho sữa tươi (+18 Xu mỗi lần cho ăn)' },
+  { kind: 'cow', name: 'Bò sữa', price: 250, sp: 15, shW: 26, shH: 8, fps: 6.8, desc: 'Cho ăn hôm nay, mai có sữa (Chuồng bò)' },
+  { kind: 'sheep', name: 'Cừu bông', price: 220, sp: 15, shW: 24, shH: 7, fps: 6.8, desc: 'Cho ăn hôm nay, mai có len (Chuồng bò)' },
   { kind: 'pig', name: 'Lợn hồng', price: 200, sp: 18, shW: 22, shH: 7, fps: 8.2, desc: 'Đào nấm quý (+15 Xu mỗi lần cho ăn)' },
-  { kind: 'chicken', name: 'Gà mái', price: 120, sp: 21, shW: 13, shH: 5, fps: 10.5, desc: 'Đẻ trứng gà (+12 Xu mỗi lần cho ăn)' },
+  { kind: 'chicken', name: 'Gà mái', price: 120, sp: 21, shW: 13, shH: 5, fps: 10.5, desc: 'Cho ăn hôm nay, mai đẻ trứng (Chuồng gà)' },
   { kind: 'capy', name: 'Capybara (Capi)', price: 300, sp: 14, shW: 22, shH: 7, fps: 6.6, desc: 'Mua đủ 5 bé Capi là cả 5 sẽ xếp hàng đi theo bạn!' },
 ];
 
@@ -185,8 +199,6 @@ class EconomyStore {
     this.save();
     return true;
   }
-  totalItems() { return Object.values(this.data.inv).reduce((a, b) => a + (b || 0), 0); }
-
   buyDog(model) {
     const t = DOG_TYPES.find(x => x.model === model);
     if (!t) return { ok: false, msg: 'Không tìm thấy loại Chẻo này.' };

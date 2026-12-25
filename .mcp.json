@@ -1,14 +1,5 @@
 {
   "mcpServers": {
-    "project-hub": {
-      "command": "em",
-      "args": [
-        "mcp"
-      ],
-      "env": {
-        "PROJECT_ROOT": "."
-      }
-    },
     "ai-hub": {
       "command": "ai-hub-server",
       "args": [
@@ -65,16 +56,6 @@
         "-c",
         "node \"$HOME/.pi/agent/npm/node_modules/agent-comms/dist/bridges/mcp/run.js\""
       ]
-    },
-    "em-router": {
-      "command": "em",
-      "args": [
-        "mcp-router"
-      ],
-      "env": {
-        "EM_SDD_MODEL": "sdd-assistant",
-        "EM_ROUTER_TIMEOUT": "15000"
-      }
     }
   }
 }

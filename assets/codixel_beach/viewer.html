@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bãi biển 1152×720</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: #1b1a2b; color: #f4ead6; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; image-rendering: crisp-edges; image-rendering: pixelated; box-shadow: 0 0 0 2px #46335a; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
+  label, button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #46335a; border-radius: 6px; background: #27233b; color: inherit; font: inherit; cursor: pointer; user-select: none; }
+  label:hover, button:hover { border-color: #e9a85c; }
+  input { accent-color: #e9a85c; margin: 0; }
+  small { color: #a99fc0; }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Map bãi biển pixel art"></canvas>
+<nav id="controls">
+  <label><input type="checkbox" data-layer="ground" checked> 0 · Ground</label>
+  <label><input type="checkbox" data-layer="structures" checked> 1 · Structures</label>
+  <label><input type="checkbox" data-layer="props" checked> 2 · Props &amp; Nature</label>
+  <label><input type="checkbox" data-layer="npcs" checked> 3 · Characters</label>
+  <label><input type="checkbox" data-layer="fx" checked> 4 · FX nước</label>
+  <label><input type="checkbox" id="grid"> Lưới 16×16</label>
+  <button id="save" type="button">Lưu PNG lớp đang bật</button>
+</nav>
+<small id="info">1152×720 px · 72×45 ô</small>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__SCENE__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  const beach = createBeach(P);
+  const view = document.getElementById("view"), ctx = view.getContext("2d");
+  const boxes = [...document.querySelectorAll("[data-layer]")], grid = document.getElementById("grid");
+  const small = () => { const c = document.createElement("canvas"); c.width = beach.W; c.height = beach.H; return c; };
+  // mỗi lớp một canvas riêng cỡ cả map, nền trong suốt
+  const layers = beach.ORDER.map((l) => { const c = small(); return { ...l, canvas: c, ctx: c.getContext("2d"), painted: null }; });
+  const stage = small(), stageCtx = stage.getContext("2d");
+  const on = () => Object.fromEntries(boxes.map((b) => [b.dataset.layer, b.checked]));
+  let zoom = 1, frame = 0;
+
+  function resize() {
+    // phóng theo số nguyên điểm màn hình để pixel đều; cửa sổ hẹp mà số nguyên bỏ phí quá nhiều thì phóng vừa khung
+    const dpr = window.devicePixelRatio || 1;
+    const availW = document.documentElement.clientWidth - 36;
+    const availH = window.innerHeight - document.getElementById("controls").offsetHeight - 90;
+    const fit = Math.max(1, Math.min((availW * dpr) / beach.W, (availH * dpr) / beach.H));
+    zoom = Math.floor(fit) >= fit * 0.85 ? Math.floor(fit) : fit;
+    view.width = Math.round(beach.W * zoom);
+    view.height = Math.round(beach.H * zoom);
+    view.style.width = view.width / dpr + "px";
+    view.style.height = view.height / dpr + "px";
+    draw();
+  }
+
+  function compose(t) {
+    const state = on();
+    stageCtx.clearRect(0, 0, beach.W, beach.H);
+    for (const l of layers) {
+      if (!l.need.every((n) => state[n])) continue;
+      const buf = l.draw(t);
+      if (buf !== l.painted) { P.blit(buf, l.ctx); l.painted = buf; }
+      stageCtx.drawImage(l.canvas, 0, 0);
+    }
+  }
+
+  function draw() {
+    compose(frame);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, view.width, view.height);
+    ctx.drawImage(stage, 0, 0, view.width, view.height);
+    if (!grid.checked) return;
+    const w = Math.max(1, Math.round(window.devicePixelRatio || 1));
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    for (let x = 16; x < beach.W; x += 16) ctx.fillRect(Math.round(x * zoom), 0, w, view.height);
+    for (let y = 16; y < beach.H; y += 16) ctx.fillRect(0, Math.round(y * zoom), view.width, w);
+  }
+
+  document.getElementById("controls").addEventListener("change", draw);
+  document.getElementById("save").addEventListener("click", () => {
+    compose(frame);
+    const names = boxes.filter((b) => b.checked).map((b) => b.dataset.layer);
+    const a = document.createElement("a");
+    a.download = "beach_" + (names.join("-") || "empty") + ".png";
+    a.href = stage.toDataURL("image/png");
+    a.click();
+  });
+  window.addEventListener("resize", resize);
+
+  function tick(now) {
+    const t = Math.floor((now / 1000) * beach.FPS) % beach.T;
+    if (t !== frame) { frame = t; draw(); }
+    requestAnimationFrame(tick);
+  }
+  resize();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
