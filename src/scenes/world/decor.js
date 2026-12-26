@@ -1,13 +1,15 @@
 // WorldScene: đồ trang trí ngoài sân và dọn chướng ngại. Gộp vào prototype ở ../world.js.
-import { clamp } from '../../core/data.js';
-import { Economy } from '../../systems/economy.js';
-import { OutdoorDecor, OUTDOOR_MAP } from '../../systems/outdoorDecor.js';
+import { G, clamp } from '../../core/data.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { OutdoorDecor, OUTDOOR_MAP } from '../../systems/placement/outdoorDecor.js';
 import { say, setDecorBar } from '../../ui/ui.js';
-import { SFX } from '../../systems/sfx.js';
-import { playFx } from '../../systems/pixelfx.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { MapData } from '../../maps/cache.js';
-import { PB } from '../../maps/bounds.js';
-import { ClearedProps, CLEAR_META } from '../../systems/clearedProps.js';
+import { PB } from '../../maps/farm/bounds.js';
+import { ClearedProps, CLEAR_META } from '../../systems/farm/clearedProps.js';
+
+// cây mua ở cửa hàng thuộc loại nào; chậu cây khu chợ là đồ bày, không chặt
+const plantKind = def => def.cat !== 'tree' || def.id.startsWith('srw_') ? null : def.id.includes('bush') ? 'bush' : def.id.includes('stump') ? 'stump' : 'tree';
 
 export const decorMethods = {
   getWorldSolids() {
@@ -77,7 +79,7 @@ export const decorMethods = {
     }
     this.renderOutdoorDecor();
     SFX.play('plant');
-    this.burst(gx, gy - 8, 3);
+    this.fx.love(gx, gy - 8, 3);
     const rem = OutdoorDecor.availableCount(this.placingOutId);
     if (rem <= 0) {
       say(`Đã đặt ${def.name} ra bản đồ!`, 2400);
@@ -119,7 +121,7 @@ export const decorMethods = {
       this._removingOutUids.delete(hitItem.uid);
       OutdoorDecor.removePlaced(hitItem.uid);
       this.renderOutdoorDecor();
-      this.burst(hitItem.x, hitItem.y - 6, 2);
+      this.fx.love(hitItem.x, hitItem.y - 6, 2);
       if (!OutdoorDecor.placed().length) {
         say(`Đã thu hồi ${def ? def.name : 'vật trang trí'}! Không còn món nào đặt ngoài map.`, 2600);
         this.cancelOutdoorDecor();
@@ -149,8 +151,10 @@ export const decorMethods = {
     return m;
   },
   // nền đất chỉ nối với ô cùng loại
+  // cùng nhóm (mọi loại gạch lát) thì nối liền, không để khe giữa hai loại
   tileMaskAt(id, tx, ty) {
-    const has = (x, y) => OutdoorDecor.placed().some(it => it.id === id && Math.floor(it.x / 16) === x && Math.floor((it.y - 4) / 16) === y);
+    const group = d => OUTDOOR_MAP[d].group || d;
+    const has = (x, y) => OutdoorDecor.placed().some(it => group(it.id) === group(id) && Math.floor(it.x / 16) === x && Math.floor((it.y - 4) / 16) === y);
     return (has(tx, ty - 1) ? 1 : 0) | (has(tx + 1, ty) ? 2 : 0) | (has(tx, ty + 1) ? 4 : 0) | (has(tx - 1, ty) ? 8 : 0);
   },
   renderOutdoorDecor() {
@@ -159,8 +163,9 @@ export const decorMethods = {
     this.outdoorSprites = [];
     this.outdoorGlows = [];
     this.outdoorSolids = [];
+    this.layer?.remove(t => t.outdoor !== undefined);
     const curAlpha = this._lastGlowAlpha >= 0 ? this._lastGlowAlpha : 0;
-    const fenceMap = this.buildFenceMap();
+    const fenceMap = this.buildFenceMap(), paved = [];
     for (const it of OutdoorDecor.placed()) {
       const def = OUTDOOR_MAP[it.id];
       if (!def) continue;
@@ -180,15 +185,31 @@ export const decorMethods = {
         drawScale = 1;
         flipX = false;
       }
-      if (def.autoTile) texKeyName = `${def.autoTile}_${this.tileMaskAt(def.id, Math.floor(it.x / 16), Math.floor((it.y - 4) / 16))}`;
+      if (def.autoTile) {
+        const tx = Math.floor(it.x / 16), ty = Math.floor((it.y - 4) / 16);
+        const key = `${def.autoTile}_${this.tileMaskAt(def.id, tx, ty)}`;
+        if (this.textures.exists(key)) paved.push({ img: this.textures.get(key).getSourceImage(), x: tx * 16, y: ty * 16 });
+        continue;
+      }
+      const plant = plantKind(def);
+      // bụi đổi lá theo mùa như bụi ngoài rừng; cây mua theo mùa nào thì giữ mùa đó
+      const seasonal = /^cx_bush_/.test(def.id) && def.tex.match(/_(\d)$/);
+      if (seasonal && this.textures.exists(`cx_bush_${G.season}_${seasonal[1]}`)) texKeyName = `cx_bush_${G.season}_${seasonal[1]}`;
       if (!this.textures.exists(texKeyName)) continue;
       const im = this.add.image(drawX, drawY, texKeyName)
         .setOrigin(0.5, 1)
         .setScale(drawScale)
         .setFlipX(flipX)
-        .setDepth(def.autoTile ? -1500 : def.walkable ? drawY - 1200 : drawY);
+        .setDepth(def.walkable ? drawY - 1200 : drawY);
       this.outdoorSprites.push(im);
-      if (!def.walkable) {
+      // cây mua ở cửa hàng vào chung sổ với cây có sẵn: chặt, rung, mờ, đổi mùa
+      if (plant) this.layer.add({
+        sprite: im, p: { tex: def.tex }, kind: plant, id: `od_${it.uid}`, x: im.x, y: im.y, choppable: true, outdoor: it.uid,
+        occlude: plant !== 'bush' && im.displayHeight >= 30 ? { hw: im.displayWidth * 0.36, h: im.displayHeight } : null,
+        season: seasonal ? { prefix: 'cx_bush', idx: +seasonal[1] } : null,
+      });
+      // bụi đi xuyên được như bụi có sẵn
+      if (!def.walkable && plant !== 'bush') {
         this.outdoorSolids.push({ x: Math.round(drawX - def.w / 2), y: Math.round(drawY - def.h), w: def.w, h: def.h });
       }
       if (def.glow && this.glowKeys) {
@@ -200,10 +221,24 @@ export const decorMethods = {
         this.outdoorGlows.push(gm);
       }
     }
+    const paving = this.bakeTiles('od_paving', paved, -1500);
+    if (paving) this.outdoorSprites.push(paving);
     this.rebuildWorldSolids();
+  },
+  // ô nền (gạch lát, đất cuốc) gộp thành một ảnh: để từng ô rời thì ở mức phóng lẻ hở 1 px giữa các ô.
+  // tiles: [{ img, x, y }]; trả ảnh đã đặt, hoặc null nếu không có ô nào
+  bakeTiles(key, tiles, depth) {
+    if (this.textures.exists(key)) this.textures.remove(key);
+    if (!tiles.length) return null;
+    const xs = tiles.map(t => t.x), ys = tiles.map(t => t.y), x0 = Math.min(...xs), y0 = Math.min(...ys);
+    const tex = this.textures.createCanvas(key, Math.max(...xs) - x0 + 16, Math.max(...ys) - y0 + 16);
+    for (const t of tiles) tex.context.drawImage(t.img, t.x - x0, t.y - y0);
+    tex.refresh();
+    return this.add.image(x0, y0, key).setOrigin(0).setDepth(depth);
   },
   startPlacingOutdoor(id) {
     this.builder?.stop();
+    this.cancelDemolish();
     this.cancelOutdoorDecor();
     const def = OUTDOOR_MAP[id];
     const rem = OutdoorDecor.availableCount(id);
@@ -241,6 +276,7 @@ export const decorMethods = {
     return true;
   },
   startRemoveOutdoor() {
+    this.cancelDemolish();
     this.cancelOutdoorDecor();
     if (!OutdoorDecor.placed().length) return say('Ngoài map chưa có cây/đèn nào do bạn đặt để thu hồi!');
     this.removingOut = true;
@@ -264,15 +300,15 @@ export const decorMethods = {
     return active;
   },
   nearClearableProp() {
-    if (!this.clearableProps || !this.clearableProps.length || this._chopping) return null;
+    if (this._chopping) return null;
     let best = null, bd = 1e9;
     const fx = this.me.dir === 'left' ? -8 : this.me.dir === 'right' ? 8 : 0;
     const fy = this.me.dir === 'up' ? -8 : this.me.dir === 'down' ? 8 : 0;
-    for (const cp of this.clearableProps) {
-      const meta = CLEAR_META[cp.kind];
+    for (const cp of this.layer.list) {
+      const meta = cp.choppable && CLEAR_META[cp.kind];
       if (!meta) continue;
       const d = Math.hypot(cp.x - (this.me.x + fx), (cp.y - 6) - (this.me.y + fy));
-      if (d <= meta.dist && d < bd) { bd = d; best = { ...cp, label: meta.label }; }
+      if (d <= meta.dist && d < bd) { bd = d; best = { id: cp.id, kind: cp.kind, sprite: cp.sprite, x: cp.x, y: cp.y, solid: cp.solid, outdoor: cp.outdoor, label: meta.label }; }
     }
     return best;
   },
@@ -287,157 +323,51 @@ export const decorMethods = {
     this.me.hoeT = this.me.hoeDur;
     this.me.tool = ['tree', 'stump', 'log'].includes(cp.kind) ? 'chop' : 'hoe';
     SFX.play(meta.sfx || 'hoe');
-    const ox = cp.sprite.x;
     const isTree = cp.kind === 'tree';
     const fallDir = this.me.x <= cp.x ? 1 : -1;
-    // Rung thân cây lúc vung rìu
-    this.tweens.add({
-      targets: cp.sprite,
-      x: ox + 3 * fallDir,
-      duration: 45,
-      yoyo: true,
-      repeat: 3,
-      onComplete: () => { if (cp.sprite && cp.sprite.active) cp.sprite.x = ox; },
-    });
-    const dropWoodLogs = (bx, by, count) => {
-      for (let i = 0; i < count; i++) {
-        const g = this.add.graphics().setPosition(bx, by).setDepth(9.1e4);
-        // Khúc gỗ pixel nhỏ màu nâu viền đậm
-        g.fillStyle(0x4a2a12, 1); g.fillRect(-5, -3, 10, 6);
-        g.fillStyle(0x8a5a35, 1); g.fillRect(-4, -2, 8, 4);
-        g.fillStyle(0xc58a52, 1); g.fillRect(-4, -2, 7, 1);
-        g.fillStyle(0xe0b583, 1); g.fillRect(2, -1, 2, 2);
-        const side = (i - (count - 1) / 2) * 14 + (Math.random() - 0.5) * 6;
-        const tx = bx + side, ty = by + 6 + (Math.random() - 0.5) * 6;
-        this.tweens.add({
-          targets: g,
-          x: tx,
-          y: ty - 16,
-          rotation: (Math.random() - 0.5) * 1.2,
-          duration: 210 + i * 35,
-          ease: 'Quad.out',
-          onComplete: () => {
-            this.tweens.add({
-              targets: g,
-              y: ty,
-              duration: 220,
-              ease: 'Bounce.out',
-              onComplete: () => {
-                this.time.delayedCall(180 + i * 60, () => {
-                  if (!g.active || !this.me) { g.destroy(); return; }
-                  const sx = g.x, sy = g.y;
-                  this.tweens.add({
-                    targets: { u: 0 },
-                    u: 1,
-                    duration: 240,
-                    ease: 'Quad.in',
-                    onUpdate: tw => {
-                      if (!g.active || !this.me) return;
-                      const u = tw.getValue();
-                      g.setPosition(sx + (this.me.x - sx) * u, sy + (this.me.y - 12 - sy) * u);
-                      g.setScale(1 - u * 0.35);
-                    },
-                    onComplete: () => g.destroy(),
-                  });
-                });
-              },
-            });
-          },
-        });
-      }
-    };
     const finishClear = () => {
-      this._clearedPropIds.add(cp.id);
-      ClearedProps.save(this._clearedPropIds);
-      if (cp.solid) this._clearedSolids.add(cp.solid);
-      this.clearableProps = this.clearableProps.filter(item => item.id !== cp.id);
-      this.rebuildWorldSolids();
-      if (meta.reward > 0) { Economy.earn(meta.reward); playFx(this, 'coin', cp.x, cp.y - 12); }
+      const thing = this.layer.find(t => t.id === cp.id);
+      if (thing?.p) thing.p.gone = true;   // dọn trong phiên này cũng mở đất ngay, như lúc nạp lại
+      this.layer.remove(t => t.id === cp.id);
+      if (cp.outdoor) {
+        // giữ lại ảnh đang đổ, vẽ lại phần còn lại; cây đã chặt thì mất hẳn, không về kho
+        this.outdoorSprites = this.outdoorSprites.filter(s => s !== cp.sprite);
+        OutdoorDecor.consume(cp.outdoor);
+        this.renderOutdoorDecor();
+      } else {
+        this._clearedPropIds.add(cp.id);
+        ClearedProps.save(this._clearedPropIds);
+        this.dropSolid(cp.solid);
+        this.rebuildWorldSolids();
+      }
+      if (meta.reward > 0) { Economy.earn(meta.reward); this.fx.coin(cp.x, cp.y - 12); }
       let woodMsg = '';
       if (meta.wood > 0) {
         Economy.addItem('wood', meta.wood);
-        dropWoodLogs(isTree ? cp.x + fallDir * 24 : cp.x, cp.y - 6, meta.wood);
+        this.fx.logs(isTree ? cp.x + fallDir * 24 : cp.x, cp.y - 6, meta.wood);
         woodMsg = ` +${meta.wood} Gỗ`;
       }
       this._chopping = false;
       const rewMsg = meta.reward > 0 ? ` +${meta.reward} Xu` : '';
       say(`${meta.done}${woodMsg || rewMsg ? ` (${[woodMsg.trim(), rewMsg.trim()].filter(Boolean).join(', ')})` : ''}`, 2400);
     };
-    const burstBits = (bx, by, count, cols, spreadX = 28, rise = 16) => {
-      for (let i = 0; i < count; i++) {
-        const px = bx + (Math.random() - 0.5) * 18;
-        const py = by - 6 - Math.random() * 14;
-        const col = cols[i % cols.length];
-        const sz = Math.random() < 0.5 ? 2 : 3;
-        const bit = this.add.rectangle(px, py, sz, sz, col, 1).setDepth(cp.y + 40);
-        this.tweens.add({
-          targets: bit,
-          x: px + (Math.random() - 0.5) * spreadX,
-          y: py - Math.random() * rise + 20,
-          alpha: 0,
-          rotation: (Math.random() - 0.5) * 3,
-          duration: 420 + Math.random() * 240,
-          ease: 'Quad.out',
-          onComplete: () => bit.destroy(),
-        });
-      }
-    };
-    this.time.delayedCall(220, () => {
-      const cols = meta.cols || [0x8a5a35, 0x4ea84f];
-      if (!isTree) {
-        burstBits(cp.x, cp.y, 12, cols);
-        if (cp.sprite && cp.sprite.active) {
-          this.tweens.add({
-            targets: cp.sprite,
-            alpha: 0,
-            scaleX: cp.sprite.scaleX * 0.65,
-            scaleY: cp.sprite.scaleY * 0.65,
-            duration: 240,
-            onComplete: () => cp.sprite.destroy(),
-          });
-        }
-        finishClear();
-        return;
-      }
-      // Vài dăm gỗ bắn ra ở gốc khi mới đốn
-      burstBits(cp.x, cp.y - 4, 6, [0x9c6b3f, 0xc79a63, 0x6b4226], 22, 14);
-      const sp = cp.sprite;
-      if (!sp || !sp.active) { finishClear(); return; }
-      const targetAngle = fallDir * 1.52; // ~87° nằm sát mặt đất
-      const impactX = cp.x + fallDir * 36;
-      const impactY = cp.y - 6;
-      // Cây bắt đầu đổ chậm rồi tăng tốc theo trọng lực
-      this.tweens.add({
-        targets: sp,
-        rotation: targetAngle,
-        duration: 560,
-        ease: 'Cubic.easeIn',
-        onComplete: () => {
-          // Chạm đất: rung camera nhẹ + tung lá + bụi đất
-          this.cameras.main.shake(140, 0.004);
-          playFx(this, 'thud', impactX, impactY);
-          burstBits(impactX, impactY, 16, cols, 48, 22);
-          burstBits(impactX, impactY + 4, 8, [0xd8c9a8, 0xb8a37e, 0x998463], 36, 10);
-          // Nảy nhẹ 1 nhịp rồi mờ dần biến mất
-          this.tweens.add({
-            targets: sp,
-            rotation: fallDir * 1.43,
-            duration: 65,
-            yoyo: true,
-            ease: 'Quad.out',
-            onComplete: () => {
-              this.tweens.add({
-                targets: sp,
-                alpha: 0,
-                duration: 260,
-                ease: 'Linear',
-                onComplete: () => sp.destroy(),
-              });
-            },
-          });
-          finishClear();
-        },
-      });
-    });
+    this.layer.find(t => t.id === cp.id).clear(this.me.x, meta.cols, finishClear);
+  },
+  initDecorState() {
+    this.outdoorSprites = [];
+    this.outdoorGlows = [];
+    this.outdoorSolids = [];
+    this._worldSolids = MapData.world.solids;
+    this.placingOutId = null;
+    this.placingOutFlip = false;
+    this.removingOut = false;
+    this.ghostOut = null;
+    this._decorUseMouse = false;
+    this._decorMouseTile = null;
+    this.decorCursor = this.add.rectangle(0, 0, 16, 16, 0x4ade80, 0.25)
+      .setOrigin(0, 0)
+      .setStrokeStyle(1, 0x4ade80, 0.95)
+      .setDepth(9.5e4)
+      .setVisible(false);
   },
 };

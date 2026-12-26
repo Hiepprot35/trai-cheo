@@ -1,8 +1,8 @@
 import { MapData } from '../../maps/cache.js';
 import { RAIL_DESTS } from '../../content/destinations.js';
 import { G, tickClock, texKey, saveOutfit } from '../../core/data.js';
-import { addLogHouse } from '../../maps/logHouses.js';
-import { Quests } from '../../systems/quest.js';
+import { addLogHouse } from '../../maps/farm/logHouses.js';
+import { Quests } from '../../systems/progress/quest.js';
 import { Tool } from '../../systems/tools.js';
 import { UI, say, flash, setUse, openMenu, openShop, openFashionShop, rideTransition } from '../../ui/ui.js';
 import { Actor, DOG_SCALE } from '../../engine/Actor.js';
@@ -84,7 +84,7 @@ export class StationScene extends BaseScene {
   openFashion() {
     openFashionShop(this.cfg.fashionTitle, o => {
       saveOutfit(o.id);
-      this.burst(this.me.x, this.me.y - 10, 4);
+      this.fx.love(this.me.x, this.me.y - 10, 4);
     });
   }
   act(kind) {

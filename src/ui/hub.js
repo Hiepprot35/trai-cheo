@@ -1,9 +1,9 @@
 // nhiệm vụ và bảng điều khiển chính
 import { G, keys, dateLabel } from '../core/data.js';
-import { Garden } from '../systems/garden.js';
-import { Economy } from '../systems/economy.js';
-import { Quests } from '../systems/quest.js';
-import { SFX } from '../systems/sfx.js';
+import { Garden } from '../systems/farm/garden.js';
+import { Economy } from '../systems/progress/economy.js';
+import { Quests } from '../systems/progress/quest.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { $, UI, syncCoinsUI, say } from './core.js';
 import { hideComic } from './dialogue.js';
 import { el } from './notes.js';
@@ -122,7 +122,7 @@ export let hubOpen = false;
 export function syncHubStats() {
   syncCoinsUI();
   const h = Math.floor(G.h), m = Math.floor((G.h - h) * 60 / 10) * 10;
-  if ($('hsTime')) $('hsTime').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · ${dateLabel()}`;
+  if ($('hsTime')) $('hsTime').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} · Ngày ${G.day + 1} (${dateLabel()})`;
   if ($('hsWeather')) $('hsWeather').textContent = UI.weatherLabel || 'Trong nhà';
   if ($('hsAwake')) $('hsAwake').textContent = UI.awakeText;
   if ($('hsPets')) $('hsPets').textContent = G.pets;
@@ -135,7 +135,6 @@ export function syncHubStats() {
   if ($('hubSub')) $('hubSub').textContent = 'Đang ở: ' + (UI.sceneName || 'Trại Chẻo');
   if ($('hubMusic')) { $('hubMusic').textContent = ac ? 'Tắt nhạc' : 'Bật nhạc'; $('hubMusic').classList.toggle('on', !!ac); }
   if ($('hubSfx')) { const on = SFX.isEnabled(); $('hubSfx').textContent = on ? 'SFX: Bật' : 'SFX: Tắt'; $('hubSfx').classList.toggle('on', on); }
-  if ($('hubReal')) $('hubReal').classList.toggle('on', G.real);
   if ($('hubFollow')) { $('hubFollow').textContent = G.free ? 'Theo bé' : 'Camera tự do'; $('hubFollow').classList.toggle('on', G.free); }
   if ($('hubUval')) $('hubUval').textContent = Math.round(uiScale * 100) + '%';
 }

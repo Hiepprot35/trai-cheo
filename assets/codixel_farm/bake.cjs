@@ -1,5 +1,5 @@
 // Bake công trình và đồ chuồng trại. Chạy: node assets/codixel_farm/bake.cjs
-//   assets/images/buildings/log/house_*_sheet.webp + src/maps/farmHousesData.js  (nhà hoạt ảnh)
+//   assets/images/buildings/log/house_*_sheet.webp + src/maps/farm/farmHousesData.js  (nhà hoạt ảnh)
 //   assets/images/props/ranch/ranch_*.webp                                       (rào, máng, rơm, bóng)
 //   assets/codixel_farm/preview.png                                              (cảnh xem thử 480x300)
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -30,7 +30,7 @@ for (const spec of SPECS) {
   data.push(`  ${spec.name}: ${JSON.stringify({ fw, fh, bodyW: spec.w, bodyH: spec.h, door: rows[0][0].door })},`);
   stills[spec.name] = rows[4][0];
 }
-fs.writeFileSync(path.join(ROOT, 'src/maps/farmHousesData.js'), `// Sinh bởi assets/codixel_farm/bake.cjs, đừng sửa tay.\nexport const FARM_HOUSES = {\n${data.join('\n')}\n};\n`);
+fs.writeFileSync(path.join(ROOT, 'src/maps/farm/farmHousesData.js'), `// Sinh bởi assets/codixel_farm/bake.cjs, đừng sửa tay.\nexport const FARM_HOUSES = {\n${data.join('\n')}\n};\n`);
 
 // bỏ các hàng trống dưới chân: game đặt ảnh theo điểm chân nên đáy ảnh phải chạm điểm thấp nhất
 function trimFoot(buf) {

@@ -3,12 +3,12 @@
 //   'home'    đang ở trong nhà: xem chỗ rồi mua & đặt, hoặc đặt đồ trong túi
 //   'builder' xưởng thợ mộc: mua công trình, mua & bày đồ sân vườn
 import { G, keys } from '../core/data.js';
-import { Economy } from '../systems/economy.js';
-import { Furniture, FURNITURE, FURN_CATS, FURN_MAP, drawFurnitureSprite, furnImage } from '../systems/furniture.js';
-import { OutdoorDecor, OUTDOOR_ITEMS, OUTDOOR_CATS, OUTDOOR_MAP } from '../systems/outdoorDecor.js';
-import { BUILDINGS, BUILDING_MAP, BuildingStore, footCols, FOOT_ROWS } from '../systems/buildings.js';
-import { GH_FLOORS } from '../systems/greenhouseItems.js';
-import { ghFloor, ownsFloor, buyFloor, useFloor } from '../systems/greenhouse.js';
+import { Economy } from '../systems/progress/economy.js';
+import { Furniture, FURNITURE, FURN_CATS, FURN_MAP, drawFurnitureSprite, furnImage } from '../systems/placement/furniture.js';
+import { OutdoorDecor, OUTDOOR_ITEMS, OUTDOOR_CATS, OUTDOOR_MAP } from '../systems/placement/outdoorDecor.js';
+import { BUILDINGS, BUILDING_MAP, BuildingStore, footCols, FOOT_ROWS } from '../systems/placement/buildings.js';
+import { GH_FLOORS } from '../systems/placement/greenhouseItems.js';
+import { ghFloor, ownsFloor, buyFloor, useFloor } from '../systems/farm/greenhouse.js';
 import { $, syncCoinsUI, say } from './core.js';
 import { hideComic } from './dialogue.js';
 import { el } from './notes.js';
@@ -47,7 +47,7 @@ let furnCtx = 'home', floorSelId = GH_FLOORS[0].id;
 const HEADS = {
   shop: ['🛋️', 'TIỆM NỘI THẤT', 'Mua mang về: đồ vào túi, về nhà mở túi để đặt'],
   home: ['🏠', 'MUA & ĐẶT NỘI THẤT', 'Đang ở trong nhà: xem chỗ trước rồi mới chốt mua'],
-  builder: ['🔨', 'XƯỞNG THỢ MỘC', 'Mua cả công trình rồi tự chọn chỗ dựng'],
+  builder: ['🔨', 'CỬA HÀNG NHÀ', 'Mua cả công trình rồi tự chọn chỗ dựng'],
   greenhouse: ['🪴', 'BÀY BIỆN NHÀ KÍNH', 'Mua & đặt đồ, hoặc đặt đồ trong túi'],
 };
 
@@ -109,11 +109,12 @@ function renderBuildings() {
   const specs = el('div', 'fsSpecs');
   const spec = (v, k) => { const d = el('div', 'fsSpec'); d.append(el('b', '', v), k); specs.append(d); };
   spec(`${footCols(b.tex)} × ${FOOT_ROWS} ô`, 'Móng nhà');
-  spec(b.use === 'home' ? 'Vào được nhà' : b.use === 'silo' ? 'Mở kho thóc' : 'Công trình ngoài sân', 'Công dụng');
+  spec(b.use === 'home' ? 'Vào được nhà' : b.use === 'silo' ? 'Mở kho thóc' : b.use === 'cafe' || b.use?.startsWith('shop:') ? 'Vào được quán' : 'Công trình ngoài sân', 'Công dụng');
   spec(`${BuildingStore.count(b.id)}${b.limit ? ' / ' + b.limit : ''} căn`, 'Đã dựng');
   const acts = el('div', 'fsActions');
-  const full = BuildingStore.atLimit(b.id), poor = Economy.coins < b.price;
-  const buy = el('button', 'btn fsBuyBtn', full ? 'Đã có rồi' : poor ? `Cần ${b.price} Xu` : `Mua & chọn chỗ đặt (${b.price} Xu)`);
+  const standing = b.unique && furnOpts.standing?.(b.tex);
+  const full = standing || BuildingStore.atLimit(b.id), poor = Economy.coins < b.price;
+  const buy = el('button', 'btn fsBuyBtn', standing ? 'Căn này đang có trên map' : full ? 'Đã có rồi' : poor ? `Cần ${b.price} Xu` : `Mua & chọn chỗ đặt (${b.price} Xu)`);
   buy.type = 'button';
   buy.disabled = full || poor;
   buy.onclick = () => { closeFurnitureShop(); furnOpts.onBuild(b.id); };
@@ -407,6 +408,11 @@ function renderFurnShop() {
       button('fsBuyBtn', poor ? `Cần ${f.price} Xu` : furnCtx === 'shop' ? `Mua bỏ vào túi (${f.price} Xu)` : `Mua (${f.price} Xu)`, poor, () => {
         const res = STORE.buy(f.id, Economy);
         say(res.msg, 2600);
+        renderFurnShop();
+      });
+      // gạch lát cần nhiều ô: mua sỉ một lần
+      if (isOut && f.autoTile) button('fsBuyBtn', `Mua 10 ô (${f.price * 10} Xu)`, Economy.coins < f.price * 10, () => {
+        say(STORE.buy(f.id, Economy, 10).msg, 2600);
         renderFurnShop();
       });
       if (isOut) button('fsPlaceBtn', avail > 0 ? 'Đặt ra map' : 'Chưa có sẵn', avail <= 0, leave(furnOpts?.onPlaceOutdoor));

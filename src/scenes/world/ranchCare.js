@@ -2,11 +2,11 @@
 // Luật nằm ở systems/ranchStore.js. Gộp vào prototype ở ../world.js.
 import { G } from '../../core/data.js';
 import { MapData } from '../../maps/cache.js';
-import { RANCH } from '../../maps/ranch.js';
-import { BuildingStore, buildingRect, houseData } from '../../systems/buildings.js';
-import { Ranch, BUILDING_TYPES, PRODUCTS } from '../../systems/ranchStore.js';
-import { Garden } from '../../systems/garden.js';
-import { SFX } from '../../systems/sfx.js';
+import { RANCH } from '../../maps/farm/ranch.js';
+import { BuildingStore, buildingRect, houseData } from '../../systems/placement/buildings.js';
+import { Ranch, BUILDING_TYPES, PRODUCTS } from '../../systems/farm/ranchStore.js';
+import { Garden } from '../../systems/farm/garden.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { say, openMenu } from '../../ui/ui.js';
 
 const TROUGH_TEX = { coop: 'ranch_feeder', barn: 'ranch_hayrack' };
@@ -20,6 +20,14 @@ export const ranchMethods = {
     for (const b of Ranch.buildings()) this.addRanchSite(b);
     this.syncRanchAnimals();
     this.updateRanch();
+    for (const q of RANCH.yards) if (this._clearedPropIds.has(`yard_${q.kind}`)) this.removeYard(q);
+  },
+  // chuồng gốc đã phá: cất máng, ổ, biển; sổ vật nuôi giữ nguyên, cho ăn và thu sản phẩm ngay trên con vật
+  stripRanchSite(id) {
+    const s = this.ranchSites?.get(id);
+    if (!s || s.bare) return;
+    for (const o of [s.troughIm, s.hint, s.sign, s.nestIm, ...s.eggs]) o?.destroy();
+    Object.assign(s, { bare: true, trough: null, nest: null, eggs: [] });
   },
   // chuồng tự xây: vật nuôi, máng và ổ nằm ở hàng đất trước cửa (hàng này lúc đặt đã bắt buộc đi được)
   ranchLayout(b) {
@@ -57,6 +65,13 @@ export const ranchMethods = {
     for (const b of Ranch.buildings()) this.addRanchSite(b);
     this.syncRanchAnimals();
   },
+  removeRanchSite(id) {
+    const s = this.ranchSites?.get(id);
+    if (!s) return;
+    for (const o of [s.troughIm, s.hint, s.sign, s.nestIm, ...s.eggs]) o?.destroy();
+    this.ranchSites.delete(id);
+    this.syncRanchAnimals();
+  },
   // mỗi vật nuôi trong sổ có một hình ngoài sân, đi lại trước chuồng của nó
   syncRanchAnimals(newId = null) {
     for (const data of Ranch.animals()) {
@@ -78,7 +93,7 @@ export const ranchMethods = {
     const bob = Math.round(Math.sin(G.t * 3) * 1.5);
     for (const b of Ranch.buildings()) {
       const s = this.ranchSites.get(b.buildingId);
-      if (!s) continue;
+      if (!s || s.bare) continue;
       const key = TROUGH_TEX[b.type] + (b.troughFoodCount > 0 ? '_full' : '');
       if (s.troughIm.texture.key !== key) s.troughIm.setTexture(key);
       s.hint.setVisible(Ranch.hungry(b.buildingId).length > 0).setY(s.trough.y - 14 + bob);
@@ -117,7 +132,7 @@ export const ranchMethods = {
     }
     return best;
   },
-  nearProduct() { return this.nearRanchAnimal(d => d.kind !== 'chicken' && d.hasProduct); },
+  nearProduct() { return this.nearRanchAnimal(d => d.hasProduct && (d.kind !== 'chicken' || this.ranchSites.get(d.buildingId)?.bare)); },
   nearHungry() { return this.nearRanchAnimal(d => d.buildingId && !d.isFedToday); },
   // các việc ở chuồng, xếp theo thứ tự ưu tiên trong resolveInteract
   ranchInteractions() {
@@ -146,7 +161,7 @@ export const ranchMethods = {
       },
       () => {
         for (const s of this.ranchSites?.values() || []) {
-          if (Math.abs(this.me.x - s.cx) < s.halfW - 8 && this.me.y > s.base - 2 && this.me.y < s.base + 18) {
+          if (!s.bare && Math.abs(this.me.x - s.cx) < s.halfW - 8 && this.me.y > s.base - 2 && this.me.y < s.base + 18) {
             return { kind: 'farm', tool: 'hand', label: `Xem ${sigOf(Ranch.building(s.id))} (E)`, run: () => this.openRanchMenu(s.id) };
           }
         }
@@ -164,7 +179,7 @@ export const ranchMethods = {
       const data = a.rid && Ranch.animal(a.rid);
       if (data?.buildingId !== id || (animalId && a.rid !== animalId) || !data.isFedToday) continue;
       a.hop = 0.45;
-      this.burst(a.x, a.y - 6, 3);
+      this.fx.love(a.x, a.y - 6, 3);
     }
     SFX.play('plant');
     const rest = res.stillHungry && !animalId ? ` · còn ${res.stillHungry} con đói` : '';
@@ -182,7 +197,7 @@ export const ranchMethods = {
   },
   floatText(x, y, text) {
     SFX.play('pet');
-    this.burst(x, y + 8, 3);
+    this.fx.love(x, y + 8, 3);
     const t = this.add.text(x, y, text, {
       fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '9px', fontStyle: 'bold', color: '#fff3b0', stroke: '#3a2318', strokeThickness: 3,
     }).setOrigin(0.5, 1).setResolution(4).setDepth(9.2e4);

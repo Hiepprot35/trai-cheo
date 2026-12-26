@@ -15,15 +15,15 @@ import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'codixel_shared'))
+from pix import INK, box, clamp, dot, ramp, selout  # noqa: E402
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 W, H = 1152, 720
-
-
-def ramp(s):
-    return [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for h in s.split()]
 
 
 # tối ngả tím lạnh, sáng ngả vàng ấm
@@ -38,22 +38,8 @@ ASPH = ramp('33323f 444452 525260 5f5f6c 74727c 8e8a90')
 PAVE = ramp('6e625e 8d8072 a89a86 c0b29a d3c7ac e4dac0')
 GRASS = ramp('2c4436 40603a 567a42 6c9048 86a452 a6bc62')
 RAMPS = (CREAM, GOLD, BROWN, GLASS, LEAF, BLUE, RED, ASPH, PAVE, GRASS)
-INK = {c: (r, i) for r in RAMPS for i, c in enumerate(r)}
+INK.update({c: (r, i) for r in RAMPS for i, c in enumerate(r)})
 SHADE = (30, 40, 80)
-
-
-def clamp(i):
-    return max(0, min(5, i))
-
-
-def box(im, x, y, w, h, c):
-    if w > 0 and h > 0:
-        ImageDraw.Draw(im).rectangle([x, y, x + w - 1, y + h - 1], fill=c)
-
-
-def dot(im, x, y, c):
-    if 0 <= x < im.width and 0 <= y < im.height:
-        im.putpixel((x, y), c)
 
 
 def step(im, x, y, d):
@@ -62,28 +48,6 @@ def step(im, x, y, d):
         hit = INK.get(im.getpixel((x, y)))
         if hit:
             im.putpixel((x, y), hit[0][clamp(hit[1] + d)])
-
-
-def selout(im):
-    """Viền 1 px theo dải của chính vật: mép đón sáng (trên, trái) nhạt hơn mép khuất."""
-    out = im.copy()
-    a = im.getchannel('A').load()
-
-    def empty(x, y):
-        return not (0 <= x < im.width and 0 <= y < im.height) or a[x, y] < 128
-
-    for y in range(im.height):
-        for x in range(im.width):
-            if a[x, y] < 128:
-                continue
-            lit = empty(x - 1, y) or empty(x, y - 1)
-            dark = empty(x + 1, y) or empty(x, y + 1)
-            if not (lit or dark):
-                continue
-            hit = INK.get(im.getpixel((x, y)))
-            if hit:
-                out.putpixel((x, y), hit[0][0 if dark else 1])
-    return out
 
 
 FONT = {  # chữ pixel cao 5

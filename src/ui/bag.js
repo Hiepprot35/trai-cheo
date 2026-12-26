@@ -1,11 +1,12 @@
 // túi đồ và thanh công cụ
 import { G, keys } from '../core/data.js';
-import { harvestIconCanvas } from '../systems/garden.js';
-import { fishIcon } from '../systems/fishIcons.js';
-import { Economy, ITEMS } from '../systems/economy.js';
+import { harvestIconCanvas } from '../systems/farm/garden.js';
+import { fishIcon } from '../systems/fishing/fishIcons.js';
+import { Economy, FOOD, ITEMS } from '../systems/progress/economy.js';
+import { Life } from '../systems/progress/life.js';
 import { TOOLS, Tool } from '../systems/tools.js';
-import { Furniture, FURNITURE, FURN_MAP, drawFurnitureSprite, furnImage } from '../systems/furniture.js';
-import { OutdoorDecor, OUTDOOR_ITEMS } from '../systems/outdoorDecor.js';
+import { Furniture, FURNITURE, FURN_MAP, drawFurnitureSprite, furnImage } from '../systems/placement/furniture.js';
+import { OutdoorDecor, OUTDOOR_ITEMS } from '../systems/placement/outdoorDecor.js';
 import { $, UI, syncCoinsUI, say } from './core.js';
 import { hideComic } from './dialogue.js';
 import { el } from './notes.js';
@@ -225,7 +226,18 @@ export function renderBagView(gridId, detailId, capId) {
     renderBag();
     syncHubStats();
   };
-  detail.append(left, sellBtn);
+  const holdBtn = el('button', 'btn', 'Cầm trên tay');
+  holdBtn.onclick = () => { Tool.select(sel.id); closeBag(); closeHubIfOpen(); };
+  const acts = el('div', 'bdAct');
+  detail.append(left, acts);
+  if (!FOOD[sel.id]) return acts.append(holdBtn, sellBtn);
+  const [no, heal] = FOOD[sel.id];
+  const eatBtn = el('button', 'btn', `Ăn +${no || heal} ${no ? 'no' : 'máu'}`);
+  eatBtn.onclick = () => {
+    say(Life.eat(sel.id).msg, 2200);
+    renderBag();
+  };
+  acts.append(holdBtn, eatBtn, sellBtn);
 }
 
 // icon thanh công cụ (assets/codixel_tools), thiếu thì trả null để dùng hình cũ
@@ -242,23 +254,28 @@ export function renderHotbar() {
   const bar = $('bar'); if (!bar) return;
   const items = bagEntries();
   bar.textContent = '';
+  Tool.validate();
 
-  // ô công cụ: chạm để chọn, chạm lại ô đang chọn để dùng (cho màn cảm ứng)
-  TOOLS.forEach((t, i) => {
+  // ô công cụ và đồ: chạm để chọn, chạm lại ô đang chọn để dùng (cho màn cảm ứng)
+  Tool.slots().forEach((t, i) => {
+    if (i === TOOLS.length) bar.appendChild(el('div', 'barSep'));
     const s = el('div', 'slot act' + (t.id === Tool.current ? ' on' : ''));
-    s.title = `${t.label} (phím ${i + 1}), bấm E để dùng`;
-    s.append(el('i', '', String(i + 1)));
-    const pix = toolIcon(t.id);
-    if (pix) {
-      s.append(pix, t.label);
+    s.title = i < 9 ? `${t.label} (phím ${i + 1}), bấm E để dùng` : `${t.label}, bấm E để dùng`;
+    s.dataset.name = t.label;
+    if (i < 9) s.append(el('i', '', String(i + 1)));
+    const pix = !t.item && toolIcon(t.id);
+    if (t.item) {
+      s.append(makeItemIconEl(t.id, 'sico'), el('span', 'sqty', String(t.qty)));
+    } else if (pix) {
+      s.append(pix);
     } else if (t.emoji) {
-      s.append(el('span', 'sico', t.emoji), t.label);
+      s.append(el('span', 'sico', t.emoji));
     } else {
       const c = document.createElement('canvas');
       const ic = icon(t.icon);
       c.width = ic.width; c.height = ic.height;
       c.getContext('2d').drawImage(ic, 0, 0);
-      s.append(c, t.label);
+      s.append(c);
     }
     s.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -274,7 +291,7 @@ export function renderHotbar() {
   bagBtn.title = `Mở túi đồ (${items.length}/${BAG_SLOTS} ô) — phím I`;
   let bc = toolIcon('bag');
   if (!bc) { bc = document.createElement('canvas'); drawBagIconCanvas(bc); }
-  bagBtn.append(el('i', '', 'I'), bc, 'Túi đồ');
+  bagBtn.append(el('i', '', 'I'), bc);
   if (items.length > 0) bagBtn.append(el('span', 'sqty', String(items.length)));
   bagBtn.addEventListener('pointerdown', e => { e.preventDefault(); toggleBag(); });
   bar.appendChild(bagBtn);
@@ -296,6 +313,7 @@ export function closeBag() {
   if (!bagOpen) return;
   bagOpen = false; G.modal = false;
   if ($('bagDrawer')) $('bagDrawer').classList.remove('on');
+  renderHotbar();
 }
 export function toggleBag() {
   if (bagOpen) closeBag();

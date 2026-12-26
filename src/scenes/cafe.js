@@ -1,11 +1,11 @@
 import { hit, G, tickClock, texKey } from '../core/data.js';
-import { CW, CH, MENU_SPOT } from '../maps/cafe.js';
+import { CW, CH, MENU_SPOT } from '../maps/interiors/cafe.js';
 import { MapData } from '../maps/cache.js';
-import { CB } from '../maps/bounds.js';
-import { SHOP_CATALOGS } from '../systems/economy.js';
-import { findPath } from '../systems/path.js';
-import { moveDog } from '../systems/pathFollow.js';
-import { SFX } from '../systems/sfx.js';
+import { CB } from '../maps/farm/bounds.js';
+import { SHOP_CATALOGS } from '../systems/progress/economy.js';
+import { findPath } from '../systems/nav/path.js';
+import { moveDog } from '../systems/nav/pathFollow.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { Tool } from '../systems/tools.js';
 import { UI, say, flash, setUse, fade, openShop } from '../ui/ui.js';
 import { Actor, DOG_SCALE } from '../engine/Actor.js';
@@ -59,7 +59,7 @@ export class CafeScene extends BaseScene {
       if (this.nearMenu()) {
         return openShop('Quán cà phê Trại Chẻo', SHOP_CATALOGS.cafe, () => {
           const d = this.seats[Math.floor(Math.random() * this.seats.length)];
-          if (d) { d.happy = 3; this.burst(d.x, d.y, 3); }
+          if (d) { d.happy = 3; this.fx.love(d.x, d.y, 3); }
         });
       }
       const g = this.nearGuest();

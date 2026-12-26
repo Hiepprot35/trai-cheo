@@ -9,23 +9,25 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#1b2234;font-family:ui-monospace,Menlo,Consolas,monospace;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M2 1h3v2h2v2h2v2h2v2h2v2h2v3h-4v2h1v3h-2v2h-3v-2H8v-2H7v-1H5v2H2z'/%3E%3Cpath fill='%23fff6dc' d='M4 4h2v2h2v2h2v2h2v2h-3v3h1v2H9v-2H8v-2H6v-1H4z'/%3E%3Cpath fill='%23f0c58c' d='M4 12h2v1h2v2h1v2h1v2H9v-2H8v-2H6v-1H4z'/%3E%3C/svg%3E") 2 2,auto}
-.btn,.slot,.bagSlot,.fsTab,.fsItem,.htab,.mapTab,.seedCard,.dlgChoice,#help,#trainBtn,#furnBtn,#mapBtn,#capyStackBtn,#mountBtn,.nx,.chip,#dlg,#crownClose,#deskSaleShuffle{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M8 1h4v7h2V7h3v2h3v2h2v6h-1v3h-2v2H9v-2H7v-3H5v-3H3v-3h2V9h3z'/%3E%3Cpath fill='%23fff6dc' d='M9 2h2v8h2V8h2v2h2v1h2v5h-1v3h-2v1h-7v-2H8v-3H6v-3H4v-2h2v2h3z'/%3E%3Cpath fill='%23f0c58c' d='M9 17h7v1H9zm-1-2h1v2H8z'/%3E%3C/svg%3E") 9 1,pointer}
+.btn,.slot,.bagSlot,.fsTab,.fsItem,.htab,.mapTab,.dlgChoice,#help,#trainBtn,#furnBtn,#mapBtn,#capyStackBtn,#mountBtn,.nx,.chip,#dlg,#crownClose,#deskSaleShuffle{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f0c' d='M8 1h4v7h2V7h3v2h3v2h2v6h-1v3h-2v2H9v-2H7v-3H5v-3H3v-3h2V9h3z'/%3E%3Cpath fill='%23fff6dc' d='M9 2h2v8h2V8h2v2h2v1h2v5h-1v3h-2v1h-7v-2H8v-3H6v-3H4v-2h2v2h3z'/%3E%3Cpath fill='%23f0c58c' d='M9 17h7v1H9zm-1-2h1v2H8z'/%3E%3C/svg%3E") 9 1,pointer}
 body.mode-place,body.mode-place #game canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%231d3b1e' d='M10 2h4v6h6v4h-6v6h-4v-6H4V8h6z'/%3E%3Cpath fill='%234ade80' d='M11 3h2v6h6v2h-6v6h-2v-6H5V9h6z'/%3E%3Cpath fill='%23bbf7d0' d='M11 3h2v2h-2zM5 9h2v2H5z'/%3E%3C/svg%3E") 12 10,crosshair}
 body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23450a0a' d='M4 4h4v2h2v2h4V6h2V4h4v4h-2v2h-2v4h2v2h2v4h-4v-2h-2v-2h-4v2H8v2H4v-4h2v-2h2v-4H6V8H4z'/%3E%3Cpath fill='%23f87171' d='M5 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2h-2v2h2v2h2v2h2v2h-2v-2h-2v-2h-2v-2h-2v2H9v2H7v2H5v-2h2v-2h2v-2h2v-2H9V9H7V7H5z'/%3E%3C/svg%3E") 12 12,not-allowed}
 #game{position:fixed;inset:0}
 #game canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .panel{background:#e0a96d;border:3px solid #4a2a12;border-radius:3px;box-shadow:inset 0 0 0 2px #f6cf96,inset 0 0 0 4px #b97d46,0 3px 0 rgba(0,0,0,.35);color:#3a1f0c;font-weight:bold}
-#clock{position:fixed;right:10px;top:10px;width:194px;padding:8px;font-size:12px;line-height:1.3}
+#hudRight{position:fixed;right:10px;top:10px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;zoom:var(--k,1)}
+#hudRight>*{pointer-events:auto}
+#clock{width:206px;padding:7px 8px;font-size:12px;line-height:1.3}
 #clock .btn{font-size:11px;padding:3px 6px}
-#clock .row{display:flex;gap:6px;align-items:center}
-#clock .head{display:flex;justify-content:space-between;align-items:center;gap:6px}
-#clock.min{width:auto;padding:4px 7px}
-#clock.min #clockBody,#clock.min #dial,#clock.min #date,#clock.min .hw{display:none}
-#clock.min #time{font-size:14px}
-#clock.min .cmeta{margin-top:2px;gap:4px}
-#dial{width:48px;height:48px;image-rendering:pixelated;border:2px solid #4a2a12;background:#000}
-#time{font-size:20px;letter-spacing:1px}
-#clock small{display:block;font-size:11px;opacity:.85}
+#clock .head{display:flex;align-items:center;gap:7px}
+#clock .when{flex:1;min-width:0}
+#clock.min #clockBody{display:none}
+#clockBody{margin-top:6px;padding-top:4px;border-top:2px solid #b97d46;max-height:calc(100vh / var(--k,1) - 190px);overflow-y:auto}
+#clockBody .stats{display:flex;justify-content:space-between;gap:4px;font-size:10px;white-space:nowrap}
+#clockBody .stats b{margin-left:2px}
+#dial{width:34px;height:34px;flex-shrink:0;image-rendering:pixelated;border:2px solid #4a2a12;background:#000}
+#time{font-size:17px;letter-spacing:1px}
+#date{display:block;font-size:10px;opacity:.85}
 #clock .st{margin-top:5px;display:flex;justify-content:space-between;align-items:center;font-size:11px}
 #clock input{width:100%;margin:5px 0 2px;accent-color:#8a4a2a}
 .btn{font:bold 11px ui-monospace,Menlo,monospace;color:#3a1f0c;background:#f0c58c;border:2px solid #4a2a12;border-radius:3px;padding:4px 6px;cursor:pointer;box-shadow:0 2px 0 #4a2a12}
@@ -34,16 +36,18 @@ body.mode-remove,body.mode-remove #game canvas{cursor:url("data:image/svg+xml,%3
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .mini{padding:1px 6px;font-size:11px;line-height:1.2}
 #btns{display:flex;gap:4px;margin-top:4px}
-#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;max-width:96vw;z-index:5}
-.barSep{width:2px;height:40px;background:#4a2a12;opacity:.45;margin:0 2px;border-radius:2px;flex-shrink:0}
-.slot{position:relative;flex:0 0 48px;width:48px;height:52px;background:#f0c58c;border:2px solid #4a2a12;border-radius:3px;box-shadow:inset 0 0 0 2px #d29b62;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:9px;color:#3a1f0c;transition:transform .08s ease,background .1s ease}
-.slot canvas,.slot .toolPix{width:24px;height:24px;image-rendering:pixelated;pointer-events:none}
-.slot.item{flex:0 0 46px;width:46px;height:52px}
+#bar{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;flex-wrap:wrap;justify-content:center;display:flex;align-items:center;gap:3px;padding:4px;max-width:96vw;z-index:5}
+.barSep{width:2px;height:32px;background:#4a2a12;opacity:.45;margin:0 2px;border-radius:2px;flex-shrink:0}
+.slot{position:relative;flex:0 0 42px;width:42px;height:42px;background:#f0c58c;border:2px solid #4a2a12;border-radius:3px;box-shadow:inset 0 0 0 2px #d29b62;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:#3a1f0c;transition:transform .08s ease,background .1s ease}
+.slot canvas,.slot .toolPix{width:28px;height:28px;image-rendering:pixelated;pointer-events:none}
 .slot.empty{background:#b8804a;box-shadow:inset 0 2px 4px rgba(58,31,12,.45);border-color:#6b4120}
 .slot:hover:not(.empty){background:#fff2c8}
 .slot.on{background:#fff6d6;border-color:#3b82c4;box-shadow:0 0 0 2px #fff2c8,inset 0 0 0 2px #3b82c4;transform:translateY(-2px)}
 .slot.act.hit{transform:translateY(-5px)}
-@media (max-width:520px){#bar{gap:2px;padding:3px}.slot,.slot.act{flex:0 0 39px;width:39px;font-size:8px}}
+@media (max-width:520px){#bar{gap:2px;padding:3px}.slot,.slot.act{flex:0 0 37px;width:37px;height:38px}.slot canvas,.slot .toolPix{width:24px;height:24px}}
+@media (max-width:400px){.slot,.slot.act{flex:0 0 34px;width:34px}.barSep{margin:0}}
+/* tên chỉ hiện cho công cụ đang cầm */
+.slot.act.on::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);padding:1px 6px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:3px;font-size:10px;font-weight:bold;white-space:nowrap;pointer-events:none}
 .slot .sico{font-size:21px;line-height:1;pointer-events:none}
 .slot .sqty{position:absolute;right:2px;bottom:1px;font-size:9px;font-weight:bold;color:#fff;background:#4a2a12;padding:0 3px;border-radius:3px;line-height:1.2;pointer-events:none}
 .slot i{position:absolute;left:2px;top:0;font-style:normal;font-size:9px;font-weight:bold;opacity:.65;pointer-events:none}
@@ -82,6 +86,23 @@ body:has(#menu.on) #say{z-index:34}
 @keyframes dlgBounce{from{transform:translate(-50%,0)}to{transform:translate(-50%,5px)}}
 @media (max-width:600px){#dlg{bottom:14px;min-height:126px;gap:12px;padding:12px 14px 20px 12px}#dlgPortWrap{width:92px;height:92px}#dlgName{font-size:15px}#dlgStep{font-size:11px}#dlgText{font-size:15px;min-height:60px}#dlgNext{font-size:13px}.dlgChoice{font-size:13px;padding:7px 10px}}
 #enter{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;z-index:6;font-size:13px;padding:7px 12px}
+.vBars{margin-top:5px;font-size:10px}
+.vBars>div{display:flex;align-items:center;gap:5px}
+.vBars i{font-style:normal;font-weight:bold;width:22px}
+.vBars span{flex:1;height:8px;background:#3a1a12;border:2px solid #4a2a12;border-radius:3px}
+.vBars s{display:block;height:100%;width:100%}
+.vBars .vHp{background:linear-gradient(#f0685a,#b72f2c)}
+.vBars .vFood{background:linear-gradient(#f6c04a,#c27a1c)}
+.vBars small{min-width:20px;text-align:right}
+#cbLevel[hidden]{display:none}
+#cbLevel{display:block;width:100%;margin-top:4px;font:inherit;font-size:10px;font-weight:bold;padding:1px 5px;background:#f0c58c;border:2px solid #4a2a12;border-radius:5px;color:#3a1f0c;cursor:pointer;touch-action:none}
+#cbPad{position:fixed;right:14px;bottom:92px;z-index:6;display:flex;align-items:flex-end;gap:6px;touch-action:none}
+.cbBtn{position:relative;overflow:hidden;width:46px;height:46px;border-radius:50%;background:#f0c58c;border:2px solid #4a2a12;box-shadow:inset 0 0 0 2px #d29b62;font:inherit;font-size:20px;color:#3a1f0c;padding:0;cursor:pointer;touch-action:none}
+.cbBtn i{position:absolute;bottom:1px;left:0;right:0;font-style:normal;font-size:8px;font-weight:bold;opacity:.7}
+.cbBtn em{position:absolute;left:0;bottom:0;width:100%;height:0;background:rgba(40,20,8,.62);pointer-events:none}
+.cbBtn.cbAttack{width:62px;height:62px;font-size:28px}
+.cbBtn.cbWeapon{width:auto;min-width:64px;height:34px;border-radius:8px;font-size:10px;font-weight:bold;padding:0 6px 6px}
+@media (max-width:520px){#cbPad{right:8px;width:176px;flex-wrap:wrap;justify-content:flex-end}}
 #stick{position:fixed;left:18px;bottom:96px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);z-index:6;touch-action:none}
 #knob{position:absolute;left:30px;top:30px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.65);border:3px solid #fff}
 #fade{position:fixed;inset:0;background:#10131c;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -171,9 +192,8 @@ body:has(#menu.on) #say{z-index:34}
 .qItem.tracked{background:#e7f4ff;border-color:#2b6cb0;box-shadow:inset 0 0 0 1px #90cdf4}
 .qTrackBtn{font-size:10px;padding:2px 6px}
 .qTrackBtn.on{background:#90cdf4;border-color:#2b6cb0}
-#questTracker{position:fixed;right:10px;top:86px;width:206px;padding:7px 9px;font-size:11px;line-height:1.3;z-index:8;display:none;flex-direction:column;gap:4px;cursor:pointer;zoom:var(--k,1)}
+#questTracker{width:206px;padding:7px 9px;font-size:11px;line-height:1.3;display:none;flex-direction:column;gap:4px;cursor:pointer}
 #questTracker.on{display:flex}
-#clock:not(.min) ~ #questTracker{top:276px}
 #questTracker .qtHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
 #questTracker .qtTitle{font-weight:bold;color:#3a1f0c;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 #questTracker .qtClose{font:bold 10px ui-monospace,Menlo,monospace;background:#f0c58c;border:1.5px solid #4a2a12;border-radius:3px;padding:0 4px;line-height:1.3;color:#3a1f0c;cursor:pointer;flex-shrink:0}
@@ -183,18 +203,19 @@ body:has(#menu.on) #say{z-index:34}
 #questTracker .qtProg{font-weight:bold;color:#3a1f0c;background:#ffe07a;border:1px solid #4a2a12;border-radius:6px;padding:0 4px;flex-shrink:0}
 #questTracker .qtGo{font-size:10px;padding:2px 6px;margin-top:2px;background:#9ad07a;align-self:flex-start}
 #questTracker.done{background:#fff2c8;border-color:#7d5418}
-@media (max-width:700px){#questTracker{width:162px;top:68px;padding:5px 7px;font-size:10px}#clock:not(.min) ~ #questTracker{top:256px}}
+@media (max-width:700px){#questTracker{width:166px;padding:5px 7px;font-size:10px}}
 /* giao diện scale theo --k (mặc định gọn, người dùng có thể tự chỉnh Cỡ UI) */
-#help,#clock,#bar,#say,#enter,#stick,#trainBtn,#furnBtn{zoom:var(--k,1)}
+#help,#bar,#say,#enter,#stick,#trainBtn,#furnBtn,#cbPad{zoom:var(--k,1)}
 #notes .box,#menu .box,#view .vbox{zoom:var(--mk,1)}
-#clock .cmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;font-size:11px;flex-wrap:wrap}
+#clock .cmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;font-size:11px}
 #clock .hcoin{font-size:10px;padding:1px 6px;background:#ffe07a;border:2px solid #4a2a12;border-radius:10px;color:#4a2a12;white-space:nowrap}
 #clock .hw{font-size:10px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
 @media (max-width:700px){
-  #clock{width:auto;max-width:152px;padding:5px 7px;font-size:10px}
-  #clock .row{gap:5px}
-  #dial{width:30px;height:30px}
+  #clock{width:166px;padding:5px 6px;font-size:10px}
+  #clock .head{gap:5px}
+  #dial{display:none}
   #time{font-size:14px}
+  #date{font-size:9px}
   #clock .cmeta{margin-top:3px;gap:4px}
   #clock .hw{max-width:74px;font-size:9px}
   #clock .hcoin{font-size:9px;padding:1px 5px}
@@ -204,7 +225,7 @@ body:has(#menu.on) #say{z-index:34}
   #furnBtn{top:72px;padding:4px 7px;font-size:11px}
   #mapBtn{top:102px;padding:4px 7px;font-size:11px}
   #capyStackBtn{top:132px;padding:4px 7px;font-size:11px}
-  #enter{top:auto;bottom:82px;left:50%;transform:translateX(-50%);max-width:90vw;white-space:nowrap;font-size:12px;padding:6px 12px;z-index:10}
+  #enter{top:auto;bottom:90px;left:50%;transform:translateX(-50%);max-width:90vw;white-space:nowrap;font-size:12px;padding:6px 12px;z-index:10}
   #hub .hgrid,#hub .hstats{grid-template-columns:1fr}
 }
 
@@ -252,19 +273,6 @@ body:has(#menu.on) #say{z-index:34}
 .shopCard .btn{width:100%;padding:6px 4px;font-size:11px;margin-top:auto;flex-shrink:0}
 @media (max-width:620px){#menuList.shopGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media (max-width:400px){#menuList.shopGrid{grid-template-columns:1fr}}
-#menuList.seedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px;max-height:62vh}
-.seedCard{display:flex;align-items:center;gap:10px;padding:8px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:4px;box-shadow:0 2px 0 rgba(74,42,18,.28);cursor:pointer;transition:background .1s,border-color .1s}
-.seedCard:hover{background:#fff2c8;border-color:#6b3b18}
-.seedSq{width:62px;height:62px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#e4efe0;border:2px solid #4a2a12;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-.seedSq canvas{width:48px;height:56px;image-rendering:pixelated;image-rendering:crisp-edges}
-.seedInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.seedInfo b{font-size:12px;color:#3a1f0c;line-height:1.2}
-.seedInfo .sd{font-size:10px;font-weight:normal;line-height:1.28;opacity:.88;color:#4a2a12}
-.seedMeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px}
-.seedPrice{padding:1px 6px;background:#ffe07a;border:1.5px solid #4a2a12;border-radius:8px;font-size:10px;font-weight:bold;color:#3a1f0c}
-.seedTime{padding:1px 6px;background:#dff0fa;border:1.5px solid #4a2a12;border-radius:8px;font-size:10px;font-weight:bold;color:#2b4a62}
-.seedCard .btn{padding:4px 8px;font-size:10px;align-self:flex-start;margin-top:2px}
-@media (max-width:620px){#menuList.seedGrid{grid-template-columns:1fr}}
 .mi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:2px;font-weight:normal;font-size:12px}
 .mi .miLead{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .mi .miIco{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff6dc;border:2px solid #4a2a12;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);padding:2px}
@@ -415,30 +423,69 @@ body:has(#menu.on) #say{z-index:34}
 .wBadge{font-size:9px;padding:1px 5px;background:#9ad07a;border:1.5px solid #3a1f0c;border-radius:6px;white-space:nowrap}
 .wCard .btn{width:100%;padding:5px 6px;font-size:11px}
 /* Màn menu bắt đầu game (màn 1 - hiện ngay khi mở web, chưa load tài nguyên) */
-#titleMenu{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 40%,#2b3a55 0%,#182032 68%,#101522 100%);transition:opacity .32s ease,visibility .32s ease}
+#titleMenu{position:fixed;inset:0;z-index:101;display:flex;padding:18px;overflow:auto;background:#182032;transition:opacity .32s ease,visibility .32s ease}
 #titleMenu.hide{opacity:0;visibility:hidden;pointer-events:none}
-.titleCard{width:min(380px,92vw);padding:24px 22px 20px;background:#e0a96d;border:4px solid #4a2a12;border-radius:10px;box-shadow:inset 0 0 0 2px #f6cf96,inset 0 0 0 4px #b97d46,0 14px 36px rgba(0,0,0,.55);color:#3a1f0c;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+/* nền: ảnh chụp sân trại lúc chiều, trôi chậm */
+#titleMenu::before{content:"";position:fixed;inset:-4%;background:url("/*TITLE_BG*/") center/cover;image-rendering:pixelated;animation:titlePan 40s ease-in-out infinite alternate}
+#titleMenu::after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,rgba(16,14,30,.2) 0%,rgba(16,14,30,.68) 100%)}
+@keyframes titlePan{from{transform:translate(-1.5%,-1%) scale(1)}to{transform:translate(1.5%,1%) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#titleMenu::before{animation:none}}
+.titleCard{position:relative;z-index:1;margin:auto;width:min(380px,100%);padding:20px 22px 16px;background:#e0a96d;border:4px solid #4a2a12;border-radius:10px;box-shadow:inset 0 0 0 2px #f6cf96,inset 0 0 0 4px #b97d46,0 14px 36px rgba(0,0,0,.55);color:#3a1f0c;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px}
 .titleIcon{width:68px;height:68px;border-radius:14px;border:3px solid #4a2a12;box-shadow:0 3px 0 rgba(74,42,18,.35);object-fit:cover;background:#fff6dc}
-.titleName{margin:0;font-size:24px;font-weight:bold;letter-spacing:.8px;color:#3a1f0c;text-shadow:0 2px 0 rgba(255,246,220,.75)}
-.titleSub{margin:-6px 0 2px;font-size:12px;font-weight:normal;color:#5c3416}
+.titleName{margin:0;font-size:28px;font-weight:bold;letter-spacing:2px;color:#3a1f0c;text-shadow:0 2px 0 rgba(255,246,220,.75)}
+.titleSub{margin:-6px 0 0;font-size:12px;font-weight:normal;color:#5c3416}
 .titleSaveInfo{font-size:11px;font-weight:normal;color:#4a2a12;background:#f6e3bf;border:2px solid #4a2a12;border-radius:6px;padding:4px 10px;max-width:100%}
-.titleBtns{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.titleBtns{width:100%;display:flex;flex-direction:column;gap:8px}
 .titleBtns .btn{width:100%;padding:11px 14px;font-size:14px;letter-spacing:.3px;border-width:3px;box-shadow:0 3px 0 #4a2a12}
 .titleBtns .btn.primary{background:#9ad07a}
 .titleBtns .btn.primary:hover:not(:disabled){background:#aae08b}
 .titleBtns .btn.secondary{background:#f6cf96}
 .titleBtns .btn.secondary:hover:not(:disabled){background:#ffe2b3}
+.titleBox{width:100%;padding:8px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:6px}
+.titleBox b{display:block;font-size:11px;margin-bottom:6px}
+.titleRow{display:flex;gap:6px}
+.titleRow .btn{flex:1;padding:7px 4px;font-size:12px}
+.titleRow .btn[aria-pressed="true"]{background:#9ad07a}
+#titleLevels .btn[data-level="hard"][aria-pressed="true"]{background:#f08a6e}
+.titleBox small{display:block;margin-top:6px;font-size:10px;font-weight:normal;color:#5c3416;min-height:13px}
+.titleKeys{font-size:10px;font-weight:normal;color:#5c3416}
+@media (pointer:coarse){.titleKeys{display:none}}
+@media (max-height:640px){.titleIcon,.titleSub{display:none}.titleCard{gap:7px}}
 /* Màn loading game (màn 2 - chỉ hiện sau khi bấm Tiếp tục hoặc Chơi mới) */
-#loadingScreen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 40%,#2b3a55 0%,#182032 68%,#101522 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+#loadingScreen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 34%,#324669 0%,#1b253a 58%,#0f1524 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s ease,visibility .42s ease;overflow:hidden}
 #loadingScreen.on{opacity:1;visibility:visible;pointer-events:auto}
-.loadCard{width:min(380px,92vw);padding:20px 22px 18px;background:#e0a96d;border:4px solid #4a2a12;border-radius:8px;box-shadow:inset 0 0 0 2px #f6cf96,inset 0 0 0 4px #b97d46,0 12px 34px rgba(0,0,0,.55);color:#3a1f0c;text-align:center}
-.loadTitle{margin:0 0 4px;font-size:20px;font-weight:bold;letter-spacing:.5px;color:#3a1f0c}
-.loadSub{margin:0 0 14px;font-size:12px;font-weight:normal;color:#5c3416}
-.loadTrack{position:relative;height:18px;background:#f6e3bf;border:3px solid #4a2a12;border-radius:4px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(74,42,18,.28)}
-#loadBarFill{height:100%;width:6%;background:repeating-linear-gradient(90deg,#7ec85d 0 12px,#95da72 12px 24px);border-right:2px solid #4a2a12;transition:width .18s ease}
-.loadMeta{margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:bold;color:#4a2a12}
-#loadStatus{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#loadPct{padding:1px 7px;background:#ffe07a;border:2px solid #4a2a12;border-radius:8px;flex-shrink:0}
+#loadingScreen.done .loadCard{transform:translateY(-8px) scale(1.02);opacity:0}
+.loadSky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.loadSky::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(255,214,130,.08) 0%,transparent 35%),radial-gradient(circle at 80% 70%,rgba(140,198,255,.08) 0%,transparent 38%);animation:loadGlow 6s ease-in-out infinite alternate}
+.loadStar{position:absolute;width:4px;height:4px;background:#fff4cc;box-shadow:0 0 8px rgba(255,232,150,.85);opacity:.25;animation:loadTwinkle var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}
+.loadStar.sm{width:3px;height:3px;background:#cfe6ff;box-shadow:0 0 6px rgba(170,215,255,.8)}
+.loadFly{position:absolute;width:5px;height:5px;border-radius:1px;background:#ffe484;box-shadow:0 0 10px 2px rgba(255,216,102,.65);opacity:0;animation:loadDrift var(--d,7s) ease-in-out var(--dl,0s) infinite}
+.loadHorizon{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(180deg,transparent 0%,rgba(18,28,38,.45) 45%,rgba(14,22,28,.85) 100%);pointer-events:none}
+.loadCard{position:relative;z-index:2;width:min(420px,93vw);padding:24px 24px 18px;background:linear-gradient(180deg,#e7b479 0%,#d99f62 100%);border:4px solid #4a2a12;border-radius:12px;box-shadow:inset 0 0 0 2px #f8d8a8,inset 0 0 0 4px #b67a42,0 18px 46px rgba(0,0,0,.6);color:#3a1f0c;text-align:center;transition:transform .38s ease,opacity .38s ease}
+.loadBadge{width:68px;height:68px;margin:0 auto 10px;padding:4px;border-radius:16px;background:linear-gradient(180deg,#fff4d2 0%,#f0c584 100%);border:3px solid #4a2a12;box-shadow:0 4px 0 #4a2a12,0 0 22px rgba(255,224,130,.38);display:flex;align-items:center;justify-content:center;animation:loadBob 2.2s ease-in-out infinite}
+.loadBadge img{width:100%;height:100%;border-radius:10px;object-fit:cover;image-rendering:pixelated;display:block}
+.loadTitle{margin:0;font-size:23px;font-weight:bold;letter-spacing:1.2px;color:#3a1f0c;text-shadow:0 2px 0 rgba(255,246,220,.75)}
+.loadSub{margin:4px 0 16px;font-size:12px;font-weight:normal;color:#5a3316}
+.loadTrack{position:relative;height:20px;background:#3a2212;border:3px solid #4a2a12;border-radius:6px;padding:2px;box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,240,205,.55)}
+.loadTrackInner{position:relative;width:100%;height:100%;border-radius:3px;overflow:hidden;background:#f4e0bc}
+#loadBarFill{position:relative;height:100%;width:4%;border-radius:2px;background:repeating-linear-gradient(-45deg,#66b94c 0 8px,#83d363 8px 16px);background-size:23px 23px;box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(36,84,26,.3);transition:width .24s cubic-bezier(.22,.9,.32,1);animation:loadStripe .9s linear infinite}
+#loadBarFill::after{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:#eaffcf;box-shadow:0 0 8px rgba(255,255,210,.9);opacity:.9}
+.loadMeta{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:bold;color:#4a2a12}
+#loadStatus{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+#loadStatus::before{content:"";width:7px;height:7px;flex-shrink:0;border-radius:2px;background:#68b84c;border:1.5px solid #3a1f0c;animation:loadPulse 1.1s ease-in-out infinite}
+#loadingScreen.done #loadStatus::before{background:#ffe07a;animation:none}
+#loadPct{padding:2px 8px;background:#ffe07a;border:2px solid #4a2a12;border-radius:8px;flex-shrink:0;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 rgba(74,42,18,.28)}
+.loadTipBox{margin-top:14px;padding:8px 10px;background:#f6e3bf;border:2px solid #4a2a12;border-radius:6px;box-shadow:inset 0 0 0 1px #fff4dc;display:flex;align-items:center;gap:8px;text-align:left;min-height:42px}
+.loadTipTag{flex-shrink:0;padding:2px 6px;background:#d99452;border:1.5px solid #4a2a12;border-radius:4px;color:#fff8e6;font-size:9px;font-weight:bold;letter-spacing:.6px}
+#loadTip{flex:1;min-width:0;font-size:11px;font-weight:normal;line-height:1.35;color:#4a2a12;transition:opacity .28s ease}
+#loadTip.fade{opacity:0}
+@keyframes loadStripe{from{background-position:0 0}to{background-position:23px 0}}
+@keyframes loadBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes loadTwinkle{from{opacity:.18;transform:scale(.85)}to{opacity:.95;transform:scale(1.15)}}
+@keyframes loadDrift{0%{opacity:0;transform:translate(0,12px)}20%{opacity:.85}80%{opacity:.7}100%{opacity:0;transform:translate(24px,-26px)}}
+@keyframes loadPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes loadGlow{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.loadStar,.loadFly,.loadBadge,#loadBarFill,#loadStatus::before,.loadSky::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -448,18 +495,46 @@ body:has(#menu.on) #say{z-index:34}
     <h1 class="titleName">TRẠI CHẺO</h1>
     <p class="titleSub">Nông trại &amp; đàn Chẻo ấm cúng</p>
     <div id="titleSaveInfo" class="titleSaveInfo" style="display:none"></div>
+    <div class="titleBox">
+      <b>Độ khó đánh quái</b>
+      <div id="titleLevels" class="titleRow" role="group" aria-label="Độ khó"></div>
+      <small id="titleLevelDesc"></small>
+    </div>
     <div class="titleBtns">
       <button id="btnContinue" class="btn primary" type="button" style="display:none">▶ Tiếp tục (Continue)</button>
       <button id="btnNewGame" class="btn secondary" type="button">✦ Chơi mới (New Game)</button>
     </div>
+    <div class="titleRow" style="width:100%">
+      <button id="titleMusic" class="btn" type="button"></button>
+      <button id="titleSfx" class="btn" type="button"></button>
+    </div>
+    <div class="titleKeys">Đi WASD · Dùng E · Đánh J · Túi đồ I · Menu Esc</div>
   </div>
 </div>
 <div id="loadingScreen" role="status" aria-live="polite">
+  <div class="loadSky" aria-hidden="true">
+    <span class="loadStar" style="left:11%;top:16%;--d:2.6s;--dl:.2s"></span>
+    <span class="loadStar sm" style="left:23%;top:28%;--d:3.4s;--dl:.9s"></span>
+    <span class="loadStar" style="left:36%;top:12%;--d:2.9s;--dl:.5s"></span>
+    <span class="loadStar sm" style="left:58%;top:10%;--d:3.7s;--dl:1.1s"></span>
+    <span class="loadStar" style="left:74%;top:18%;--d:2.4s;--dl:.3s"></span>
+    <span class="loadStar sm" style="left:87%;top:26%;--d:3.2s;--dl:1.4s"></span>
+    <span class="loadStar" style="left:15%;top:64%;--d:3.1s;--dl:.7s"></span>
+    <span class="loadStar sm" style="left:84%;top:62%;--d:2.8s;--dl:.1s"></span>
+    <span class="loadStar sm" style="left:65%;top:78%;--d:3.5s;--dl:1.2s"></span>
+    <span class="loadStar" style="left:30%;top:80%;--d:3.0s;--dl:.6s"></span>
+    <span class="loadFly" style="left:18%;top:54%;--d:6.8s;--dl:.4s"></span>
+    <span class="loadFly" style="left:79%;top:48%;--d:7.5s;--dl:1.8s"></span>
+    <span class="loadFly" style="left:48%;top:76%;--d:6.2s;--dl:2.6s"></span>
+    <div class="loadHorizon"></div>
+  </div>
   <div class="loadCard">
+    <div class="loadBadge"><img src="./assets/brand/favicon.png" alt="Trại Chẻo"></div>
     <h2 class="loadTitle">TRẠI CHẺO</h2>
-    <p class="loadSub">Đang chuẩn bị nông trại...</p>
-    <div class="loadTrack"><div id="loadBarFill"></div></div>
-    <div class="loadMeta"><span id="loadStatus">Đang chuẩn bị...</span><span id="loadPct">0%</span></div>
+    <p class="loadSub">Nông trại &amp; đàn Chẻo ấm cúng</p>
+    <div class="loadTrack" aria-hidden="true"><div class="loadTrackInner"><div id="loadBarFill"></div></div></div>
+    <div class="loadMeta"><span id="loadStatus">Đang chuẩn bị nông trại...</span><span id="loadPct">0%</span></div>
+    <div class="loadTipBox"><span class="loadTipTag">MẸO</span><span id="loadTip">Bấm T để lên tàu hoả đi tới Phố Hà Nội, Nhật Bản cổ hay Bãi biển.</span></div>
   </div>
 </div>
 <div id="game"></div>
@@ -472,9 +547,11 @@ body:has(#menu.on) #say{z-index:34}
 <button id="mapBtn" class="panel" type="button" title="Mở bản đồ khu vực & thế giới (M)"><span class="hbadge">M</span><span>Bản đồ</span></button>
 <button id="mountBtn" class="panel" type="button" title="Gọi Chẻo Nơ tới cưỡi, bấm lần nữa để xuống (F)"><span class="hbadge">F</span><span id="mountLbl">Gọi Chẻo cưỡi</span></button>
 <button id="capyStackBtn" class="panel" type="button" title="Xếp chồng / tách hàng 5 bé Capi (C)"><span class="hbadge">C</span><span id="capyStackLbl">Chồng 5 Capi</span></button>
+<div id="hudRight">
 <div id="clock" class="panel min">
   <div class="head">
-    <div class="row"><canvas id="dial" width="32" height="32"></canvas><div><div id="time">11:30</div><small id="date">24/12 · Giáng Sinh</small></div></div>
+    <canvas id="dial" width="32" height="32"></canvas>
+    <div class="when"><div id="time">11:30</div><small id="date">24/12 · Giáng Sinh</small></div>
     <button id="clockMin" class="btn mini" title="Thu gọn / mở">+</button>
   </div>
   <div class="cmeta">
@@ -482,11 +559,8 @@ body:has(#menu.on) #say{z-index:34}
     <span id="hubWeather" class="hw">Đang tải...</span>
   </div>
   <div id="clockBody">
-    <input id="slider" type="range" min="0" max="23.9" step="0.1" value="11.5">
-    <div class="st"><span>Thức</span><span id="awake">1/1</span></div>
-    <div class="st"><span>Đã vuốt</span><span id="pets">0</span></div>
-    <div class="st"><span>Hoa đã hái</span><span id="flowers">0</span></div>
-    <div id="btns"><button id="real" class="btn">Giờ thật</button><button id="music" class="btn">Bật nhạc</button></div>
+    <div class="stats"><span>Thức<b id="awake">1/1</b></span><span>Vuốt<b id="pets">0</b></span><span>Hoa hái<b id="flowers">0</b></span></div>
+    <div id="btns"><button id="music" class="btn">Bật nhạc</button></div>
     <div style="display:flex;align-items:center;gap:4px;margin-top:4px"><button id="nextMusic" class="btn" style="flex:0 0 auto;padding:3px 6px" title="Đổi bài nhạc nền">♫ Bài tiếp</button><input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.55" style="flex:1;min-width:44px;accent-color:#f4c56a" title="Âm lượng nhạc nền"></div>
     <div id="btns2" style="display:flex;gap:4px;margin-top:4px"><button id="notesBtn" class="btn" style="flex:1">Bảng note</button><button id="sfxBtn" class="btn on" style="flex:1" title="Bật / tắt hiệu ứng âm thanh (mưa, mở cửa, xu...)">SFX: Bật</button></div>
     <div class="st" style="margin-top:5px"><span>Góc cam</span><span><button id="zout" class="btn">−</button> <button id="zin" class="btn">+</button></span></div>
@@ -498,6 +572,7 @@ body:has(#menu.on) #say{z-index:34}
   <div class="qtHead"><span id="qtTitle" class="qtTitle"></span><button id="qtClose" class="qtClose" type="button" title="Tắt dẫn đường">×</button></div>
   <div class="qtSub"><span id="qtHint" class="qtHint"></span><span id="qtProg" class="qtProg"></span></div>
   <button id="qtGo" class="btn qtGo" type="button" style="display:none">Đi tới →</button>
+</div>
 </div>
 <button id="enter" class="btn">Vào nhà (E)</button>
 <div id="say"></div>
@@ -612,7 +687,7 @@ body:has(#menu.on) #say{z-index:34}
       <thead><tr><th style="width:140px">Phím</th><th>Chức năng</th></tr></thead>
       <tbody>
         <tr><td><kbd>WASD</kbd> / <kbd>↑↓←→</kbd></td><td>Di chuyển nhân vật quanh map</td></tr>
-        <tr><td><kbd>1</kbd>–<kbd>7</kbd> / lăn chuột</td><td>Chọn công cụ: Tay, Cuốc, Bình tưới, Hạt giống, Rìu, Bóng, Chuông</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd> / lăn chuột</td><td>Chọn ô trên thanh đồ: công cụ, hạt giống, đồ trong túi. Cầm hạt rồi giữ <kbd>E</kbd> và đi để gieo liền nhiều ô</td></tr>
         <tr><td><kbd>I</kbd></td><td>Mở / đóng túi đồ (64 ô nhỏ)</td></tr>
         <tr><td><kbd>T</kbd></td><td>Mở nhanh menu lên tàu hoả</td></tr>
         <tr><td><kbd>G</kbd></td><td>Trong nhà, nhà kính: mua &amp; đặt đồ (ngoài sân: mua ở tiệm Nội Thất, xưởng Thợ Mộc)</td></tr>
@@ -622,6 +697,19 @@ body:has(#menu.on) #say{z-index:34}
         <tr><td><kbd>Esc</kbd></td><td>Mở / đóng bảng Hub, Túi đồ hoặc đóng cửa sổ đang mở</td></tr>
       </tbody>
     </table>
+      <h3 style="margin:10px 0 4px;font-size:13px">🍙 Ngày và cái bụng</h3>
+      <p style="margin:0 0 6px;font-size:11px">Một ngày dài 12 phút. Cây lớn, chuồng trại, nhiệm vụ, chấm công đều tính theo ngày. Đói thì mở túi (<kbd>I</kbd>) chọn món rồi bấm <b>Ăn</b>; bụng rỗng sẽ không chạy được và mất máu. Từ 6 giờ tối lên giường trên Tầng 2 ngủ để sang ngày mới, đầy máu.</p>
+      <h3 style="margin:10px 0 4px;font-size:13px">⚔️ Đánh quái</h3>
+      <p style="margin:0 0 6px;font-size:11px">Bấm <kbd>T</kbd>, chọn <b>Nghĩa địa hoang</b>. Cửa nhà mộ phía bắc dẫn xuống tầng sâu hơn.</p>
+      <table class="kmap">
+        <tbody>
+        <tr><td style="width:140px"><kbd>J</kbd> / <kbd>Space</kbd> / chuột trái</td><td>Đánh; bấm liên tiếp ra chuỗi đòn, nhân vật tự quay về con quái gần nhất</td></tr>
+        <tr><td><kbd>K</kbd> <kbd>L</kbd> <kbd>U</kbd></td><td>Ba kỹ năng, dùng xong phải chờ hồi</td></tr>
+        <tr><td><kbd>Q</kbd></td><td>Đổi vũ khí: Kiếm sắt, Giáo dài, Búa tạ</td></tr>
+        <tr><td>Nút cạnh thanh máu</td><td>Đổi độ khó: Dễ, Thường, Khó</td></tr>
+        <tr><td>Mẹo</td><td>Quái khựng lại lấy đà thì né ra. Chạy xa vài giây để hồi máu (khi còn no); hết máu thì gục, tỉnh lại ở cửa vào với nửa bình máu</td></tr>
+        </tbody>
+      </table>
     <div class="htip">Mẹo: vuốt ve Chẻo, ném bóng và hái hoa để kiếm <b>Xu</b>. Mở tab <b>Nhiệm vụ</b> để nhận thêm Xu thưởng mỗi ngày nhé!</div>
   </div>
   <div id="pane-quests" class="hpane">
@@ -639,7 +727,6 @@ body:has(#menu.on) #say{z-index:34}
       <button id="hubMusic" class="btn">Bật nhạc</button>
       <button id="hubNextMusic" class="btn">♫ Đổi bài nhạc</button>
       <button id="hubSfx" class="btn on">SFX: Bật</button>
-      <button id="hubReal" class="btn">Đồng hồ giờ thật</button>
       <button id="hubFollow" class="btn">Camera tự do</button>
       <button id="hubPet" class="btn">Vuốt ve nhanh</button>
     </div>

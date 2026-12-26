@@ -1,14 +1,13 @@
 // WorldScene: chó Chẻo: thả ra sân, đi theo, ném bóng. Gộp vào prototype ở ../world.js.
 import { W, H, clamp, hit, AWAKE, G, moodW, pickW, texKey } from '../../core/data.js';
-import { Economy } from '../../systems/economy.js';
-import { Quests } from '../../systems/quest.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { Quests } from '../../systems/progress/quest.js';
 import { say, hud, openDogShop } from '../../ui/ui.js';
-import { SFX } from '../../systems/sfx.js';
-import { playFx } from '../../systems/pixelfx.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { MapData } from '../../maps/cache.js';
-import { OB } from '../../maps/bounds.js';
+import { OB } from '../../maps/farm/bounds.js';
 import { DOG_SCALE, Actor } from '../../engine/Actor.js';
-import { moveDog } from '../../systems/pathFollow.js';
+import { moveDog } from '../../systems/nav/pathFollow.js';
 
 export const dogsMethods = {
   pickDogSpot(i) {
@@ -56,8 +55,8 @@ export const dogsMethods = {
       if (hit(MapData.world.solids, sx, sy, 5, 5)) [sx, sy] = this.pickDogSpot(idx);
       const d = this.spawnDog(dog, idx, sx, sy);
       d.happy = 4;
-      this.burst(d.x, d.y, 5);
-      playFx(this, 'poof', d.x, d.y - 8);
+      this.fx.love(d.x, d.y, 5);
+      this.fx.poof(d.x, d.y - 8);
       hud(this.dogs.filter(x => x.pose !== 'sleep').length, this.dogs.length);
     });
   },
@@ -143,7 +142,7 @@ export const dogsMethods = {
       d.gx = me.x; d.gy = me.y + 6; d.pose = 'walk'; moveDog(d, dt, 58, MapData.world.solids, OB, MapData.worldNav); d.ft += dt * 6; d.f = Math.floor(d.ft) % 4;
       ball.x = d.x + (d.dir === 'left' ? -5 : d.dir === 'right' ? 5 : 0); ball.y = d.y - 3;
       if (Math.hypot(d.x - me.x, d.y - me.y - 6) < 16) {
-        d.fetch = 0; d.pose = 'sit'; d.timer = 3; d.happy = 3; this.burst(d.x, d.y, 3);
+        d.fetch = 0; d.pose = 'sit'; d.timer = 3; d.happy = 3; this.fx.love(d.x, d.y, 3);
         Economy.earn(10); SFX.play('coin');
         Quests.progress('fetch', 1);
         say('Giỏi quá! Chẻo #' + (d.i + 1) + ' nhặt bóng về rồi (+10 Xu)');

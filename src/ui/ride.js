@@ -1,8 +1,8 @@
 // hoạt cảnh đi tàu và đồng hồ
 import { G, keys, dateLabel, SKYK } from '../core/data.js';
-import { Garden } from '../systems/garden.js';
-import { trainImg } from '../maps/station.js';
-import { SFX } from '../systems/sfx.js';
+import { Garden } from '../systems/farm/garden.js';
+import { trainImg } from '../maps/farm/station.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { $, track_, UI, syncCoinsUI, setText } from './core.js';
 import { hideComic } from './dialogue.js';
 import { hubOpen, syncHubStats } from './hub.js';
@@ -159,13 +159,12 @@ let dialHour = -99;
 export function hud(awake, total) {
   const h = Math.floor(G.h), m = Math.floor((G.h - h) * 60 / 10) * 10;
   setText($('time'), `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
-  setText($('date'), dateLabel() + (G.day ? '' : ' · Giáng Sinh'));
+  setText($('date'), `Ngày ${G.day + 1} · ${dateLabel()}`);
   if (awake !== undefined) { UI.awakeText = awake + '/' + total; setText($('awake'), UI.awakeText); }
   setText($('pets'), G.pets);
   setText($('flowers'), Garden.data.harvested);
   syncCoinsUI();
   if (hubOpen) syncHubStats();
-  if (document.activeElement !== $('slider')) $('slider').value = G.h;
   if (Math.abs(G.h - dialHour) < 0.02) return;
   dialHour = G.h;
   const g = $('dial').getContext('2d'); g.clearRect(0, 0, 32, 32); g.imageSmoothingEnabled = false;

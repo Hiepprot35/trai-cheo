@@ -1,10 +1,10 @@
 // WorldScene: ghế đá, người xin tiền, bác làm vườn. Gộp vào prototype ở ../world.js.
 import { W, clamp, hit, G } from '../../core/data.js';
-import { SEEDS, Garden } from '../../systems/garden.js';
-import { Economy, ITEMS } from '../../systems/economy.js';
-import { Quests } from '../../systems/quest.js';
+import { SEEDS, Garden } from '../../systems/farm/garden.js';
+import { Economy, ITEMS } from '../../systems/progress/economy.js';
+import { Quests } from '../../systems/progress/quest.js';
 import { say, openMenu, openDialogue } from '../../ui/ui.js';
-import { SFX } from '../../systems/sfx.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { MapData } from '../../maps/cache.js';
 import { Actor } from '../../engine/Actor.js';
 
@@ -95,7 +95,7 @@ export const peopleMethods = {
         sq.hop = 0.3;
         this._pendingChairmanReward = false;
         this._beggarWalkOut = false;
-        this.burst(sq.x, sq.y - 6, 2);
+        this.fx.love(sq.x, sq.y - 6, 2);
         const script = [
           { speaker: 'Người ăn xin', sprite: 'elder', text: 'Này cháu ơi… cho lão hỏi khí không phải: con gà có trước hay quả trứng có trước? Mà wifi ở đây có bắt được sang tận sao Hoả không?' },
           {
@@ -136,8 +136,8 @@ export const peopleMethods = {
             Economy.claimGift('beggar_chairman');
             Economy.earn(1_000_000_000, 'Chủ tịch giả nghèo');
             SFX.play('confetti');
-            this.burst(this.me.x, this.me.y - 8, 8);
-            this.burst(sq.x, sq.y - 8, 6);
+            this.fx.love(this.me.x, this.me.y - 8, 8);
+            this.fx.love(sq.x, sq.y - 8, 6);
             sq.sprite = 'chairman';
             say('Chủ tịch giả nghèo tặng bạn +1.000.000.000 Xu (1 tỉ Xu)!', 5200);
           }
@@ -187,16 +187,16 @@ export const peopleMethods = {
   },
   near() {
     const p = this.me, d = MapData.world.door, c = MapData.world.cafeDoor, b = MapData.world.board;
-    if (Math.abs(p.x - d.x) < 14 && p.y > d.base && p.y < d.base + 14) return 'door';
-    if (Math.abs(p.x - c.x) < 14 && p.y > c.base && p.y < c.base + 14) return 'cafe';
-    const atDoor = o => Math.abs(p.x - o.x) < 14 && p.y > o.base && p.y < o.base + 14;
+    if (!d.gone && Math.abs(p.x - d.x) < 14 && p.y > d.base && p.y < d.base + 14) return 'door';
+    if (!c.gone && Math.abs(p.x - c.x) < 14 && p.y > c.base && p.y < c.base + 14) return 'cafe';
+    const atDoor = o => !o.gone && Math.abs(p.x - o.x) < 14 && p.y > o.base && p.y < o.base + 14;
     if (atDoor(MapData.world.buildDoor)) return 'build';
     const own = MapData.world.buildingDoors.find(atDoor);
     if (own) return 'own:' + own.use;
     for (const sd of MapData.world.shopDoors) if (Math.abs(p.x - sd.x) < 14 && p.y > sd.base && p.y < sd.base + 14) return 'shop:' + sd.id;
-    if (Math.hypot(p.x - b.x, p.y - b.y) < 30) return 'board';
+    if (!b.gone && Math.hypot(p.x - b.x, p.y - b.y) < 30) return 'board';
     const cv = MapData.world.cave;
-    if (Math.abs(p.x - cv.x) < 16 && p.y > cv.y - 4 && p.y < cv.y + 18) return 'mine';
+    if (!cv.gone && Math.abs(p.x - cv.x) < 16 && p.y > cv.y - 4 && p.y < cv.y + 18) return 'mine';
     if (this.nearKennel()) return 'kennel';
     return null;
   },
@@ -215,14 +215,14 @@ export const peopleMethods = {
         if (!Economy.spend(100)) return say('Chưa đủ 100 Xu để thuê Bác Tư!', 2600);
         const g = Garden.hireGardener('day', G.day, 1);
         SFX.play('coin');
-        if (this.gardenerNpc) this.burst(this.gardenerNpc.x, this.gardenerNpc.y - 8, 4);
+        if (this.gardenerNpc) this.fx.love(this.gardenerNpc.x, this.gardenerNpc.y - 8, 4);
         say(`Đã thuê Bác Tư trông vườn! (Còn ${g.untilDay - G.day + 1} ngày)`, 3200);
       } else if (it.act === 'perm') {
         if (info.mode === 'perm') return say('Bạn đã thuê Bác Tư vĩnh viễn rồi!', 2600);
         if (!Economy.spend(800)) return say('Chưa đủ 800 Xu để thuê vĩnh viễn!', 2600);
         Garden.hireGardener('perm', G.day);
         SFX.play('confetti');
-        if (this.gardenerNpc) this.burst(this.gardenerNpc.x, this.gardenerNpc.y - 8, 6);
+        if (this.gardenerNpc) this.fx.love(this.gardenerNpc.x, this.gardenerNpc.y - 8, 6);
         say('Bác Tư đã nhận làm vườn vĩnh viễn! Cứ yên tâm đi chơi nhé!', 3800);
       } else if (it.act === 'replant') {
         const on = Garden.toggleAutoReplant();
@@ -269,8 +269,9 @@ export const peopleMethods = {
         if (score < bestScore) { bestScore = score; best = { type, tx, ty, x: cx, y: cy, kind: t.kind }; }
       }
       if (!best && canPlant) {
-        for (let tx = 121; tx <= 128; tx++) {
-          for (let ty = 61; ty <= 66; ty++) {
+        const hx = this.gardenerHome.x / 16 | 0, hy = this.gardenerHome.y / 16 | 0;
+        for (let tx = hx - 6; tx <= hx + 1; tx++) {
+          for (let ty = hy - 6; ty <= hy - 1; ty++) {
             if (Garden.isTilled(tx, ty) || !MapData.world.canTill(tx, ty)) continue;
             const cx = tx * 16 + 8, cy = ty * 16 + 12;
             const score = 30000 + Math.hypot(cx - npc.x, cy - npc.y);
@@ -330,7 +331,7 @@ export const peopleMethods = {
         Economy.earn(15);
         toast('Bác Tư hái hoa giúp bạn (+15 Xu)!');
       }
-      this.burst(task.x, task.y - 6, 2);
+      this.fx.love(task.x, task.y - 6, 2);
       const planted = takeSeed(got);
       if (planted) {
         Garden.plant(tx, ty, planted.kind);
@@ -338,7 +339,7 @@ export const peopleMethods = {
       }
       this.refreshFarm();
     } else if (type === 'water' && Garden.autoWaterAt(tx, ty)) {
-      this.playWaterSplash(task.x, task.y);
+      this.fx.splash(task.x, task.y);
       this.refreshFarm();
       toast('Bác Tư đã tưới nước giúp bạn!');
     } else if (type === 'plant' && Garden.stageAt(tx, ty) < 0) {
@@ -350,7 +351,7 @@ export const peopleMethods = {
       }
     } else if (type === 'till' && !Garden.isTilled(tx, ty) && MapData.world.canTill(tx, ty)) {
       Garden.till(tx, ty);
-      this.playHoeAnim(task.x, task.y);
+      this.fx.splash(task.x, task.y);
       const planted = takeSeed();
       if (planted) {
         Garden.plant(tx, ty, planted.kind);

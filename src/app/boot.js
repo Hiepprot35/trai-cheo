@@ -1,10 +1,11 @@
 // Khởi động: tải gói lõi (dùng ở mọi map), dựng sân trại rồi tạo Phaser.Game.
 // Ảnh riêng của từng map không tải ở đây: cảnh tự tải khi vào lần đầu (content/packs.js).
+import { initVitalsHud } from '../ui/vitalsHud.js';
 import { loadUI } from './loadingScreen.js';
 import { SCENES } from '../content/scenes.js';
 import { ensureWorldMap } from '../maps/cache.js';
-import { setLogo } from '../maps/cafe.js';
-import { setFlowerSheet, setCropSheet, setPlantsSheet, setSuppliesSheet, setSoilSheet, setTreeSoilSheet, setWheatSheets } from '../systems/garden.js';
+import { setLogo } from '../maps/interiors/cafe.js';
+import { setFlowerSheet, setCropSheet, setPlantsSheet, setSuppliesSheet, setSoilSheet, setTreeSoilSheet, setWheatSheets } from '../systems/farm/garden.js';
 import { initUI } from '../ui/ui.js';
 import { G } from '../core/data.js';
 import { loadBootPack } from '../engine/bootPack.js';
@@ -27,16 +28,15 @@ const preloadState = {
 function syncPreloadUI() {
   if (!loadingVisible) return;
   const s = preloadState;
-  const time = `${((performance.now() - s.t0) / 1000).toFixed(1)}s`;
   const done = s.dogDone + s.mainDone;
   // đang tải gói ảnh: 5-60%, sau đó giải mã từng ảnh: 60-80%
   if (s.packTotal && !done) {
-    loadUI.set(5 + (s.packGot / s.packTotal) * 55, `Đang tải gói ảnh (${Math.round(s.packGot / 1024)}/${Math.round(s.packTotal / 1024)} KB · ${time})`);
+    loadUI.set(5 + (s.packGot / s.packTotal) * 55, 'Đang tải tài nguyên Trại Chẻo...');
     return;
   }
   const total = Math.max(1, s.dogTotal + s.mainTotal);
   const from = s.packTotal ? 60 : 5;
-  loadUI.set(from + (done / total) * (80 - from), `${s.label} (${done}/${total} ảnh · ${time})`);
+  loadUI.set(from + (done / total) * (80 - from), s.label);
 }
 
 // gói lõi: tải ngay từ màn menu để lúc bấm vào game nhanh hơn
@@ -114,6 +114,7 @@ export async function startGame() {
 
   loadUI.set(92, 'Đang mở giao diện & khởi động Phaser...');
   initUI();
+  initVitalsHud();
 
   let dismissed = false, stall = 0, tWorldImgs = 0;
   const finishBoot = stalled => {

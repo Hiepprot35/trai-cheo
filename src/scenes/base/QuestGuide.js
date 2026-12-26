@@ -2,10 +2,11 @@
 // TARGETS: mỗi loại nhiệm vụ trỏ tới đâu, tuỳ đang đứng ở cảnh nào. Cảnh muốn đi vòng vật cản
 // thì trả lưới tìm đường ở questNav().
 import { G, findNearest } from '../../core/data.js';
-import { OSTATION } from '../../maps/office.js';
+import { OSTATION } from '../../maps/interiors/office.js';
+import { Garden } from '../../systems/farm/garden.js';
 import { MapData } from '../../maps/cache.js';
-import { Quests } from '../../systems/quest.js';
-import { findPath } from '../../systems/path.js';
+import { Quests } from '../../systems/progress/quest.js';
+import { findPath } from '../../systems/nav/path.js';
 import { updateQuestTrackerHUD } from '../../ui/ui.js';
 import { speakerOf } from '../../content/speakers.js';
 
@@ -33,7 +34,11 @@ const dog = (s, q) => {
 const TARGETS = {
   pet: dog,
   fetch: dog,
-  harvest: s => (s.scene.key === 'World' ? { x: 2008, y: 1008, label: 'Khu Nông trại (E)' } : home(s, 'Về Trại Chẻo → Nông trại')),
+  harvest: s => {
+    if (s.scene.key !== 'World') return home(s, 'Về Trại Chẻo trồng cây');
+    const c = nearest(s, Garden.entries().filter(e => e.t.kind).map(e => ({ x: e.tx * 16 + 8, y: e.ty * 16 + 12 })));
+    return c ? { ...c, label: 'Cây của bạn (E)' } : { x: 2008, y: 1008, label: 'Cuốc đất trồng cây (E)' };
+  },
   talk: s => {
     const n = nearest(s, s.npcs);
     if (n) return { x: n.x, y: n.y, label: `Nói chuyện: ${speakerOf(n)} (E)` };
@@ -63,7 +68,7 @@ const TARGETS = {
   beer_friends: s => {
     if (s.scene.key !== 'World') return home(s, 'Về Trại Chẻo → Quán Bia');
     const bar = MapData.world.shopDoors.find(d => d.id === 'beer');
-    return { x: bar.x, y: bar.base + 10, label: 'Quán Bia (Bát Tràng & Troll)' };
+    return bar ? { x: bar.x, y: bar.base + 10, label: 'Quán Bia (Bát Tràng & Troll)' } : null;
   },
 };
 

@@ -1,13 +1,12 @@
 // WorldScene: chuồng gia súc, đàn capybara, cho ăn. Gộp vào prototype ở ../world.js.
 import { clamp, hit, G } from '../../core/data.js';
-import { Garden } from '../../systems/garden.js';
-import { Economy, LIVESTOCK_TYPES } from '../../systems/economy.js';
+import { Garden } from '../../systems/farm/garden.js';
+import { Economy, LIVESTOCK_TYPES } from '../../systems/progress/economy.js';
 import { say, setCapyStackBtn, openMenu, openLivestockShop as openLivestockShopUI } from '../../ui/ui.js';
-import { typeOfKind } from '../../systems/ranchStore.js';
-import { SFX } from '../../systems/sfx.js';
-import { playFx } from '../../systems/pixelfx.js';
+import { typeOfKind } from '../../systems/farm/ranchStore.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { MapData } from '../../maps/cache.js';
-import { PB } from '../../maps/bounds.js';
+import { PB } from '../../maps/farm/bounds.js';
 
 export const livestockMethods = {
   spawnLivestock(kind, name, isNew = false, pen = null) {
@@ -25,7 +24,7 @@ export const livestockMethods = {
       im: this.add.image(x, y, 'animal_' + kind + '_f0').setOrigin(0.5, 1).setDepth(y),
     };
     this.livestock.push(a);
-    if (isNew) { this.burst(x, y - 8, 5); playFx(this, 'poof', x, y - 8); }
+    if (isNew) { this.fx.love(x, y - 8, 5); this.fx.poof(x, y - 8); }
     return a;
   },
   nearCapyPen() {
@@ -56,7 +55,7 @@ export const livestockMethods = {
         c.state = 'idle';
         c.timer = 1 + Math.random() * 2;
         c.hop = 0.4;
-        this.burst(c.x, c.y - 8, 2);
+        this.fx.love(c.x, c.y - 8, 2);
       }
       SFX.play('pet');
       say('Cả 5 bé Capi đã ngoan ngoãn về chuồng nghỉ ngơi! (Ấn E ở chuồng Capi để gọi đi theo lại)', 3600);
@@ -79,7 +78,7 @@ export const livestockMethods = {
       allCapys.forEach((c, idx) => {
         c.paradeIdx = idx;
         c.hop = 0.45;
-        this.burst(this.capyStackX, this.capyStackY - idx * 14 - 8, 2);
+        this.fx.love(this.capyStackX, this.capyStackY - idx * 14 - 8, 2);
       });
       SFX.play('confetti');
       say('🥞 Tháp 5 bé Capi đã xếp chồng lên nhau! (Ấn C để tách hàng)', 3600);
@@ -107,12 +106,12 @@ export const livestockMethods = {
         if (announce) {
           c.x = this.me.x - (idx + 1) * 18;
           c.y = this.me.y + 4;
-          this.burst(c.x, c.y - 8, 4);
+          this.fx.love(c.x, c.y - 8, 4);
         }
       });
       if (announce) {
         SFX.play('confetti');
-        this.burst(this.me.x, this.me.y - 12, 8);
+        this.fx.love(this.me.x, this.me.y - 12, 8);
         say('🎉 Đủ 5 bé Capi rồi! Cả 5 đang xếp hàng đi theo bạn! (Ấn nút Chồng 5 Capi / phím C để xếp chồng!)', 5200);
       }
     }
@@ -159,13 +158,6 @@ export const livestockMethods = {
     }
     return best;
   },
-  playWaterSplash(x, y) {
-    for (let k = 0; k < 7; k++) {
-      const dx = (Math.random() - 0.5) * 14, dy = -Math.random() * 5;
-      const d = this.add.rectangle(x + dx, y - 2, 2, 2, k % 2 ? 0x5fb8f5 : 0xcceeff).setDepth(y + 10);
-      this.tweens.add({ targets: d, x: x + dx * 1.6, y: y - 9 + dy, alpha: 0, duration: 300, onComplete: () => d.destroy() });
-    }
-  },
   openSilo() {
     const g = Garden.grainCount(), w = Garden.waterLeft();
     openMenu([
@@ -196,8 +188,8 @@ export const livestockMethods = {
     if (targetAnimal) {
       targetAnimal.hop = 0.45;
       targetAnimal.fedUntil = G.t + 60;
-      this.burst(targetAnimal.x, targetAnimal.y - 6, 4);
-      playFx(this, 'coin', targetAnimal.x, targetAnimal.y - 10);
+      this.fx.love(targetAnimal.x, targetAnimal.y - 6, 4);
+      this.fx.coin(targetAnimal.x, targetAnimal.y - 10);
       const reward = targetAnimal.kind === 'cow' ? 18 : targetAnimal.kind === 'capy' ? 16 : targetAnimal.kind === 'pig' ? 15 : 12;
       Economy.earn(reward);
       const prod = targetAnimal.kind === 'cow' ? 'sữa tươi' : targetAnimal.kind === 'capy' ? 'trái yuzu' : targetAnimal.kind === 'pig' ? 'nấm quý' : 'trứng gà';
@@ -209,9 +201,9 @@ export const livestockMethods = {
       for (const a of group) {
         a.hop = 0.45;
         a.fedUntil = G.t + 60;
-        this.burst(a.x, a.y - 6, 3);
+        this.fx.love(a.x, a.y - 6, 3);
       }
-      playFx(this, 'coin', trough ? trough.x : this.me.x, (trough ? trough.y : this.me.y) - 10);
+      this.fx.coin(trough ? trough.x : this.me.x, (trough ? trough.y : this.me.y) - 10);
       const reward = trough ? (trough.kind === 'cow' ? 28 : trough.kind === 'capy' ? 26 : trough.kind === 'pig' ? 24 : 20) : 25;
       Economy.earn(reward);
       const lbl = trough ? trough.name : 'cả chuồng';

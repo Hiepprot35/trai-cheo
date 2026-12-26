@@ -105,13 +105,18 @@ function hat(x, c, v) {
     if (c.hat === 'nurse') { sym(L, 7 + h, [6, 7, 7, 8], 'white', 2, d); if (v !== 'up') { const p = cx + d * 4; rect(L, p - 1, 7 + h, p, 10 + h, 'trim'); rect(L, p - 2, 8 + h, p + 1, 9 + h, 'trim'); } }
     if (c.hat === 'hard') { sym(L, 7 + h, [5, 8, 10, 11, 11, 11], 'hat', 2, d); sym(L, 13 + h, [13], 'hat', 1, d); if (v !== 'up') { const p = cx + d * 8; rect(L, p - 2, 8 + h, p + 1, 11 + h, 'trim', 4); } }
     if (c.hat === 'tiara') { rect(L, cx - 7, 10 + h, cx + 6, 11 + h, 'trim'); [[-6, 8], [-1, 6], [4, 8]].forEach(([a, b]) => rect(L, cx + a, b + h, cx + a + 1, 10 + h, 'trim')); }
+    if (c.hat === 'eboshi') { poly(L, [[cx - 8, 13 + h], [cx - 6, 5 + h], [cx - 1, 3 + h], [cx + 5, 4 + h], [cx + 8, 13 + h]], 'hat'); rect(L, cx - 9, 12 + h, cx + 8, 13 + h, 'hat', 1); }
+    if (c.hat === 'kanzashi') { [[-11, 10], [-12, 13], [-12, 16]].forEach(([a, b], i) => rect(L, cx + a, b + h, cx + a + 1, b + h + 1, i % 2 ? 'white' : 'trim', 3)); oval(L, cx + 8, 9 + h, 2.6, 2.6, 'trim'); put(L, cx + 8, 9 + h, 'hat', 4); }
+    if (c.hat === 'laurel') { // vòng nguyệt quế: lá đôi so le quanh trán
+      [[-11, 15], [-10, 13], [-8, 12], [-6, 11], [-3, 11], [2, 11], [5, 11], [7, 12], [9, 13], [10, 15]].forEach(([a, b], i) => rect(L, cx + a, b + h - (i % 2), cx + a + 1, b + h - (i % 2) + 1, 'hat', i % 2 ? 3 : 2));
+    }
     ['hat', 'white', 'trim'].forEach(m => shade(L, m, { left: 2, right: 2, top: true }));
     if (c.hat === 'straw') dots(L, [[cx - 11, 12 + h], [cx - 5, 8 + h], [cx + 3, 7 + h], [cx + 9, 13 + h]], 'hat', 4);
   });
 }
 
 /* ---------- thân ---------- */
-const LONG = ['dress', 'robe'];
+const LONG = ['dress', 'robe', 'toga'];
 function torso(x, c, v) {
   const h = c.kid ? 3 : 0, y0 = 28 + h, side = v === 'side';
   x.up(L => {
@@ -123,6 +128,13 @@ function torso(x, c, v) {
     if (c.top === 'vest') { const panels = side ? [[21, 25]] : v === 'up' ? [[17, 30]] : [[17, 20], [27, 30]]; panels.forEach(([a, b]) => rect(L, a, y0 + 1, b, 35, 'trim')); shade(L, 'trim', { left: 1, right: 1 }); }
     if (c.top === 'coat') { rows.length; for (let y = 35; y <= 40; y++) span(L, y, side ? 20 : 16 - (y > 38 ? 1 : 0), side ? 30 : 31 + (y > 38 ? 1 : 0), 'top'); shade(L, 'top', { left: 2, right: 2 }); if (v === 'down') { rect(L, 23, y0, 24, 40, 'trim'); dots(L, [[21, y0 + 1], [26, y0 + 1]], 'top', 0); } dots(L, v === 'down' ? [[21, 34], [21, 37]] : side ? [[28, 34], [28, 37]] : [[23, 36], [23, 37], [23, 38], [23, 39]], v === 'up' ? 'top' : 'trim', 1); }
     if (LONG.includes(c.top)) { poly(L, side ? [[21, 33], [29, 33], [33, 43], [17, 43]] : [[18, 33], [30, 33], [36, 43], [12, 43]], 'top'); shade(L, 'top', { left: 3, right: 3 }); span(L, 41, side ? 18 : 14, side ? 32 : 34, 'trim'); crease(L, side ? 24 : 20, 35, side ? 22 : 17, 40, 'top', 1); rect(L, side ? 20 : 17, 34, side ? 29 : 30, 35, 'trim'); if (c.top === 'robe' && v === 'down') { line(L, 18, y0, 25, 34, 'trim'); line(L, 29, y0, 24, 33, 'trim'); } }
+    // áo quấn Hy Lạp: vạt màu vắt chéo từ vai xuống hông, chặn bằng khuy
+    if (c.top === 'toga') {
+      if (side) { poly(L, [[21, y0], [25, y0], [29, 35], [29, 40], [25, 35]], 'trim'); }
+      else if (v === 'down') { poly(L, [[28, y0], [31, y0], [31, y0 + 2], [21, 35], [17, 35], [17, 33]], 'trim'); poly(L, [[28, 35], [31, 35], [34, 42], [29, 42]], 'trim'); put(L, 29, y0 + 1, 'boot', 3); }
+      else { poly(L, [[16, y0], [20, y0], [31, 34], [31, 38], [27, 38], [16, y0 + 3]], 'trim'); }
+      shade(L, 'trim', { left: 2, right: 2 });
+    }
     if (c.top === 'overall') { rect(L, side ? 24 : 19, y0 + 3, side ? 29 : 28, 36, 'bottom'); shade(L, 'bottom', { left: 2, right: 2 }); line(L, side ? 24 : 19, y0, side ? 26 : 20, y0 + 3, 'bottom'); if (!side) line(L, 28, y0, 27, y0 + 3, 'bottom'); if (v === 'down') dots(L, [[20, y0 + 4], [27, y0 + 4]], 'trim', 3); }
     if (c.top === 'sailor') { if (v === 'up') rect(L, 18, y0, 29, y0 + 4, 'trim'); else { poly(L, [[m - 6, y0], [m, y0 + 5], [m + 6, y0]], 'trim'); dots(L, [[m, y0 + 5], [m - 1, y0 + 6], [m + 1, y0 + 6]], 'hat', 2); } }
     if (c.top === 'jacket') { if (v === 'down') { rect(L, 22, y0, 25, 35, 'trim'); line(L, 21, y0, 21, 35, 'top', 0); line(L, 26, y0, 26, 35, 'top', 0); } rect(L, side ? 20 : 17, 35, side ? 29 : 30, 35, 'top', 1); }
@@ -221,7 +233,7 @@ function sleg(x, c, near) {
   });
 }
 function sarm(x, c, sx, hx, hy, near) {
-  const h = c.kid ? 3 : 0, sy = 31 + h, m = c.sleeve ? 'trim' : 'top';
+  const h = c.kid ? 3 : 0, sy = 31 + h, m = c.bare ? 'skin' : c.sleeve ? 'trim' : 'top';
   x.up(L => {
     const t = near ? 2 : 1, ex = (sx + hx) / 2 - 1.2, ey = (sy + hy) / 2 + 1.5;
     limb(L, sx, sy, ex, ey, 2.5, 2.1, m, t); limb(L, ex, ey, hx, hy, 1.9, 1.7, m, t);
@@ -237,7 +249,7 @@ const VIEWS = {
     hairBehind(x, c, 'down');
     legsFront(x, c);
     torso(x, c, 'down'); skirt(x, c, 'down'); bag(x, c, 'down');
-    const m = c.sleeve ? 'trim' : 'top', o = c.kid ? { sx: 17, hx: 15, hy: 37, r: 2.4 } : {};
+    const m = c.bare ? 'skin' : c.sleeve ? 'trim' : 'top', o = c.kid ? { sx: 17, hx: 15, hy: 37, r: 2.4 } : {};
     hang(x, -1, m, o); hang(x, 1, m, o);
     faceDown(x, c); hairFront(x, c); beard(x, c, 'down'); hat(x, c, 'down');
     const far = c.item === 'hoe' || c.item === 'pick' ? 2 : 0;
@@ -260,7 +272,7 @@ const VIEWS = {
     item(x, c, c.kid ? 13 : c.item === 'hoe' || c.item === 'pick' ? 8 : 10, 35 + x.swing(0) + (h ? 2 : 0));
     legsFront(x, c);
     torso(x, c, 'up'); skirt(x, c, 'up');
-    const m = c.sleeve ? 'trim' : 'top', o = c.kid ? { sx: 17, hx: 15, hy: 37, r: 2.4 } : {};
+    const m = c.bare ? 'skin' : c.sleeve ? 'trim' : 'top', o = c.kid ? { sx: 17, hx: 15, hy: 37, r: 2.4 } : {};
     hang(x, -1, m, o); hang(x, 1, m, o);
     bag(x, c, 'up');
     x.up(L => { sym(L, 16 + h, [8, 9, 9, 9, 9, 9, 8, 7, 6, 5, 4, 4], 'skin'); shade(L, 'skin', { left: 1, right: 2 }); });
@@ -296,9 +308,20 @@ const LIST = [
   ['guard', 'Anh Vệ', 'short', 'peaked', 'jacket', '#eab088 #2c2430 #5a6a9a #e8b84a #3a4266 #2c2a34 #3a4266', {}],
   ['blacksmith', 'Bác Gốm', 'bald', null, 'apron', '#d89870 #3a2a24 #7a6a5a #b5643f #5a4a44 #3f2e28 #b5643f', { beard: 'full' }],
   ['miner', 'Chú Mỏ', 'short', 'hard', 'overall', '#d89870 #4a2e20 #8a5a44 #f4d35e #5a6478 #3f3430 #e8a83a', { item: 'pick' }],
+  // người Kyoto
+  ['lang_maiko', 'Maiko Sakura', 'bun', 'kanzashi', 'robe', '#fdeee2 #241c2c #d84a62 #f2c14a #a8324a #5a2a30 #f08a9c', {}],
+  ['lang_miko', 'Vu nữ Yuki', 'long', null, 'robe', '#fbd2ac #2a2232 #f6f2ea #c4403c #c4403c #8a4a3a #c4403c', { sleeve: false }],
+  ['lang_kannushi', 'Thầy giữ đền', 'short', 'eboshi', 'robe', '#f0c0a0 #4a4650 #eef0f4 #6a5a9e #8fa0c8 #2c2a34 #2c2838', {}],
+  ['lang_monk', 'Sư thầy', 'bald', null, 'robe', '#e8a87c #4a3428 #4a4a5e #e0a83a #3a3a4c #5a3a2a #d9a94e', { item: 'staff' }],
+  ['lang_boatman', 'Bác lái đò', 'short', 'straw', 'jacket', '#e0a078 #3a2a28 #31548a #e8d9b0 #2c3450 #3a2a24 #d9b060', {}],
   // hai bạn nhậu ở quán bia (gọi thẳng theo tên sheet)
   ['lang_troll', 'Troll', 'short', 'cap', 'overall', '#fac69e #33221c #4a7a52 #e8c14a #2f3a58 #3a2a24 #e8812e', { glasses: true }],
   ['lang_potter', 'Người dân làng gốm Bát Tràng', 'short', null, 'apron', '#eab088 #2c201c #3f74b0 #7a5236 #5a4234 #3a2a22 #7a5236', {}],
+  // người Hy Lạp cổ: áo quấn, tay trần, dép buộc
+  ['lang_philosopher', 'Cụ Sophos', 'bald', 'laurel', 'toga', '#eab088 #b8b4c4 #eeeef4 #3f6fb5 #eeeef4 #8a5a36 #6f9440', { beard: 'full', bare: true, old: true, item: 'staff' }],
+  ['lang_athena', 'Cô Daphne', 'long', 'laurel', 'toga', '#fbd2ac #7a4a28 #f6f2ea #8a4a9a #f6f2ea #a8703c #e8b84a', { bare: true }],
+  ['lang_athlete', 'Anh Nikos', 'spiky', 'laurel', 'toga', '#d89870 #3a2620 #f4ead2 #c4453f #f4ead2 #7a4a2a #6f9440', { bare: true }],
+  ['lang_priestess', 'Cô Iris', 'bun', null, 'toga', '#f2bd94 #2a2232 #f2dfa8 #3f8a8a #f2dfa8 #a8703c #e8b84a', { bare: true }],
   ['rancher', 'Bác Sáu', 'short', 'cowboy', 'vest', '#e0a078 #5a3424 #c4554a #7a5232 #4f628a #5a3a2a #a8703c', { beard: 'mustache' }],
 ];
 

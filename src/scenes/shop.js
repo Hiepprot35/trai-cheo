@@ -1,8 +1,8 @@
 import { hit, G, tickClock, texKey } from '../core/data.js';
-import { SW, SH, SHOP_SPOT, SHOP_EXIT, buildShop } from '../maps/shops.js';
-import { Garden } from '../systems/garden.js';
-import { Economy, SHOP_CATALOGS } from '../systems/economy.js';
-import { SFX, callAudio } from '../systems/sfx.js';
+import { SW, SH, SHOP_SPOT, SHOP_EXIT, buildShop } from '../maps/interiors/shops.js';
+import { Garden } from '../systems/farm/garden.js';
+import { Economy, SHOP_CATALOGS } from '../systems/progress/economy.js';
+import { SFX, callAudio } from '../systems/audio/sfx.js';
 import { Tool } from '../systems/tools.js';
 import { UI, say, flash, setUse, fade, openShop } from '../ui/ui.js';
 import { Actor, CHAR_SCALE } from '../engine/Actor.js';

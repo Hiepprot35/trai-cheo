@@ -1,4 +1,4 @@
-// 8 icon thanh công cụ 24x24. node tools.cjs -> preview.png (bản xem trước)
+// 9 icon thanh công cụ 24x24. node tools.cjs -> preview.png (bản xem trước)
 'use strict';
 const path = require('path'), os = require('os');
 const P = require(path.join(os.homedir(), '.claude/skills/codixel/core/pixel.js'));
@@ -121,6 +121,14 @@ const TOOLS = {
     g.add('red', poly([[6.5, 13], [17.5, 13], [17.8, 14.6], [6.2, 14.6]]));
     g.dot('gold', 4, [[8, 9], [8, 10], [9, 7], [10, 7], [8, 11]]);
   }),
+  demolish: icon(g => {
+    handle(g, 15, 9);
+    // đầu búa tạ nằm chéo, vuông góc với cán
+    g.add('steel', poly([[11.5, 2.5], [21.5, 12.5], [18, 16], [8, 6]]));
+    g.add('gold', poly([[14.6, 5.6], [18.4, 9.4], [15, 12.8], [11.2, 9]]));
+    g.dot('steel', 4, [[9, 5], [10, 4], [11, 3], [12, 4], [10, 5]]);
+    g.dot('steel', 1, [[18, 13], [19, 12], [20, 12], [17, 14]]);
+  }),
   bag: icon(g => {
     g.add('leather', minus(oval(12, 7, 5, 5), oval(12, 7.5, 2.8, 3)));
     g.add('leather', any(poly([[5, 9], [19, 9], [21, 13], [21, 20], [18.5, 22.5], [5.5, 22.5], [3, 20], [3, 13]])));
@@ -131,13 +139,13 @@ const TOOLS = {
     g.dot('leather', 4, [[6, 17], [16, 17]]);
   }),
 };
-const ORDER = ['hand', 'hoe', 'can', 'seed', 'axe', 'ball', 'call', 'bag'];
+const ORDER = ['hand', 'hoe', 'can', 'seed', 'axe', 'ball', 'call', 'demolish', 'bag'];
 module.exports = { TOOLS, ORDER, N };
 
 if (require.main === module) {
   // trên: phóng to; dưới: đúng cỡ trên thanh công cụ (ô 48x52) phóng 2 lần
-  const big = P.sheet(ORDER.map(id => ({ buf: TOOLS[id], label: id.toUpperCase() })), { cols: 8, scale: 8 });
-  const bar = new P.Buf(8 * 52 + 8, 62); bar.clear(col('#a06c42'));
+  const big = P.sheet(ORDER.map(id => ({ buf: TOOLS[id], label: id.toUpperCase() })), { cols: 9, scale: 8 });
+  const bar = new P.Buf(ORDER.length * 52 + 8, 62); bar.clear(col('#a06c42'));
   ORDER.forEach((id, i) => {
     const x = 6 + i * 52, on = i === 0;
     bar.rect(x, 5, 48, 52, col(on ? '#3b82c4' : '#4a2a12'));

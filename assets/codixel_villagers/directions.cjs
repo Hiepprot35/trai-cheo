@@ -8,7 +8,9 @@
   const { N, layer, put, has, span, sym, dots, over, shade, limb, paint, eye, EYE, BLUSH, LIP } = H.kit;
 
   const CELL = 64, OX = 8, OY = 12;
-  const ROWS = { idle: { count: 2, fps: 2 }, walk: { count: 4, fps: 8 }, hoe: { count: 6, fps: 14 }, chop: { count: 6, fps: 14 } };
+  const ROWS = { idle: { count: 2, fps: 2 }, walk: { count: 4, fps: 8 }, hoe: { count: 6, fps: 14 }, chop: { count: 6, fps: 14 },
+    // thế đánh tay không: vũ khí do game ghép vào theo GRIPS, xem src/features/combat/weaponSprite.js
+    slash: { count: 6, fps: 14 }, smash: { count: 6, fps: 14 }, thrust: { count: 6, fps: 14 } };
   const DIRS = ['down', 'left', 'right', 'up'];
   const newBuf = () => { const b = new P.Buf(CELL, CELL); b.ox = -OX; b.oy = -OY; return b; };
   const shift = (L, dx, dy) => {
@@ -230,14 +232,41 @@
       up: [[[35, 33], [47, 30], B, 0], [[35, 30], [49, 16], B, 0], [[33, 27], [43, 1], B, -1], [[34, 31], [46, 18], B, 0], [[14, 31], [4, 18], B, 1], [[14, 31], [4, 18], B, 1]],
     },
   };
+  // thế đánh: cùng dạng khung, "tip" chỉ để lấy hướng vũ khí
+  const POSES = {
+    slash: {
+      down: [[[19, 33], [8, 27], F, 0], [[18, 32], [6, 24], B, 0], [[17, 33], [3, 32], B, 0], [[24, 37], [27, 50], F, 1], [[31, 34], [45, 34], F, 1], [[31, 33], [44, 26], F, 0]],
+      right: [[[27, 34], [38, 28], F, 0, 0], [[22, 32], [10, 26], B, 0, -1], [[20, 33], [7, 31], B, 0, -1], [[33, 33], [47, 31], F, 0, 1], [[32, 35], [40, 45], F, 1, 2], [[31, 35], [33, 46], F, 0, 1]],
+      up: [[[31, 33], [44, 30], B, 0], [[32, 33], [46, 34], F, 0], [[31, 34], [43, 41], F, 0], [[25, 30], [23, 14], B, -1], [[17, 31], [4, 26], B, 0], [[17, 34], [5, 36], B, 0]],
+    },
+    smash: ACT.chop,
+    thrust: {
+      down: [[[22, 34], [22, 48], F, 0], [[21, 31], [22, 45], F, 0], [[21, 30], [22, 44], F, -1], [[23, 39], [24, 53], F, 1], [[23, 40], [24, 54], F, 1], [[22, 36], [22, 50], F, 0]],
+      right: [[[27, 35], [41, 33], F, 0, 0], [[22, 35], [36, 34], F, 0, -1], [[20, 35], [34, 34], F, 0, -1], [[34, 34], [48, 34], F, 1, 2], [[35, 34], [49, 34], F, 1, 2], [[30, 35], [44, 34], F, 0, 1]],
+      up: [[[31, 33], [31, 19], B, 0], [[32, 36], [32, 22], B, 0], [[32, 37], [32, 23], B, 0], [[29, 28], [28, 14], B, -1], [[29, 27], [28, 13], B, -1], [[30, 32], [30, 18], B, 0]],
+    },
+  };
+  // tay thứ hai nắm sau tay chính 4px theo cán
+  function gripOf(hand, tip) {
+    const len = Math.hypot(tip[0] - hand[0], tip[1] - hand[1]);
+    return [hand[0] - (tip[0] - hand[0]) * 4 / len, hand[1] - (tip[1] - hand[1]) * 4 / len];
+  }
+  // toạ độ trong ô 64x64: [tay x, y, mũi x, y, vũ khí nằm trước thân, tay phụ x, y]
+  const GRIPS = Object.fromEntries(Object.entries(POSES).map(([pose, dirs]) => [pose, Object.fromEntries(
+    Object.entries(dirs).map(([dir, frames]) => [dir, frames.map(([hand, tip, z]) => {
+      const g = gripOf(hand, tip);
+      return [hand[0] + OX, hand[1] + OY, tip[0] + OX, tip[1] + OY, z === F ? 1 : 0, Math.round(g[0]) + OX, Math.round(g[1]) + OY];
+    })]))]));
+
   // lưỡi quay về phía nào của cán
   const BLADE = { hoe: { down: 1, right: 1, up: -1 }, chop: { down: -1, right: 1, up: -1 } };
   const IMPACT = { hoe: { down: [21, 45], right: [46, 45], up: [47, 40] }, chop: { down: [6, 41], right: [46, 31], up: [5, 19] } };
 
   function action(buf, type, dir, f) {
-    const [hand, tip, z, b, lean = 0] = ACT[type][dir][f];
-    const len = Math.hypot(tip[0] - hand[0], tip[1] - hand[1]), grip = [hand[0] - (tip[0] - hand[0]) * 4 / len, hand[1] - (tip[1] - hand[1]) * 4 / len];
-    const draw = () => tool(buf, type === 'hoe' ? 'hoe' : 'axe', hand, tip, BLADE[type][dir]);
+    const bare = type in POSES;
+    const [hand, tip, z, b, lean = 0] = (bare ? POSES : ACT)[type][dir][f];
+    const grip = gripOf(hand, tip);
+    const draw = () => { if (!bare) tool(buf, type === 'hoe' ? 'hoe' : 'axe', hand, tip, BLADE[type][dir]); };
     // hai bàn tay cùng nắm cán: vai bên nào với bàn tay gần bên đó
     const [l, r] = hand[0] <= grip[0] ? [hand, grip] : [grip, hand];
     const both = () => { armTo(buf, 15, 31 + b, l[0], l[1]); armTo(buf, 32, 31 + b, r[0], r[1]); };
@@ -257,7 +286,7 @@
       back(buf, { b, noArms: true, tipx: 1 });
       if (z === F) draw();
     }
-    if (f >= 4) {
+    if (!bare && f >= 4) {
       const [ix, iy] = IMPACT[type][dir], u = f - 3;
       const cols = type === 'hoe' ? [[176, 128, 84], [214, 176, 122], [240, 214, 160]] : [[146, 92, 52], [204, 150, 90], [242, 208, 146]];
       [[-4, -1], [4, -2], [-2, -4], [3, 1], [6, -5]].slice(0, type === 'hoe' ? 4 : 5).forEach(([dx, dy], i) => {
@@ -278,7 +307,7 @@
     if (dir === 'left') return flip(draw('right', act, f));
     const k = ((f % ROWS[act].count) + ROWS[act].count) % ROWS[act].count;
     const buf = newBuf();
-    if (act === 'hoe' || act === 'chop') action(buf, act, dir, k);
+    if (act in ACT || act in POSES) action(buf, act, dir, k);
     else {
       const pose = act === 'walk' ? WALK[k] : { b: k, near: [2, 0], far: [-2, 0], hand: 1 };
       if (dir === 'down') H.front(buf, pose);
@@ -288,7 +317,7 @@
     return buf;
   }
 
-  const api = { CELL, OX, OY, ROWS, DIRS, draw };
+  const api = { CELL, OX, OY, ROWS, DIRS, GRIPS, draw };
   if (node) module.exports = api;
   else root.Moves = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

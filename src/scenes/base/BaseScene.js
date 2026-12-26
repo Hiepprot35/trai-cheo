@@ -1,11 +1,12 @@
 // Nền chung của mọi map: nạp gói ảnh, camera, thời tiết, ánh sáng, trò chuyện.
 // Phần người chơi, chỉ đường, menu và bản đồ nhỏ nằm ở các file cùng thư mục và được trộn vào ở cuối file.
 
+import { Effects } from '../../things/Effects.js';
 import { clamp, TINT, G, texKey, findNearest } from '../../core/data.js';
-import { Economy } from '../../systems/economy.js';
-import { Quests } from '../../systems/quest.js';
-import { WeatherSystem, ambientFromWeather } from '../../systems/weather.js';
-import { SFX, callAudio } from '../../systems/sfx.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { Quests } from '../../systems/progress/quest.js';
+import { WeatherSystem, ambientFromWeather } from '../../systems/weather/weather.js';
+import { SFX, callAudio } from '../../systems/audio/sfx.js';
 import { say, hud, updateComic, openDialogue, setWeatherLabel, showComic } from '../../ui/ui.js';
 import { Actor } from '../../engine/Actor.js';
 import { speakerOf } from '../../content/speakers.js';
@@ -36,6 +37,7 @@ export class BaseScene extends PackScene {
     this.me = { x: 0, y: 0, dir: 'down', f: 0, ft: 0, moving: false, hoeT: 0, hoeDur: 0.42 };
     this.meA = new Actor(this);
     this.hearts = new Hearts(this);
+    this.fx = new Effects(this);
     this.lbl = this.add.image(0, 0, 'shadow').setOrigin(.5, 1).setDepth(8e5).setVisible(false);
     this.hudT = 0; this.doorLock = 0;
     this.footprints = new Footprints(this);
@@ -67,18 +69,19 @@ export class BaseScene extends PackScene {
   }
   initLighting(map) {
     this.lightCfg = { mode: 'outdoor', tint: 0xffecd6, glowMax: 0.6, glowOffset: 0, ...map.lighting };
-    this.glowKeys = [[255, 190, 100], [255, 226, 140], [255, 140, 50]].map((c, i) => {
+    this.glowKeys = [[255, 190, 100], [255, 226, 140], [255, 140, 50], [70, 220, 205]].map((c, i) => {
       const k = 'glow' + i;
       if (!this.textures.exists(k)) this.textures.addCanvas(k, glowCanvas(c));
       return k;
     });
-    const depth = this.lightCfg.mode === 'outdoor' ? 9.1e5 : 5e5;
-    const initAlpha = this.lightCfg.mode === 'indoor' ? this.lightCfg.glowMax : 0;
-    this.glows = (map.glows || []).map(g => {
-      const im = this.add.image(g.x, g.y, this.glowKeys[g.c || 0]).setBlendMode(Phaser.BlendModes.ADD).setDepth(depth).setAlpha(initAlpha);
-      if (g.r) im.setDisplaySize(g.r * 2, g.r * 2);
-      return im;
-    });
+    this.glows = (map.glows || []).map(g => this.addGlow(g));
+  }
+  addGlow(g) {
+    const indoor = this.lightCfg.mode === 'indoor';
+    const im = this.add.image(g.x, g.y, this.glowKeys[g.c || 0]).setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(this.lightCfg.mode === 'outdoor' ? 9.1e5 : 5e5).setAlpha(indoor ? this.lightCfg.glowMax : this._lastGlowAlpha || 0);
+    if (g.r) im.setDisplaySize(g.r * 2, g.r * 2);
+    return im;
   }
   updateLighting() {
     const cfg = this.lightCfg;
@@ -95,7 +98,9 @@ export class BaseScene extends PackScene {
       return;
     }
     const base = track(TINT, G.h);
-    const col = cfg.dayTint ? base.map((v, i) => v * (cfg.dayTint[i] / 255)) : base;
+    const tinted = cfg.dayTint ? base.map((v, i) => v * (cfg.dayTint[i] / 255)) : base;
+    // map vốn đã tối (nghĩa địa, phế tích): minTint chặn đêm không đen kịt
+    const col = cfg.minTint ? tinted.map((v, i) => Math.max(v, cfg.minTint[i])) : tinted;
     const night = clamp((1 - (base[0] + base[1] + base[2]) / 765 - .12) * 2.2, 0, 1);
     const hex = rgbHex(col);
     if (hex !== this._lastTintHex) {
@@ -140,7 +145,7 @@ export class BaseScene extends PackScene {
     n.flip = this.me.x < n.x;
     n.saidAt = G.t;
     if (Array.isArray(n.script) && n.script.length) {
-      this.burst(n.x, n.y - 6, 2);
+      this.fx.love(n.x, n.y - 6, 2);
       Quests.progress('talk', 1);
       openDialogue(n.script, gaveReward => {
         if (!gaveReward) {
@@ -152,7 +157,7 @@ export class BaseScene extends PackScene {
     }
     const line = this.pickNpcLine(n);
     if (!line) return;
-    this.burst(n.x, n.y - 6, 2);
+    this.fx.love(n.x, n.y - 6, 2);
     Quests.progress('talk', 1);
     showComic(line, speakerOf(n), this, n, 4000);
   }
@@ -170,7 +175,6 @@ export class BaseScene extends PackScene {
     }
   }
   updateComic() { updateComic(this); }
-  burst(x, y, n) { this.hearts.burst(x, y, n); }
   updateHearts(dt) { this.hearts.update(dt); }
   nameTag(list, maxd, nameOf) {
     const best = findNearest(list, this.me.x, this.me.y, maxd);
@@ -181,14 +185,14 @@ export class BaseScene extends PackScene {
   tickHud(dt, awake, total) { this.hudT += dt; if (this.hudT > .25) { this.hudT = 0; hud(awake, total); } }
   nearestTo(list, maxd) { return findNearest(list, this.me.x, this.me.y, maxd); }
   petDog(d, lines) {
-    d.happy = 3; G.pets++; Economy.earn(3); SFX.play('pet'); this.burst(d.x, d.y, 4);
+    d.happy = 3; G.pets++; Economy.earn(3); SFX.play('pet'); this.fx.love(d.x, d.y, 4);
     Quests.progress('pet', 1);
     say(lines[G.pets % lines.length]);
   }
   callDogs(list) {
     callAudio.currentTime = 0; callAudio.play().catch(() => { });
     say('Chẻo ơi!', 1800);
-    for (const d of list) { d.happy = 2; this.burst(d.x, d.y, 2); }
+    for (const d of list) { d.happy = 2; this.fx.love(d.x, d.y, 2); }
   }
 }
 

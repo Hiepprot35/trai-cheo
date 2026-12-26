@@ -1,9 +1,9 @@
-import { OW, OH, OSTATION, ORAIL, OSHOPS, WorkLog, WORK_TASKS, SALE_PROMPTS, officePins } from '../maps/office.js';
+import { OW, OH, OSTATION, ORAIL, OSHOPS, WorkLog, WORK_TASKS, SALE_PROMPTS, officePins } from '../maps/interiors/office.js';
 import { MapData } from '../maps/cache.js';
 import { G } from '../core/data.js';
-import { Economy, SHOP_CATALOGS } from '../systems/economy.js';
-import { Quests } from '../systems/quest.js';
-import { SFX } from '../systems/sfx.js';
+import { Economy, SHOP_CATALOGS } from '../systems/progress/economy.js';
+import { Quests } from '../systems/progress/quest.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { say, fade, openDeskView } from '../ui/ui.js';
 import { StationScene } from './base/StationScene.js';
 
@@ -61,14 +61,14 @@ export class OfficeScene extends StationScene {
         const res = WorkLog.checkIn();
         Economy.earn(15); SFX.play('coin');
         Quests.progress('office_checkin', 1);
-        this.burst(sh.x, sh.y - 10, 4);
+        this.fx.love(sh.x, sh.y - 10, 4);
         say(`Chấm công vào lúc ${res.state.inTime}! (+15 Xu) Giờ vào bàn làm việc nhé.`, 3400);
       } else if (!w.checkedOut) {
         const res = WorkLog.checkOut();
         const bonus = res.state.worked ? 25 : 10;
         Economy.earn(bonus); SFX.play('coin');
         Quests.progress('office_checkout', 1);
-        this.burst(sh.x, sh.y - 10, 4);
+        this.fx.love(sh.x, sh.y - 10, 4);
         say(res.state.worked
           ? `Tan ca lúc ${res.state.outTime}! Hoàn thành ngày công thứ ${res.state.totalDays} (+${bonus} Xu).`
           : `Đã chấm công ra lúc ${res.state.outTime} (+${bonus} Xu). Nhớ lần sau làm việc ở bàn trước nhé!`, 3600);
@@ -95,7 +95,7 @@ export class OfficeScene extends StationScene {
           const taskMsg = WORK_TASKS[Math.floor(Math.random() * WORK_TASKS.length)];
           Economy.earn(30); SFX.play('coin');
           Quests.progress('office_work', 1);
-          this.burst(this.me.x, this.me.y - 10, 5);
+          this.fx.love(this.me.x, this.me.y - 10, 5);
           say(`${taskMsg} (+30 Xu)`, 3600);
           return { msg: `${taskMsg} (+30 Xu)` };
         },
@@ -104,7 +104,7 @@ export class OfficeScene extends StationScene {
           if (!res.ok) return { msg: 'Ticket SEO cần đủ ít nhất 10 từ nhé!' };
           if (!res.firstToday) return { msg: 'Bạn đã đóng ticket SEO hôm nay rồi!' };
           Quests.progress('office_sale', 1);
-          this.burst(this.me.x, this.me.y - 10, 4);
+          this.fx.love(this.me.x, this.me.y - 10, 4);
           const msg = `Đã hoàn thành ticket SEO hôm nay do Lead giao (${words} từ)!`;
           say(msg, 3400);
           return { msg };

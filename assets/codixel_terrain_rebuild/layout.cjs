@@ -40,7 +40,6 @@ const POOLS = [
   { id: 'ho_giua', cx: 126, cy: 22.6, rx: 4.8, ry: 3 },
   { id: 'ho_thung_lung', cx: 126, cy: 32.6, rx: 6.5, ry: 4.1 },
   { id: 'ho_tay', cx: 65, cy: 8, rx: 5, ry: 3 },
-  { id: 'ao_ca', cx: 82.5, cy: 23.5, rx: 3.3, ry: 2.2, tidy: true },     // ao cá giữa vườn hoa
 ];
 const CHANNELS = [{ x0: 125, x1: 126, y0: 13, y1: 17 }, { x0: 125, x1: 126, y0: 24, y1: 26 }];         // suối dẫn ra mép thác
 // top = null: tự tìm mép vách của tầng fromLevel
@@ -62,15 +61,14 @@ const SOCKETS = [
   ['house_cafe', 88, 43, { sat: true, doorPath: true }], ['house_boba', 107, 43], ['house_row', 100, 27],
 ];
 
-// lát đá thẳng hàng: quảng trường vườn hoa, phố chợ, lối vào nông trại và nhà ga
+// lát đá thẳng hàng: phố chợ, lối vào nông trại và nhà ga
 const PLAZAS = [
-  [77, 20, 88, 27],                                                                   // quanh ao cá
   [75, 63, 77, 65], [78, 62, 85, 67], [86, 64, 117, 65],                              // đầu cầu, sân cây thông, phố chợ
   [116, 62, 125, 63], [124, 59, 126, 68], [124, 69, 134, 69],                         // vào nông trại, lối giữa, ra ga
 ];
 // lối mòn lát đá nối thêm (các điểm thẳng hàng ngang hoặc dọc)
 const PAVED = [
-  [[83, 27], [83, 32]], [[85, 20], [85, 18]], [[88, 26], [93, 26], [93, 29], [100, 29]],
+  [[83, 32], [83, 22], [85, 22], [85, 18]], [[83, 26], [93, 26], [93, 29], [100, 29]],
   [[83, 56], [83, 62]], [[109, 56], [109, 64]],
   // đường sang chợ làng (rộng 2 ô), ra tận mép phải bản đồ
   [[126, 62], [132, 62], [132, 63], [147, 63]], [[126, 63], [131, 63], [131, 64], [147, 64]],
@@ -207,7 +205,7 @@ function build() {
 }
 
 function readHouses() {
-  const src = require('fs').readFileSync(require('path').join(__dirname, '../../src/maps/logHousesData.js'), 'utf8');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../../src/maps/farm/logHousesData.js'), 'utf8');
   return { LOG_HOUSES: Function(src.replace('export const LOG_HOUSES =', 'return'))() };
 }
 

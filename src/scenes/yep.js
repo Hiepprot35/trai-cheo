@@ -1,8 +1,8 @@
 import { G, tickClock, texKey } from '../core/data.js';
-import { YW, YH, YSTATION, YRAIL, YSHOPS, YepLog, YEP_FORTUNES, buildPageantContest, queenCrownSprite, yepPins } from '../maps/yep.js';
+import { YW, YH, YSTATION, YRAIL, YSHOPS, YepLog, YEP_FORTUNES, buildPageantContest, queenCrownSprite, yepPins } from '../maps/interiors/yep.js';
 import { MapData } from '../maps/cache.js';
-import { Economy } from '../systems/economy.js';
-import { SFX } from '../systems/sfx.js';
+import { Economy } from '../systems/progress/economy.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { say, setUse, fade, openDialogue } from '../ui/ui.js';
 import { CHAR_SCALE } from '../engine/Actor.js';
 import { StationScene } from './base/StationScene.js';
@@ -47,7 +47,7 @@ export class YepScene extends StationScene {
         say('Hôm nay bạn đã nhận bao lì xì đỏ rồi, mai quay lại lấy lộc tiếp nhé!', 3000);
       } else {
         Economy.earn(50); SFX.play('coin');
-        this.burst(sh.x, sh.y - 16, 7);
+        this.fx.love(sh.x, sh.y - 16, 7);
         say('Chúc mừng năm mới! Nhận bao lì xì đỏ lấy lộc từ công ty (+50 Xu)', 3600);
       }
       return true;
@@ -59,14 +59,14 @@ export class YepScene extends StationScene {
       } else {
         const pick = YEP_FORTUNES[Math.floor(Math.random() * YEP_FORTUNES.length)];
         Economy.earn(pick.coins); SFX.play('confetti');
-        this.burst(sh.x, sh.y - 18, 7);
+        this.fx.love(sh.x, sh.y - 18, 7);
         say(`${pick.text} (+${pick.coins} Xu)`, 4200);
       }
       return true;
     }
     if (sh.id === 'buffet') {
       const res = YepLog.mark('buffet');
-      this.burst(sh.x, sh.y - 12, 4);
+      this.fx.love(sh.x, sh.y - 12, 4);
       if (res.first) {
         Economy.earn(10);
         say('Bánh chưng, nem rán, mứt Tết ngon xỉu! Nạp năng lượng (+10 Xu)', 3200);
@@ -87,7 +87,7 @@ export class YepScene extends StationScene {
     }
     if (sh.id === 'stage_mic') {
       YepLog.mark('toast');
-      this.burst(sh.x, sh.y - 26, 9);
+      this.fx.love(sh.x, sh.y - 26, 9);
       openDialogue([
         { speaker: 'Chủ tịch', sprite: 'chairman', text: 'Tất cả mọi người nâng ly nào! Chúc mừng một năm rực rỡ của đại gia đình!' },
         { speaker: 'Bạn', sprite: 'office_player', text: 'Một hai ba... DZÔ! Chúc cả nhà năm mới sức khoẻ, phát tài và thật nhiều niềm vui ạ!' },
@@ -259,7 +259,7 @@ export class YepScene extends StationScene {
       cs.burstCd -= dt;
       if (cs.burstCd <= 0) {
         cs.burstCd = 0.24;
-        this.burst(352 + (Math.random() - 0.5) * 18, cy - 4, 2);
+        this.fx.love(352 + (Math.random() - 0.5) * 18, cy - 4, 2);
       }
     } else {
       if (!cs.crowned) {
@@ -275,9 +275,9 @@ export class YepScene extends StationScene {
         this.crownBanner.setVisible(true);
         SFX.play('confetti');
         this.spawnConfetti(58);
-        this.burst(352, 152, 12);
-        this.burst(280, 168, 7);
-        this.burst(424, 168, 7);
+        this.fx.love(352, 152, 12);
+        this.fx.love(280, 168, 7);
+        this.fx.love(424, 168, 7);
         for (const n of this.npcs) n.hop = 0.5;
         say(cs.result.winnerId === 'player'
           ? `👑 Bạn thắng (${cs.result.myScore}đ vs Mai ${cs.result.maiScore}đ, Linh ${cs.result.linhScore}đ)! Đăng quang Queen${isFirstWin ? ' (+100 Xu)' : ''}!`
@@ -293,7 +293,7 @@ export class YepScene extends StationScene {
       if (cs.burstCd <= 0 && cs.t < 6.4) {
         cs.burstCd = 0.55;
         this.spawnConfetti(22);
-        this.burst(250 + Math.random() * 204, 146 + Math.random() * 34, 5);
+        this.fx.love(250 + Math.random() * 204, 146 + Math.random() * 34, 5);
         for (const n of this.npcs) if (Math.random() < 0.6) n.hop = 0.35;
       }
       if (cs.t >= 6.8) {

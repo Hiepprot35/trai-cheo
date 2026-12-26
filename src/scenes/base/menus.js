@@ -3,13 +3,13 @@
 import { MapData } from '../../maps/cache.js';
 import { RAIL_DESTS } from '../../content/destinations.js';
 import { G } from '../../core/data.js';
-import { Furniture } from '../../systems/furniture.js';
-import { OutdoorDecor } from '../../systems/outdoorDecor.js';
-import { SFX } from '../../systems/sfx.js';
-import { houseThumb } from '../../maps/logHouses.js';
-import { BUILDING_MAP } from '../../systems/buildings.js';
+import { Furniture } from '../../systems/placement/furniture.js';
+import { OutdoorDecor } from '../../systems/placement/outdoorDecor.js';
+import { SFX } from '../../systems/audio/sfx.js';
+import { houseThumb } from '../../maps/farm/logHouses.js';
+import { BUILDING_MAP } from '../../systems/placement/buildings.js';
 import { UI, say, setCapyStackBtn, fade, openMenu, setDecorBar, rideTransition, openDogShop, openFurnitureShop, setWeatherLabel, hideComic } from '../../ui/ui.js';
-import { ambientFromWeather } from '../../systems/weather.js';
+import { ambientFromWeather } from '../../systems/weather/weather.js';
 
 export const menuMethods = {
   syncSceneUI(name) {
@@ -26,7 +26,11 @@ export const menuMethods = {
     UI.openFurnitureShop = () => this.openFurniture();
     // nút mua & đặt nội thất chỉ hiện khi đang ở trong nhà hoặc nhà kính
     const inHouse = this.scene.key === 'House' || this.scene.key === 'Greenhouse';
-    for (const id of ['furnBtn', 'hubFurn']) { const b = document.getElementById(id); if (b) b.style.display = inHouse ? '' : 'none'; }
+    // ngoài sân nút này mở cửa hàng nhà, khỏi phải đi tới thợ mộc
+    const outside = this.scene.key === 'World';
+    for (const id of ['furnBtn', 'hubFurn']) { const b = document.getElementById(id); if (b) b.style.display = inHouse || outside ? '' : 'none'; }
+    const label = document.querySelector('#furnBtn span:last-child');
+    if (label) label.textContent = outside ? 'Cửa hàng' : 'Mua & đặt nội thất';
     // đồ trong túi: nội thất đặt trong nhà, đồ sân vườn đặt ngoài sân
     UI.placeFurniture = inHouse ? id => this.startPlacing(id, 'inventory') : null;
     UI.placeDecor = this.scene.key === 'World' ? id => this.startPlacingOutdoor(id) : null;
@@ -48,12 +52,13 @@ export const menuMethods = {
   openFurniture(ctx) {
     if (G.modal) return;
     const key = this.scene.key;
-    const where = ctx || (key === 'House' ? 'home' : key === 'Greenhouse' ? 'greenhouse' : null);
+    const where = ctx || (key === 'World' ? 'builder' : key === 'House' ? 'home' : key === 'Greenhouse' ? 'greenhouse' : null);
     if (!where) return say('Nội thất mua ở tiệm Nội Thất trong khu phố, hoặc khi đang ở trong nhà.', 3000);
     openFurnitureShop({
       ctx: where,
       thumb: tex => houseThumb(this, tex),
       onBuild: id => this.builder.start(BUILDING_MAP[id]),
+      standing: tex => MapData.world.props.some(p => p.tex === tex && p.isBuildingSign && p.placed === undefined && !p.gone),
       onPlace: id => this.startPlacing(id, 'inventory'),
       onFloor: () => this.applyFloor?.(),
       onBuyPlace: id => this.startPlacing(id, 'buy'),

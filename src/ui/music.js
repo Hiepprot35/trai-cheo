@@ -1,13 +1,14 @@
 // nhạc nền
+import { readText, writeText } from '../core/storage.js';
 import { G } from '../core/data.js';
-import { SFX } from '../systems/sfx.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { $, UI, say } from './core.js';
 
 /* ---------- nhạc nền game (7 bài cozy theo cảnh / mùa / giờ) ---------- */
 const MUSIC_KEY = 'trai-cheo-music-v1';
 const MUSIC_VOL_KEY = 'trai-cheo-music-vol-v1';
-let musicPrefOn = (() => { try { const v = localStorage.getItem(MUSIC_KEY); return v !== '0' && v !== 'false'; } catch { return true; } })();
-let musicVol = (() => { try { const v = parseFloat(localStorage.getItem(MUSIC_VOL_KEY)); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.55; } catch { return 0.55; } })();
+let musicPrefOn = !['0', 'false'].includes(readText(MUSIC_KEY));
+let musicVol = (() => { const v = parseFloat(readText(MUSIC_VOL_KEY)); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.55; })();
 export let ac = null, tuneTimer = 0, bgmMaster = null, bgmEcho = null;
 let manualTrackIdx = -1; // -1 = tự động theo cảnh/mùa/giờ
 let activeTrackId = 'farm_day';
@@ -201,6 +202,12 @@ function resumeMusicIfNeeded() {
     }).catch(() => {});
   }
 }
+// màn tiêu đề: đổi công tắc trước khi có nút nhạc trong game
+export const musicPref = () => musicPrefOn;
+export function setMusicPref(on) {
+  musicPrefOn = on;
+  writeText(MUSIC_KEY, on ? '1' : '0');
+}
 export function syncMusicBtns() {
   const on = !!ac;
   for (const id of ['music', 'hubMusic']) {
@@ -215,7 +222,7 @@ export function syncMusicBtns() {
 }
 function setMusicVolume(v) {
   musicVol = Math.max(0, Math.min(1, Number(v) || 0));
-  try { localStorage.setItem(MUSIC_VOL_KEY, String(musicVol)); } catch {}
+  writeText(MUSIC_VOL_KEY, String(musicVol));
   if (bgmMaster && ac) bgmMaster.gain.setTargetAtTime(musicVol, ac.currentTime, 0.05);
   syncMusicBtns();
 }
@@ -230,7 +237,7 @@ function nextMusicTrack() {
   const t = getCurrentTrack();
   if (!ac) {
     musicPrefOn = true;
-    try { localStorage.setItem(MUSIC_KEY, '1'); } catch {}
+    writeText(MUSIC_KEY, '1');
     startMusic();
   } else {
     clearTimeout(tuneTimer);
@@ -304,8 +311,8 @@ export function initMusicControls() {
     if (!document.hidden && musicPrefOn && ac) resumeMusicIfNeeded();
   });
   $('music').addEventListener('click', () => {
-    if (ac) { musicPrefOn = false; try { localStorage.setItem(MUSIC_KEY, '0'); } catch {} stopMusic(); return; }
-    musicPrefOn = true; try { localStorage.setItem(MUSIC_KEY, '1'); } catch {} startMusic();
+    if (ac) { musicPrefOn = false; writeText(MUSIC_KEY, '0'); stopMusic(); return; }
+    musicPrefOn = true; writeText(MUSIC_KEY, '1'); startMusic();
   });
   if ($('nextMusic')) $('nextMusic').addEventListener('click', () => { SFX.play('click'); nextMusicTrack(); });
   if ($('hubNextMusic')) $('hubNextMusic').addEventListener('click', () => { SFX.play('click'); nextMusicTrack(); });

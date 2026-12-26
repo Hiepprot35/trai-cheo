@@ -1,4 +1,4 @@
-// node assets/codixel_terrain_rebuild/export.cjs  -> nền 4 mùa, sheet thác và src/maps/terrainData.js cho game
+// node assets/codixel_terrain_rebuild/export.cjs  -> nền 4 mùa, sheet thác và src/maps/farm/terrainData.js cho game
 const fs = require('fs'), path = require('path'), os = require('os');
 const P = require(path.join(os.homedir(), '.claude/skills/codixel/core/pixel.js'));
 const K = require('../codixel_log_houses/parts.cjs');
@@ -37,5 +37,5 @@ const data = {
   trees: trees.map(t => [t.x, t.y, t.idx]),
   coast,
 };
-fs.writeFileSync(path.join(ROOT, 'src/maps/terrainData.js'), '// Sinh bởi assets/codixel_terrain_rebuild/export.cjs, đừng sửa tay.\nexport const TERRAIN = ' + JSON.stringify(data) + ';\n');
+fs.writeFileSync(path.join(ROOT, 'src/maps/farm/terrainData.js'), '// Sinh bởi assets/codixel_terrain_rebuild/export.cjs, đừng sửa tay.\nexport const TERRAIN = ' + JSON.stringify(data) + ';\n');
 console.log('nhà', data.houses.length, '| cây', data.trees.length, '| dốc', data.ramps.length);

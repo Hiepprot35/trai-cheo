@@ -39,7 +39,7 @@ export function createSway(scene, plants, atlasKey) {
       acc %= STEP;
       const view = scene.cameras.main.worldView;
       for (const p of list) {
-        if (!onScreen(view, p.x, p.y, p.w, p.h)) continue;
+        if (!p.im.active || !onScreen(view, p.x, p.y, p.w, p.h)) continue;
         const level = Math.round(wind(p.x + p.y * 0.4, t + p.lag) * p.amp);
         if (level === p.level) continue;
         p.level = level;

@@ -1,7 +1,7 @@
 // bong bóng truyện tranh và hội thoại
 import { G, keys } from '../core/data.js';
-import { Economy, ITEMS } from '../systems/economy.js';
-import { SFX } from '../systems/sfx.js';
+import { Economy, ITEMS } from '../systems/progress/economy.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { $, say } from './core.js';
 import { el } from './notes.js';
 

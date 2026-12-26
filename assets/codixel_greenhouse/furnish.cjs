@@ -207,7 +207,7 @@ function furnish() {
   put('cpi_stool_front', SRC('cpi_stool_front'), 388, 236, { w: 12, d: 8, round: true });
   return { sprites, props, solids, shadows };
 }
-// từng món riêng cho kho đồ trong game (bố cục mặc định nằm ở src/systems/greenhouseItems.js)
+// từng món riêng cho kho đồ trong game (bố cục mặc định nằm ở src/systems/placement/greenhouseItems.js)
 const items = () => ({
   gh_bed: bed(96), gh_bed_small: bed(48), gh_bench: bench(), gh_stand: plantStand([[], [], []]), gh_tank: tank(),
   gh_basket_a: basket('cx_bush_summer_0', 3), gh_basket_b: basket('cx_bush_summer_1', 11),

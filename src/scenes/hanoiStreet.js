@@ -1,9 +1,8 @@
 // cảnh Phố Golden Palace: đặt vật theo bố cục, cây đổi theo mùa, toà cao mờ đi khi che nhân vật.
 // Ánh sáng, thời tiết và quầng đèn dùng chung hệ của game.
-import { G } from '../core/data.js';
-import { HN_LAYOUT, HNW, HNH, HNSTATION, HNRAIL, HNBOUNDS, HNDOORS, hnPins, hnTreeKey, buildHanoiStreet } from '../maps/hnStreet.js';
+import { HN_LAYOUT, HNW, HNH, HNSTATION, HNRAIL, HNBOUNDS, HNDOORS, hnPins, buildHanoiStreet } from '../maps/streets/hnStreet.js';
 import { say, fade } from '../ui/ui.js';
-import { SFX } from '../systems/sfx.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { StreetScene } from './base/StreetScene.js';
 
 export class HanoiStreetScene extends StreetScene {
@@ -29,19 +28,5 @@ export class HanoiStreetScene extends StreetScene {
     const lobby = HNDOORS.find(d => d.id === 'lobby');
     this.placeMe(lobby.x, lobby.y + 6, 'down');
   }
-  decorate() {
-    this.trees = [];
-    for (const o of HN_LAYOUT.objects) {
-      const key = o.tree ? hnTreeKey(G.season, o.tree) : o.key;
-      const im = this.add.image(o.x, o.y, key).setOrigin(0.5, 1).setDepth(o.depth).setFlipX(!!o.flip);
-      const { width: w, height: h } = im;
-      if (o.tree) this.trees.push({ im, kind: o.tree });
-      if (o.key === 'hns_wires') continue;
-      this.addMinimap(key, o.x, o.y);
-      if (h >= 30) this.addCover(im, key, o.x, o.y, w, h, o.depth);
-    }
-  }
-  onSeason(season) {
-    for (const t of this.trees) t.im.setTexture(hnTreeKey(season, t.kind));
-  }
+  decorate() { this.placeObjects(HN_LAYOUT.objects, /^hns_wires$/); }
 }

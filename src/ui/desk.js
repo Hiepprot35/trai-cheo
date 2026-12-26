@@ -1,6 +1,6 @@
 // khung xem ảnh và bàn làm việc
 import { G, keys, dateLabel, SKYK } from '../core/data.js';
-import { Economy } from '../systems/economy.js';
+import { Economy } from '../systems/progress/economy.js';
 import { $, track_, say } from './core.js';
 import { hideComic } from './dialogue.js';
 

@@ -50,33 +50,27 @@ const dir = (folder, keyOf = f => basename(f, extname(f))) => {
   return out;
 };
 
-// Kho đồ họa chung (nhà, cửa hàng, cây, đạo cụ, NPC, vật nuôi, tileset) gộp một bảng HOUSES
+// Kho đồ họa chung gộp một bảng HOUSES; khóa phải duy nhất giữa mọi thư mục.
+// Ảnh của từng map (do export.cjs tương ứng sinh) chỉ tải khi vào map đó, xem content/packs.js.
 const houses = {};
-for (const sub of ['buildings', 'props', 'npcs', 'animals', 'tilesets']) {
-  for (const [k, v] of Object.entries(dir('assets/images/' + sub))) {
-    if (k in houses) throw new Error(`Trùng khóa "${k}" giữa các thư mục assets/images`);
+const HOUSE_DIRS = [
+  ...['buildings', 'props', 'npcs', 'animals', 'tilesets'].map(sub => 'assets/images/' + sub),
+  'assets/codixel_jp_street/export', // jps_*: phố cổ Nhật
+  'assets/codixel_market/wide/export', // mktw_*: chợ làng
+  'assets/codixel_greenhouse/export', // gh_*: trong nhà kính
+  'assets/codixel_hn_street/export', // hns_*: phố Golden Palace
+  'assets/codixel_kyoto/export', // kyo_*: Kyoto
+  'assets/codixel_greece/export', // grk_*: Hy Lạp cổ
+  'assets/codixel_london/export', // ldn_*: phố London
+  'assets/codixel_wilds/export', // wld_*: nền Rừng Thác, Núi Mây
+  'assets/codixel_monsters/game', // mnl_*: 3 tầng phiêu lưu (map_export.cjs)
+  'assets/codixel_monsters/export', // mon_*: sprite quái
+];
+for (const folder of HOUSE_DIRS) {
+  for (const [k, v] of Object.entries(dir(folder))) {
+    if (k in houses) throw new Error(`Trùng khóa "${k}" trong ${folder}`);
     houses[k] = v;
   }
-}
-// phố cổ Nhật: ảnh jps_* do assets/codixel_jp_street/export.cjs sinh, chỉ tải khi vào map đó (xem content/packs.js)
-for (const [k, v] of Object.entries(dir('assets/codixel_jp_street/export'))) {
-  if (k in houses) throw new Error(`Trùng khóa "${k}" giữa assets/images và codixel_jp_street`);
-  houses[k] = v;
-}
-// chợ làng: ảnh mktw_* do assets/codixel_market/wide/export.cjs sinh, chỉ tải khi vào map đó
-for (const [k, v] of Object.entries(dir('assets/codixel_market/wide/export'))) {
-  if (k in houses) throw new Error(`Trùng khóa "${k}" giữa assets/images và codixel_market`);
-  houses[k] = v;
-}
-// trong nhà kính: ảnh gh_* do assets/codixel_greenhouse/export.cjs sinh, chỉ tải khi vào cảnh đó
-for (const [k, v] of Object.entries(dir('assets/codixel_greenhouse/export'))) {
-  if (k in houses) throw new Error(`Trùng khóa "${k}" giữa assets/images và codixel_greenhouse`);
-  houses[k] = v;
-}
-// phố Golden Palace: ảnh hns_* do assets/codixel_hn_street/export.cjs sinh, chỉ tải khi vào map đó
-for (const [k, v] of Object.entries(dir('assets/codixel_hn_street/export'))) {
-  if (k in houses) throw new Error(`Trùng khóa "${k}" giữa assets/images và codixel_hn_street`);
-  houses[k] = v;
 }
 for (const cand of ['assets/images/special/office_player_avt.webp', 'assets/images/special/office_player_avt.png']) {
   if (existsSync(root + cand)) { houses.office_player_avt = toAssetUrl(cand); break; }
@@ -92,7 +86,7 @@ const beach = {
 const bundle = { bundle: true, write: false, format: 'iife', minify: true, target: 'es2020' };
 const out = await build({ ...bundle, entryPoints: [root + 'src/main.js'] });
 
-// Hiệu ứng riêng từng map (src/fx/maps/<tên>.js): mỗi map một file, game chỉ tải khi vào map (systems/mapFx.js).
+// Hiệu ứng riêng từng map (src/fx/maps/<tên>.js): mỗi map một file, game chỉ tải khi vào map (systems/effects/mapFx.js).
 // File này chỉ được dùng src/fx, src/features và thư viện pixelfx: kéo mã game vào là thành bản thứ hai (G, UI... riêng).
 const mapFx = {};
 for (const file of readdirSync(root + 'src/fx/maps').filter(f => f.endsWith('.js'))) {
@@ -129,6 +123,7 @@ const assetValues = {
   NPC_CAST: dir('assets/codixel_villagers/export/npc'),
 };
 const yepCrownUrl = existsSync(root + crownRel) ? toAssetUrl(crownRel) : '';
+const titleBgUrl = toAssetUrl('assets/ui/title_bg.webp');
 const favicon32Url = existsSync(root + 'assets/brand/favicon-32.png') ? toAssetUrl('assets/brand/favicon-32.png') : '';
 const faviconUrl = existsSync(root + 'assets/brand/favicon.png') ? toAssetUrl('assets/brand/favicon.png') : '';
 
@@ -150,6 +145,7 @@ if (SINGLE) {
   const parts = {
     ...Object.fromEntries(Object.entries(assetValues).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)])),
     YEP_CROWN: yepCrownUrl,
+    TITLE_BG: titleBgUrl,
     FAVICON32: favicon32Url,
     FAVICON: faviconUrl,
     DOGDATA: dogData,
@@ -209,6 +205,7 @@ if (SINGLE) {
   if (!scriptBlock.test(html)) throw new Error('Không tìm thấy cụm <script> placeholder trong src/index.template.html');
   html = html.replace(scriptBlock, loaderTags)
     .replace('/*YEP_CROWN*/', () => yepCrownUrl)
+    .replace('/*TITLE_BG*/', () => titleBgUrl)
     .replace('/*FAVICON32*/', () => favicon32Url)
     .replace('/*FAVICON*/', () => faviconUrl);
   writeFileSync(distDir + '/index.html', html);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Kiểm thử luật chuồng trại (src/systems/ranchStore.js): npm run test:ranch
+// Kiểm thử luật chuồng trại (src/systems/farm/ranchStore.js): npm run test:ranch
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -10,10 +10,10 @@ globalThis.localStorage = {
   removeItem: k => { store.delete(k); },
 };
 
-const { Economy } = await import('../src/systems/economy.js');
-const { BuildingStore } = await import('../src/systems/buildings.js');
-const { Garden } = await import('../src/systems/garden.js');
-const { Ranch, MAX_ANIMALS_PER_BUILDING } = await import('../src/systems/ranchStore.js');
+const { Economy } = await import('../src/systems/progress/economy.js');
+const { BuildingStore } = await import('../src/systems/placement/buildings.js');
+const { Garden } = await import('../src/systems/farm/garden.js');
+const { Ranch, MAX_ANIMALS_PER_BUILDING } = await import('../src/systems/farm/ranchStore.js');
 
 // ván mới: nhiều xu, nhiều thóc; coops/barns là số chuồng tự xây thêm
 function fresh({ coops = 0, barns = 0, bought = [] } = {}) {
@@ -161,4 +161,20 @@ test('bản lưu cũ: giữ đủ gà bò đã mua, con dư chờ tới khi có 
   const [, two] = Ranch.buildings('coop');
   assert.equal(two.animalIds.length, 2);
   assert.ok(Ranch.animals().every(a => a.buildingId));
+});
+
+test('phá chuồng: vật nuôi dọn sang chuồng còn chỗ, thóc đã ăn đi theo; thiếu chỗ thì không cho phá', () => {
+  const { coop: [base, built] } = fresh({ coops: 1 });
+  fill('chicken', 4);
+  assert.equal(built.animalIds.length, 1);
+  Ranch.feed(built.buildingId);
+  const res = Ranch.removeBuilding(built.buildingId);
+  assert.equal(res.ok, false);
+  assert.equal(Ranch.building(built.buildingId).animalIds.length, 1);
+  const gone = base.animalIds.pop();
+  delete Ranch.data.animals[gone];
+  assert.equal(Ranch.removeBuilding(built.buildingId).ok, true);
+  assert.equal(base.animalIds.length, 5);
+  assert.equal(base.troughFoodCount, 1);
+  assert.equal(Ranch.data.buildings[built.buildingId], undefined);
 });

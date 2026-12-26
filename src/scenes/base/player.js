@@ -1,6 +1,7 @@
 // người chơi: vẽ và di chuyển (trộn vào BaseScene)
 
 import { hit, G, input, keys } from '../../core/data.js';
+import { Life } from '../../systems/progress/life.js';
 import { CHAR_SCALE } from '../../engine/Actor.js';
 
 export const playerMethods = {
@@ -14,6 +15,10 @@ export const playerMethods = {
     if (p.sitting && typeof heroSit === 'function') {
       const s = heroSit(G.outfit);
       this.meA.set(s, p.x, p.y, ...heroFoot(), false, 10, CHAR_SCALE * heroScale());
+      return;
+    }
+    if (p.swing) { // đang ra đòn: khung thân + vũ khí do features/combat dựng
+      this.meA.set(p.swing.canvas(), p.x, p.y, ...p.swing.foot, false, 12, p.swing.scale);
       return;
     }
     if (p.hoeT > 0 && typeof girlHoe === 'function') {
@@ -31,6 +36,11 @@ export const playerMethods = {
   },
   movePlayer(dt, solids, b) {
     const p = this.me;
+    if (p.swing) { // ra đòn thì đứng lại
+      p.moving = p.running = false;
+      this.doorLock = Math.max(0, this.doorLock - dt);
+      return [0, 0];
+    }
     if (p.hoeT > 0) {
       p.hoeT = Math.max(0, p.hoeT - dt);
       if (!p.hoeT) p.tool = null;
@@ -40,7 +50,7 @@ export const playerMethods = {
       return [0, 0];
     }
     const [ix, iy] = input(); p.moving = !!(ix || iy);
-    p.running = p.moving && keys.has('shift');
+    p.running = p.moving && keys.has('shift') && !Life.starving;
     if (p.moving) {
       if (this._decorUseMouse) this._decorUseMouse = false;
       const sp = p.mounted ? (p.running ? 150 : 96) : p.running ? 90 : 64, nx = p.x + ix * sp * dt, ny = p.y + iy * sp * dt;

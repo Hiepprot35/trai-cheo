@@ -13,7 +13,7 @@ const rows = bake(spec);
 const sheetPng = path.join(ROOT, "assets/images/buildings/log/house_cafe_sheet.png");
 fs.copyFileSync(path.join(ROOT, "assets/codixel_log_houses/house_cafe_sheet.png"), sheetPng);
 pngs.push(sheetPng);
-const fr = rows[0][0], dataFile = path.join(ROOT, "src/maps/logHousesData.js");
+const fr = rows[0][0], dataFile = path.join(ROOT, "src/maps/farm/logHousesData.js");
 const meta = `  house_cafe: ${JSON.stringify({ fw: fr.w, fh: fr.h, bodyW: spec.w, bodyH: spec.h, door: fr.door })},`;
 const data = fs.readFileSync(dataFile, "utf8");
 if (!/^  house_cafe: .*$/m.test(data)) throw new Error("không thấy dòng house_cafe trong logHousesData.js");
@@ -57,7 +57,7 @@ const cut = (name, x0, y0, w, h, fn) => {
   pngs.push(png);
 };
 const D = C.wood;
-// toạ độ cắt trùng toạ độ cảnh bản chơi (preview.png) để src/maps/outdoor.js đặt lại y nguyên
+// toạ độ cắt trùng toạ độ cảnh bản chơi (preview.png) để src/maps/farm/outdoor.js đặt lại y nguyên
 cut("cafe_deck", 0, 0, 372, 114, (b) => {
   for (let y = 0; y < 112; y++) for (let x = 0; x < 372; x++) {
     const row = (y / 8) | 0, v = y % 8, u = (x + 6 + row * 29) % 52;

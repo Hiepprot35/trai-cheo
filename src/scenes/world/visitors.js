@@ -1,9 +1,9 @@
 // WorldScene: khách và cư dân đi dạo. Gộp vào prototype ở ../world.js.
 import { clamp, hit, G, texKey } from '../../core/data.js';
 import { MapData } from '../../maps/cache.js';
-import { OB } from '../../maps/bounds.js';
+import { OB } from '../../maps/farm/bounds.js';
 import { CHAR_SCALE, Actor } from '../../engine/Actor.js';
-import { moveDog } from '../../systems/pathFollow.js';
+import { moveDog } from '../../systems/nav/pathFollow.js';
 
 export const visitorsMethods = {
   createVisitors() {
@@ -106,7 +106,7 @@ export const visitorsMethods = {
         lines: [
           'Dãy nhà ngang nhìn mặt bên này cân đối phết!',
           'Khu này quy hoạch gọn gàng, sạch sẽ thật đấy.',
-          'Lát nữa bác ra vườn hoa ngắm xem nở chưa.',
+          'Lát nữa bác đi dạo một vòng xem ai trồng được gì.',
         ],
       },
       {
@@ -160,7 +160,7 @@ export const visitorsMethods = {
       {
         name: 'Bác Tư', sprite: 'farmer', x: 2082, y: 678, action: 'chat',
         lines: [
-          'Nông trại mới có thêm bù nhìn rơm với giếng nước đá đấy!',
+          'Giếng nước đá bên ga múc tưới cây tiện lắm đấy!',
           '20 ô đất rộng thênh thang, tha hồ trồng hoa bốn mùa nhé.',
           'Nhớ tưới nước... à mà đất này lúc nào cũng ẩm rồi!',
         ],

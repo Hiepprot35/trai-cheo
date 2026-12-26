@@ -1,5 +1,5 @@
 // dữ liệu cho bản đồ nhỏ (phím M), trộn vào BaseScene. Cảnh khai phần riêng ở mapDetail(): { bg, props, pins, w, h }.
-import { mapProps } from '../../maps/logHouses.js';
+import { mapProps } from '../../maps/farm/logHouses.js';
 import { UI } from '../../ui/ui.js';
 
 export const mapInfoMethods = {

@@ -61,6 +61,7 @@ const hero = {
   slots: SLOTS,
   directions: M.DIRS,
   rows: {},
+  grips: M.GRIPS,        // vị trí bàn tay ở các thế đánh, để ghép vũ khí
   anchor: [CELL / 2, 58],   // điểm đặt chân trong ô: giữa hai chân, hàng đáy đế ủng
   scale: 0.85,              // hệ số thu nhỏ khi vẽ trong game, nhân thêm với CHAR_SCALE
 };

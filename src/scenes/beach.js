@@ -2,12 +2,11 @@
 // Người trong map là dân làng của game nên ba nhân vật vẽ sẵn trong bản tách không dùng ở đây.
 // Câu cá nằm ở ../fx/maps/beach.js (ra biển mới tải); cảnh này chỉ cho nó biết đâu là nước và cất cá vào túi.
 import { G, input } from '../core/data.js';
-import { Economy } from '../systems/economy.js';
-import { rollFish } from '../systems/fishData.js';
-import { fishIcon } from '../systems/fishIcons.js';
-import { attachMapFx } from '../systems/mapFx.js';
-import { playFx } from '../systems/pixelfx.js';
-import { SFX } from '../systems/sfx.js';
+import { Economy } from '../systems/progress/economy.js';
+import { rollFish } from '../systems/fishing/fishData.js';
+import { fishIcon } from '../systems/fishing/fishIcons.js';
+import { attachMapFx } from '../systems/effects/mapFx.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { say, setUse, fade } from '../ui/ui.js';
 import { renderBag } from '../ui/bag.js';
 import { StationScene } from './base/StationScene.js';
@@ -142,7 +141,7 @@ export class BeachScene extends StationScene {
       give: fish => { Economy.addItem(fish.id); renderBag(); },
       say,
       sound: name => SFX.play(name),
-      playFx: (name, x, y, opts) => playFx(this, name, x, y, opts),
+      playFx: (name, x, y, opts) => this.fx.play(name, x, y, opts),
     });
     this.events.on('sleep', () => this.fishing()?.cancel());
   }

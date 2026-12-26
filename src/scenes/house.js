@@ -1,15 +1,15 @@
-import { IW, IH, SKYK, G, tickClock, dateLabel, texKey } from '../core/data.js';
+import { Life } from '../systems/progress/life.js';
+import { IW, IH, SKYK, G, tickClock, texKey } from '../core/data.js';
 import { MapData } from '../maps/cache.js';
-import { IB } from '../maps/bounds.js';
-import { Furniture, FURN_MAP, drawFurnitureSprite } from '../systems/furniture.js';
-import { FurniturePlacement } from '../systems/furniturePlacement.js';
-import { moveDog } from '../systems/pathFollow.js';
-import { SFX } from '../systems/sfx.js';
+import { IB } from '../maps/farm/bounds.js';
+import { Furniture, FURN_MAP, drawFurnitureSprite } from '../systems/placement/furniture.js';
+import { FurniturePlacement } from '../systems/placement/furniturePlacement.js';
+import { moveDog } from '../systems/nav/pathFollow.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { Tool } from '../systems/tools.js';
 import { UI, say, flash, setUse, fade, openView, setDecorBar } from '../ui/ui.js';
 import { Actor, DOG_SCALE } from '../engine/Actor.js';
 import { BaseScene, zoomFor } from './base/BaseScene.js';
-import { Ranch } from '../systems/ranchStore.js';
 
 /* ======================= TRONG NHÀ ======================= */
 const VIEW = [
@@ -106,7 +106,7 @@ export class HouseScene extends BaseScene {
             this._removingFurnUids.delete(hitItem.uid);
             Furniture.removePlaced(hitItem.uid);
             this.renderFurniture();
-            this.burst(hitItem.x, hitItem.y - 6, 2);
+            this.fx.love(hitItem.x, hitItem.y - 6, 2);
             if (!Furniture.placedOn(1).length && !Furniture.placedOn(2).length) {
               say(`Đã thu hồi ${def ? def.name : 'nội thất'}! Trong nhà đã trống.`, 2600);
               this.cancelDecor();
@@ -248,12 +248,11 @@ export class HouseScene extends BaseScene {
     else if (kind === 'call') this.callDogs(this.floor === 1 ? this.indoor : []);
   }
   sleep() {
-    if (G.h > 6 && G.h < 18) return say('Trời còn sáng, chưa buồn ngủ. Kéo thanh giờ hoặc đợi tối nhé', 3200);
+    if (G.h >= 6 && G.h < 18) return say('Trời còn sáng, chưa buồn ngủ. Đợi tới 6 giờ tối nhé', 3200);
     this.doorLock = 4;
     fade(() => {
-      G.day++; G.h = 6.5; G.real = false;
-      const produced = Ranch.newDay();
-      say('Ngủ ngon rồi! Sáng ' + dateLabel() + (produced ? ', chuồng trại có sản phẩm chờ thu hoạch!' : ', các bé đang thức dậy…'), 3500);
+      Life.sleep();
+      say(`Ngủ ngon rồi! Sáng ngày ${G.day + 1}, máu đầy. Nhớ ăn sáng nhé.`, 3500);
     }, 700);
   }
   update(_, ms) {

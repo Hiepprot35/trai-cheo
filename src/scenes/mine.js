@@ -1,8 +1,9 @@
 // Hang đào hầm: đứng quay mặt vào ô đất/đá rồi bấm E để đào; tìm thang để xuống tầng sâu hơn. Lưu lại đường đã đào.
+import { readJSON, writeJSON } from '../core/storage.js';
 import { G, tickClock } from '../core/data.js';
-import { Economy } from '../systems/economy.js';
+import { Economy } from '../systems/progress/economy.js';
 import { UI, say, setUse, fade, hud } from '../ui/ui.js';
-import { SFX } from '../systems/sfx.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { BaseScene } from './base/BaseScene.js';
 
 const T = 16, COLS = 20, ROWS = 13, W = COLS * T, H = ROWS * T, KEY = 'trai-cheo-mine-v1';
@@ -44,12 +45,12 @@ export class MineScene extends BaseScene {
   }
   load_() {
     let d = null;
-    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* hỏng thì làm mới */ }
+    try { d = readJSON(KEY); } catch { /* hỏng thì làm mới */ }
     this.depth = d?.depth || 1;
     this.grid = d?.grid?.length === COLS * ROWS ? d.grid : makeFloor(this.depth);
     this.hp = {};
   }
-  save_() { try { localStorage.setItem(KEY, JSON.stringify({ depth: this.depth, grid: this.grid })); } catch { /* bỏ qua */ } }
+  save_() { writeJSON(KEY, { depth: this.depth, grid: this.grid }); }
   arrive() {
     UI.act = k => this.act(k);
     this.syncSceneUI(`Hang đào hầm · tầng ${this.depth}`);
@@ -93,7 +94,7 @@ export class MineScene extends BaseScene {
     delete this.hp[i];
     this.grid[i] = t.v === 6 ? 7 : 0;
     this._solids = null;
-    this.burst(t.x * T + 8, t.y * T + 8, 3);
+    this.fx.love(t.x * T + 8, t.y * T + 8, 3);
     if (t.v === 6) say('Thấy thang rồi! Đứng vào bấm E để xuống.', 2800);
     else if (LOOT[t.v]) { const [name, xu] = LOOT[t.v]; Economy.earn(xu); SFX.play('pet'); say(`Đào được ${name}! (+${xu} Xu)`, 2200); }
     this.save_(); this.paint(); hud();

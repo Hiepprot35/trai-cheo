@@ -1,5 +1,5 @@
 // trợ giúp chung: nhãn, lời nhắc, nút hành động, chuyển cảnh mờ
-import { Economy } from '../systems/economy.js';
+import { Economy } from '../systems/progress/economy.js';
 import { el } from './notes.js';
 
 export const $ = id => document.getElementById(id);

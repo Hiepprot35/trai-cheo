@@ -18,7 +18,7 @@ function draw(dst, src, dx, dy) {
   }
 }
 // ô cỏ 64x40 của terrain.js
-const bits = Buffer.from(fs.readFileSync(path.join(ROOT, 'src/maps/terrain.js'), 'utf8').match(/GRASS_TILE_B64 = '([^']+)'/)[1], 'base64');
+const bits = Buffer.from(fs.readFileSync(path.join(ROOT, 'src/maps/farm/terrain.js'), 'utf8').match(/GRASS_TILE_B64 = '([^']+)'/)[1], 'base64');
 function grass(w, h) {
   const b = new P.Buf(w, h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

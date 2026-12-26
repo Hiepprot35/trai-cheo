@@ -1,12 +1,12 @@
 // Bên trong nhà kính (công trình mua ở xưởng mộc). Khung phòng sinh từ assets/codixel_greenhouse;
 // đồ đạc người chơi tự bày (greenhouse/decor.js), trồng cây ở greenhouse/planting.js.
 import { G, tickClock, hit } from '../core/data.js';
-import { GREENHOUSE as GH } from '../maps/greenhouseData.js';
-import { seedGreenhouse, ghFloor } from '../systems/greenhouse.js';
-import { Garden } from '../systems/garden.js';
-import { GreenhousePlacement } from '../systems/greenhousePlacement.js';
-import { moveDog } from '../systems/pathFollow.js';
-import { SFX } from '../systems/sfx.js';
+import { GREENHOUSE as GH } from '../maps/interiors/greenhouseData.js';
+import { seedGreenhouse, ghFloor } from '../systems/farm/greenhouse.js';
+import { Garden } from '../systems/farm/garden.js';
+import { GreenhousePlacement } from '../systems/placement/greenhousePlacement.js';
+import { moveDog } from '../systems/nav/pathFollow.js';
+import { SFX } from '../systems/audio/sfx.js';
 import { Tool } from '../systems/tools.js';
 import { UI, say, flash, fade, setUse } from '../ui/ui.js';
 import { Actor, DOG_SCALE } from '../engine/Actor.js';
@@ -130,6 +130,7 @@ export class GreenhouseScene extends BaseScene {
     }
     if (this.placer.active && !G.modal) this.placer.update(Math.abs(ix) > .1 || Math.abs(iy) > .1);
     this.updateCrops(dt);
+    this.repeatPlanting();
     setUse(this.usePrompt());
     this.drawMe();
     this.updatePups(dt);

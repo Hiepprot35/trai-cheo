@@ -1,4 +1,4 @@
-// node assets/pixelfx_weather/export.mjs -> sheet PNG thời tiết (cột = khung hình, hàng = biến thể) + src/systems/weatherSheets.js
+// node assets/pixelfx_weather/export.mjs -> sheet PNG thời tiết (cột = khung hình, hàng = biến thể) + src/systems/weather/weatherSheets.js
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -32,7 +32,7 @@ for (const [name, variants] of SHEETS) {
   P.save(sheet, OUT + key + '.png');
   table[key] = { fw, fh, frames, variants, fps: +fps.toFixed(2), ox, oy };
 }
-writeFileSync(root + 'src/systems/weatherSheets.js',
+writeFileSync(root + 'src/systems/weather/weatherSheets.js',
   '// Tự sinh bởi assets/pixelfx_weather/export.mjs — đừng sửa tay. Cột = khung hình, hàng = biến thể.\nexport const WX_SHEETS = {\n'
   + Object.entries(table).map(([k, v]) => `  ${k}: ${JSON.stringify(v).replace(/"(\w+)":/g, '$1: ').replace(/,/g, ', ')},`).join('\n') + '\n};\n');
 console.log(Object.entries(table).map(([k, v]) => `${k} ${v.fw * v.frames}x${v.fh * v.variants}`).join('\n'));

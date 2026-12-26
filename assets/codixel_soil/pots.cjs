@@ -58,7 +58,7 @@ if (require.main !== module) return;
 
 const tmp = process.argv[2], root = path.join(__dirname, '..', '..');
 const sheet = P.load(path.join(tmp, 'Plants.png'));
-const src = fs.readFileSync(path.join(root, 'src/systems/garden.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src/systems/farm/garden/seeds.js'), 'utf8');
 const RECTS = Object.fromEntries([...src.matchAll(/kind: '(\w+)'.*?plantRects: (\[\[.*?\]\])/gs)].map(m => [m[1], JSON.parse(m[2])]));
 const SHEET_SOIL = ['#854738', '#6c3833'].map(rgb);
 const over = (dst, s, x, y) => { for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { const c = s.px[j * s.w + i]; if ((c >>> 24) > 127) dst.pset(x + i, y + j, c); } };

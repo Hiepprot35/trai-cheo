@@ -2,12 +2,12 @@
 // soil_tiles: 16 cột theo mask, hàng 0 khô, hàng 1 ướt, ô 16×16.
 // soil_trees: cột = TREES, hàng = (cỡ 1 sau, cỡ 1 trước, cỡ 2 sau, cỡ 2 trước), ô 56×80. Khung cây của
 // plantCanvas (40×52 hoặc 54×72) nằm giữa theo chiều ngang, đáy khung ở hàng 72; thứ tự TREES và cỡ ô
-// phải khớp với src/systems/garden.js.
+// phải khớp với src/systems/farm/garden/seeds.js.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { P, tile, base, lip } = require('./soil.cjs');
 const root = path.join(__dirname, '..', '..'), sheets = path.join(root, 'assets/images/sheets');
 const TREES = ['apple_tree', 'plum_tree', 'lemon_tree', 'coconut_tree', 'banana_tree'], CW = 56, CH = 80, BOTTOM = 72;
-const src = fs.readFileSync(path.join(root, 'src/systems/garden.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src/systems/farm/garden/seeds.js'), 'utf8');
 const RECTS = Object.fromEntries([...src.matchAll(/kind: '(\w+)'.*?plantRects: (\[\[.*?\]\])/gs)].map(m => [m[1], JSON.parse(m[2])]));
 const plants = P.load(path.join(sheets, 'Plants.png'));
 const SHEET_SOIL = ['854738', '6c3833'].map(h => P.rgb(...[0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16))));

@@ -13,6 +13,12 @@ const WORLD_AREAS = [
   { key: 'Beach', name: 'Bãi biển', desc: 'Đi bộ từ trại theo lối đất phía tây: câu cá, thuyền neo & đảo nhỏ' },
   { key: 'JapanStreet', name: 'Phố cổ Nhật', desc: 'Đường đá, nhà machiya, cổng torii & đèn lồng lúc chiều thu' },
   { key: 'HanoiStreet', name: 'Phố Golden Palace', desc: 'Đại lộ Hà Nội, ba toà tháp (Văn phòng ở sảnh giữa), nhà ống & công trường' },
+  { key: 'Kyoto', name: 'Kyoto', desc: 'Đền cổ, gác vàng, tháp năm tầng, lối torii và cầu đỏ bắc qua sông' },
+  { key: 'Greece', name: 'Hy Lạp cổ', desc: 'Đền Athena trên đồi đá, nhà hát bậc đá, quảng trường và bến thuyền' },
+  { key: 'LondonStreet', name: 'London', desc: 'Big Ben, Tower Bridge, phố gạch đỏ, pub và ga tàu điện ngầm bên sông Thames' },
+  { key: 'WildForest', name: 'Rừng Thác', desc: 'Rừng rậm, thác lớn, hang đá, phế tích rêu và thú rừng' },
+  { key: 'CloudPeak', name: 'Núi Mây', desc: 'Đi bộ từ Rừng Thác: vách đá, cầu treo, miếu núi và cổ thụ trên đỉnh' },
+  { key: 'Graveyard', name: 'Nghĩa địa hoang', desc: '3 tầng phiêu lưu: nghĩa địa, hầm mộ & phế tích đất tro' },
   { key: 'Office', name: 'Văn phòng', desc: 'Trong toà Golden Palace: phòng Chủ tịch, HRM, bàn làm việc & góc YEP' },
   { key: 'Yep', name: 'Tiệc Tết • YEP', desc: 'Lì xì, bốc thăm may mắn, buffet Tết & thi Queen 2026' },
 ];

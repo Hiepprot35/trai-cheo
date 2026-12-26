@@ -1,12 +1,11 @@
 // WorldScene: cảnh động trên bản đồ: nước, khói, cửa, chim. Gộp vào prototype ở ../world.js.
-import { addRiverGlints } from '../../maps/river.js';
-import { texKey, G } from '../../core/data.js';
-import { addWaterfall } from '../../maps/waterfall.js';
-import { RAIL_Y, trainImg } from '../../maps/station.js';
-import { Economy } from '../../systems/economy.js';
-import { playFx } from '../../systems/pixelfx.js';
-import { addShoreWave } from '../../systems/shoreWave.js';
-import { addUnderwater } from '../../systems/underwater.js';
+import { addRiverGlints } from '../../maps/farm/river.js';
+import { W, G, texKey } from '../../core/data.js';
+import { addWaterfall } from '../../maps/farm/waterfall.js';
+import { RAIL_Y, trainImg } from '../../maps/farm/station.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { addShoreWave } from '../../systems/effects/shoreWave.js';
+import { addUnderwater } from '../../systems/effects/underwater.js';
 import { MapData } from '../../maps/cache.js';
 import { Actor } from '../../engine/Actor.js';
 
@@ -19,13 +18,13 @@ export const ambientMethods = {
     // Hiệu ứng gợn nước + nắng lấp lánh chạy liên tục trên mặt 5 cái ao
     if (MapData.world.ponds) {
       MapData.world.ponds.forEach((p, idx) => {
-        playFx(this, 'pond', p.cx, p.cy, { depth: -5000, seed: 30 + idx * 7 });
+        this.fx.pond(p.cx, p.cy, { depth: -5000, seed: 30 + idx * 7 });
       });
     }
     // Đom đóm bay lượn phát sáng ban đêm quanh ao, quảng trường và rừng
     this.fireflyFx = [
       [736, 128], [1160, 700], [2016, 176], [2016, 522], [2020, 1000],
-    ].map(([fx, fy], idx) => playFx(this, 'fireflies', fx, fy, { depth: 9e4, seed: 70 + idx * 11 })).filter(Boolean);
+    ].map(([fx, fy], idx) => this.fx.fireflies(fx, fy, { depth: 9e4, seed: 70 + idx * 11 })).filter(Boolean);
     // Đàn chim pixel nhảy trên bãi cỏ & quảng trường (Craftpix bird_jump_animation.png)
     if (this.textures.exists('cp_bird_jump')) {
       if (!this.anims.exists('cp_bird_hop')) {
@@ -108,5 +107,27 @@ export const ambientMethods = {
     this.createRanch();
     for (const ba of Economy.boughtAnimals) this.spawnLivestock(ba.kind, ba.name, false);
     this.syncCapyParade(false);
+  },
+  updateCrows(dt) {
+    if (this.flyingCrows && this.flyingCrows.length) {
+      const tNow = this.time.now * 0.0022;
+      for (const c of this.flyingCrows) {
+        c.x += c.vx * c.dir * dt;
+        if (c.dir > 0 && c.x > W + 40) { c.x = -40; c.baseY = 90 + Math.random() * 620; }
+        if (c.dir < 0 && c.x < -40) { c.x = W + 40; c.baseY = 90 + Math.random() * 620; }
+        const cy = c.baseY + Math.sin(tNow + c.phase) * 9;
+        c.sp.setPosition(c.x, cy);
+        c.sh.setPosition(c.x, cy + c.alt);
+      }
+    }
+  },
+  updateFireflies() {
+    if (this.fireflyFx && this.fireflyFx.length) {
+      const h = G.h;
+      const fa = h >= 19 || h < 5.5 ? 0.92 : h >= 17 ? (h - 17) / 2 * 0.92 : h < 7.5 ? (7.5 - h) / 2 * 0.92 : 0;
+      for (const fx of this.fireflyFx) {
+        if (fx && fx.image && fx.image.active) fx.image.setAlpha(fa).setVisible(fa > 0.02);
+      }
+    }
   },
 };

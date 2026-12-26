@@ -1,7 +1,8 @@
 // Làm chủ quán ở sân trước quán cà phê: khách tới ngồi, nhận order, lấy cà phê ở cửa sổ quán, bưng ra, thu Xu.
+import { readJSON, writeJSON } from '../../core/storage.js';
 import { G, texKey } from '../../core/data.js';
-import { Economy } from '../../systems/economy.js';
-import { SFX } from '../../systems/sfx.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { say, openMenu } from '../../ui/ui.js';
 import { MapData } from '../../maps/cache.js';
 import { Actor } from '../../engine/Actor.js';
@@ -19,7 +20,7 @@ const KINDS = ['student', 'artist', 'baker', 'musician', 'florist', 'postman', '
 const between = ([a, b]) => a + Math.random() * (b - a);
 const load = () => {
   try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    const d = readJSON(SAVE_KEY);
     if (d) return { sets: Math.min(OPEN_SETS + SET_PRICE.length, Math.max(OPEN_SETS, d.sets | 0)), waiter: !!d.waiter, served: d.served | 0 };
   } catch { /* dữ liệu hỏng thì chơi lại từ đầu */ }
   return { sets: OPEN_SETS, waiter: false, served: 0 };
@@ -107,6 +108,17 @@ export const cafeMethods = {
     this.openCafeSets();
     if (data.waiter) this.hireCafeWaiter();
   },
+  // dọn bàn ghế, khách và nhân viên khi quán bị phá
+  closeCafeYard() {
+    const c = this.cafeShop;
+    if (!c) return;
+    const walker = a => { a.sh.destroy(); a.im.destroy(); };
+    for (const s of c.sets) for (const im of [...s.parts, ...s.cups]) im.destroy();
+    for (const g of c.guests) { walker(g.a); g.sit?.destroy(); g.mark?.destroy(); }
+    if (c.waiter) walker(c.waiter.a);
+    for (const o of [c.bars, c.order, ...c.tray, ...c.pops.map(p => p.im)]) o.destroy();
+    this.cafeShop = null;
+  },
   openCafeSets() {
     const c = this.cafeShop;
     c.sets.forEach((s, i) => {
@@ -122,7 +134,7 @@ export const cafeMethods = {
     c.waiter = { ...home, home, path: [], a: new Actor(this), target: null, step: 'idle', t: 0 };
   },
   saveCafe() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.cafeShop.data)); } catch { /* trình duyệt chặn lưu */ }
+    writeJSON(SAVE_KEY, this.cafeShop.data);
   },
 
   /* ---------- khách ---------- */

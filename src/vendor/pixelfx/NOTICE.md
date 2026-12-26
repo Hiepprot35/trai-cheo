@@ -9,3 +9,5 @@ https://github.com/rehan-remade/hollow-crown, Copyright (c) 2026 rehan-remade, M
 
 **Patch Pixel.** The font in `gallery/fonts` is Patch's own and is not covered by this repository's MIT license. See
 `gallery/fonts/NOTICE.md`.
+
+- `fx/water/waterfall.js`: chép từ `../pixelfx` (dùng cho thác ở Rừng Thác, Núi Mây).

@@ -50,7 +50,7 @@ function exportGame(all) {
     return `  ${spec.name}: ${JSON.stringify({ fw: fr.w, fh: fr.h, bodyW: spec.w, bodyH: spec.h, door: fr.door })},`;
   });
   require('child_process').execFileSync('python3', [path.join(__dirname, '../../scripts/to_webp.py'), ...pngs]);
-  fs.writeFileSync(path.join(__dirname, '../../src/maps/logHousesData.js'), `// Sinh bởi assets/codixel_log_houses/bake.cjs, đừng sửa tay.\nexport const LOG_HOUSES = {\n${data.join('\n')}\n};\n`);
+  fs.writeFileSync(path.join(__dirname, '../../src/maps/farm/logHousesData.js'), `// Sinh bởi assets/codixel_log_houses/bake.cjs, đừng sửa tay.\nexport const LOG_HOUSES = {\n${data.join('\n')}\n};\n`);
 }
 
 module.exports = { bake, framesOf, STATES, COLS, SPECS };

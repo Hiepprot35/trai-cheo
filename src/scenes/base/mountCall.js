@@ -4,7 +4,7 @@
 import { G } from '../../core/data.js';
 import { Actor, CHAR_SCALE } from '../../engine/Actor.js';
 import { say, setUse, setMountBtn, UI } from '../../ui/ui.js';
-import { SFX } from '../../systems/sfx.js';
+import { SFX } from '../../systems/audio/sfx.js';
 
 export const MOUNT_NAME = 'Chẻo Nơ';
 const RUN = 260, FROM = 150, LEAVE = 0.8;

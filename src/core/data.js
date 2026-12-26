@@ -1,4 +1,5 @@
 // hằng số và trạng thái dùng chung giữa các cảnh (bản vẽ map nằm ở ../maps/)
+import { readJSON, readText, writeJSON, writeText } from './storage.js';
 export const MW = 148, MH = 76, W = MW * 16, H = MH * 16, N = 79, IW = 26 * 16, IH = 16 * 16;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const findNearest = (list, x, y, maxd) => {
@@ -17,9 +18,12 @@ export const SKYK = [[0, [26, 33, 80]], [6, [58, 74, 128]], [8, [156, 199, 230]]
 
 // trạng thái dùng chung giữa các cảnh (ngoài sân / trong nhà / quán cà phê / Nhật Bản)
 const OUTFIT_KEY = 'trai-cheo-outfit-v1';
-const loadOutfit = () => { try { return localStorage.getItem(OUTFIT_KEY) || 'noel'; } catch { return 'noel'; } };
-export const saveOutfit = id => { G.outfit = id; try { localStorage.setItem(OUTFIT_KEY, id); } catch { /* bỏ qua */ } };
-export const G = { h: 11.5, day: 0, real: false, pets: 0, t: 0, callUntil: 0, joy: { x: 0, y: 0 }, modal: false, from: null, zoomAdj: 0.45, free: false, panBy: { x: 0, y: 0 }, outfit: loadOutfit(), season: 'spring' };
+const loadOutfit = () => readText(OUTFIT_KEY) || 'noel';
+export const saveOutfit = id => { G.outfit = id; writeText(OUTFIT_KEY, id); };
+// ngày và giờ trong game, lưu cùng sức khoẻ nhân vật (systems/progress/life.js ghi)
+export const LIFE_KEY = 'trai-cheo-life-v1';
+const clockSave = readJSON(LIFE_KEY) || {};
+export const G = { h: Number.isFinite(clockSave.h) ? clockSave.h % 24 : 11.5, day: Number.isInteger(clockSave.day) ? Math.max(0, clockSave.day) : 0, pets: 0, t: 0, callUntil: 0, joy: { x: 0, y: 0 }, modal: false, from: null, zoomAdj: 0.45, free: false, panBy: { x: 0, y: 0 }, outfit: loadOutfit(), season: 'spring' };
 export const keys = new Set();
 export function input() {
   if (G.modal) return [0, 0];
@@ -27,9 +31,27 @@ export function input() {
   let y = (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0) + G.joy.y;
   const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } return [x, y];
 }
+// nghe đồng hồ: (số giờ game vừa trôi, vừa sang ngày mới hay không)
+export const clockHooks = new Set();
+const HOUR_SECONDS = 30;       // 1 ngày game = 12 phút
+// đang mở menu, hộp thoại thì thời gian đứng lại
 export function tickClock(dt) {
-  if (G.real) { const d = new Date(); G.h = d.getHours() + d.getMinutes() / 60; } else G.h = (G.h + dt / 30) % 24;
+  if (G.modal) return;
+  const hours = dt / HOUR_SECONDS;
+  G.h += hours;
+  const newDay = G.h >= 24;
+  if (newDay) { G.h -= 24; G.day++; }
+  for (const fn of clockHooks) fn(hours, newDay);
 }
+// nhảy tới giờ h kế tiếp (đi ngủ)
+export function skipTo(h) {
+  const newDay = G.h > h;
+  if (newDay) G.day++;
+  G.h = h;
+  for (const fn of clockHooks) fn(0, newDay);
+}
+// mốc thời gian tính bằng ngày game, dùng cho cây trồng
+export const gameNow = () => G.day + G.h / 24;
 export const dateLabel = () => { const d = new Date(2026, 11, 24 + G.day); return `${d.getDate()}/${d.getMonth() + 1}`; };
 
 // mỗi lúc một khác: trọng số mẫu đổi dần theo thời gian
@@ -51,7 +73,7 @@ export const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padSta
 // ghi chú không có ngày đứng sau cùng
 export const dueAt = n => n.date ? new Date(`${n.date}T${n.time || '00:00'}`).getTime() : Infinity;
 export const Notes = {
-  list() { try { const a = JSON.parse(localStorage.getItem(NKEY)); return Array.isArray(a) ? a.map(normNote) : null; } catch { return null; } },
+  list() { const a = readJSON(NKEY); try { return Array.isArray(a) ? a.map(normNote) : null; } catch { return null; } },
   load() { return this.list() || [normNote({ id: 1, color: '#fff6dc', text: 'Chào mừng đến trại Chẻo! Viết ghi chú ở đây nhé.', at: Date.now() })]; },
-  save(arr) { try { localStorage.setItem(NKEY, JSON.stringify(arr)); } catch { /* bộ nhớ đầy hoặc bị chặn: bỏ qua */ } },
+  save(arr) { writeJSON(NKEY, arr); },
 };

@@ -1,12 +1,11 @@
 // GreenhouseScene: vẽ đồ đang bày (kèm cây trong ô trồng), đặt, dời và cất. Gộp vào prototype ở ../greenhouse.js.
 import { G, texKey } from '../../core/data.js';
-import { GREENHOUSE as GH } from '../../maps/greenhouseData.js';
-import { Furniture, FURN_MAP, drawFurnitureSprite } from '../../systems/furniture.js';
-import { ghPlaced, ghSpot, cropStage } from '../../systems/greenhouse.js';
-import { footOf } from '../../systems/greenhousePlacement.js';
-import { plantCanvas, dropIcon } from '../../systems/garden.js';
-import { playFx } from '../../systems/pixelfx.js';
-import { buildNavGrid } from '../../systems/path.js';
+import { GREENHOUSE as GH } from '../../maps/interiors/greenhouseData.js';
+import { Furniture, FURN_MAP, drawFurnitureSprite } from '../../systems/placement/furniture.js';
+import { ghPlaced, ghSpot, cropStage } from '../../systems/farm/greenhouse.js';
+import { footOf } from '../../systems/placement/greenhousePlacement.js';
+import { plantCanvas, dropIcon } from '../../systems/farm/garden.js';
+import { buildNavGrid } from '../../systems/nav/path.js';
 import { say, setDecorBar } from '../../ui/ui.js';
 
 export const BOUNDS = { x0: 20, x1: GH.w - 20, y0: 68, y1: GH.h - 2 };
@@ -38,7 +37,7 @@ export const ghDecorMethods = {
         keep(this.add.image(px, py + 3, texKey(this, plantCanvas(crop.kind, st, 'bare'))).setOrigin(0.5, 1).setDepth(depth));
         keep(this.add.image(px - (def.small ? 3 : 4), py - 1, heap).setOrigin(0).setDepth(depth + 0.0005));
         if (!crop.watered) this.drops.push(keep(this.add.image(px, py - 12, texKey(this, dropIcon())).setOrigin(0.5, 1).setDepth(8e4)).setData('y', py - 12));
-        if (st === 2) { const fx = playFx(this, 'sparkle', px, py - 5, { depth: spot.depth + 0.3, seed: it.uid * 31 + i }); if (fx) keep(fx); }
+        if (st === 2) { const fx = this.fx.sparkle(px, py - 5, { depth: spot.depth + 0.3, seed: it.uid * 31 + i }); if (fx) keep(fx); }
       });
     }
     this.solids = [...GH.solids, ...solids];

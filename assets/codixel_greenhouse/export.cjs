@@ -1,4 +1,4 @@
-// node export.cjs -> export/gh_*.png (build nạp vào HOUSES) và src/maps/greenhouseData.js (khung phòng cho cảnh Greenhouse)
+// node export.cjs -> export/gh_*.png (build nạp vào HOUSES) và src/maps/interiors/greenhouseData.js (khung phòng cho cảnh Greenhouse)
 const fs = require('fs'), path = require('path'), os = require('os');
 const P = require(path.join(os.homedir(), '.claude/skills/codixel/core/pixel.js'));
 const { W, H, build, FLOOR_IDS } = require('./room.cjs');
@@ -13,7 +13,7 @@ for (const id of FLOOR_IDS) if (id !== 'flag') P.save(build({ floor: id }).bg, p
 const sprites = items();
 for (const n in sprites) P.save(sprites[n], path.join(out, n + '.png'));
 const list = a => '[\n' + a.map(v => '    ' + JSON.stringify(v)).join(',\n') + ',\n  ]';
-fs.writeFileSync(path.join(__dirname, '..', '..', 'src', 'maps', 'greenhouseData.js'), `// Sinh bởi assets/codixel_greenhouse/export.cjs — không sửa tay.
+fs.writeFileSync(path.join(__dirname, '..', '..', 'src', 'maps', 'interiors', 'greenhouseData.js'), `// Sinh bởi assets/codixel_greenhouse/export.cjs — không sửa tay.
 export const GREENHOUSE = {
   w: ${W}, h: ${H}, bg: 'gh_room', door: { x0: 192, x1: 224 },
   solids: ${list(room.solids)},

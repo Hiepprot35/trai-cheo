@@ -2,12 +2,17 @@
 // thì tên ảnh phải khớp một tiền tố trong NOT_IN_WORLD (worldImages.js); map khác nhận ảnh qua tiền tố
 // đó hoặc props[].tex.
 import { MapData } from '../maps/cache.js';
-import { setCafeBg } from '../maps/cafe.js';
-import { setShopBg } from '../maps/shops.js';
-import { jpImages, jpSheets } from '../maps/jpStreet.js';
-import { hnImages } from '../maps/hnStreet.js';
-import { GH_ITEMS, GH_FLOORS } from '../systems/greenhouseItems.js';
-import { marketImages, marketSheets } from '../maps/market.js';
+import { setCafeBg } from '../maps/interiors/cafe.js';
+import { setShopBg } from '../maps/interiors/shops.js';
+import { jpImages, jpSheets } from '../maps/streets/jpStreet.js';
+import { hnImages } from '../maps/streets/hnStreet.js';
+import { kyoImages, kyoSheets } from '../maps/streets/kyoto.js';
+import { grkImages } from '../maps/streets/greece.js';
+import { londonImages } from '../maps/streets/londonStreet.js';
+import { FOREST, PEAK } from '../maps/streets/wilds.js';
+import { adventureImages, adventureSheets } from '../maps/streets/adventure.js';
+import { GH_ITEMS, GH_FLOORS } from '../systems/placement/greenhouseItems.js';
+import { marketImages, marketSheets } from '../maps/streets/market.js';
 import { inWorld, SHOP_IMAGES } from './worldImages.js';
 import { houseKeysWhere, imageEntries } from './houseImages.js';
 
@@ -50,6 +55,14 @@ export const PACKS = {
   Market: { title: 'Chợ làng', images: marketImages, sheets: marketSheets },
   JapanStreet: { title: 'Phố cổ Nhật Bản', images: jpImages, sheets: jpSheets },
   HanoiStreet: { title: 'Phố Golden Palace', images: hnImages },
+  Kyoto: { title: 'Kyoto', images: kyoImages, sheets: kyoSheets },
+  Greece: { title: 'Hy Lạp cổ', images: grkImages },
+  LondonStreet: { title: 'London', images: londonImages },
+  Graveyard: { title: 'Nghĩa địa hoang', images: adventureImages, sheets: adventureSheets },
+  Crypt: { title: 'Hầm mộ', images: adventureImages, sheets: adventureSheets },
+  AshRuins: { title: 'Phế tích đất tro', images: adventureImages, sheets: adventureSheets },
+  WildForest: { title: FOREST.name, images: FOREST.images },
+  CloudPeak: { title: PEAK.name, images: PEAK.images },
   Greenhouse: { title: 'Nhà kính', images: () => propImages({ props: [...GH_ITEMS, ...GH_FLOORS, { tex: 'gh_heap_s' }, { tex: 'gh_heap_m' }] }) },
   Office: { title: 'Văn phòng', images: () => propImages(MapData.office) },
   Yep: { title: 'Tiệc Tết YEP', images: () => propImages(MapData.yep) },

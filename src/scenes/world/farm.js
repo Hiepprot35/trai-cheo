@@ -1,12 +1,12 @@
 // WorldScene: cuốc đất, gieo, tưới, thu hoạch. Gộp vào prototype ở ../world.js.
-import { G, texKey } from '../../core/data.js';
-import { SEEDS, Garden, plantCanvas, harvestIconCanvas, soilTile, treeSoil, dropIcon } from '../../systems/garden.js';
-import { Economy, ITEMS } from '../../systems/economy.js';
-import { OutdoorDecor, OUTDOOR_MAP } from '../../systems/outdoorDecor.js';
-import { Quests } from '../../systems/quest.js';
-import { say, openSeedMenu } from '../../ui/ui.js';
-import { SFX } from '../../systems/sfx.js';
-import { playFx } from '../../systems/pixelfx.js';
+import { leftText } from '../../systems/farm/garden.js';
+import { G, keys, texKey } from '../../core/data.js';
+import { SEEDS, Garden, plantCanvas, harvestIconCanvas, soilTile, treeSoil, dropIcon } from '../../systems/farm/garden.js';
+import { Economy, ITEMS } from '../../systems/progress/economy.js';
+import { OutdoorDecor, OUTDOOR_MAP } from '../../systems/placement/outdoorDecor.js';
+import { Quests } from '../../systems/progress/quest.js';
+import { say } from '../../ui/ui.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { MapData } from '../../maps/cache.js';
 import { Tool } from '../../systems/tools.js';
 
@@ -61,12 +61,11 @@ export const farmMethods = {
       if (!MapData.world.canTill(tx, ty) || this.nearest(30) || this.hasOutdoorAtTile(tx, ty)) return null;
       return { tx, ty, state: 'hoe', label: 'Cuốc đất (E)' };
     }
-    if (stage < 0) return { tx, ty, state: 'seed', label: 'Gieo hạt (E) • Chuột phải vun lại' };
+    if (stage < 0) return { tx, ty, state: 'seed', label: Tool.kind === 'seed' ? `Gieo ${ITEMS[Tool.current].name.toLowerCase()} (E, giữ để gieo liền)` : 'Chọn hạt trên thanh đồ để gieo • Chuột phải vun lại' };
     if (!Garden.get(tx, ty).watered) return { tx, ty, state: 'water', label: `Tưới nước (E) [${Garden.waterLeft()}/${Garden.data.maxWater}]` };
     if (stage === 2) return { tx, ty, state: 'harvest', label: 'Thu hoạch (E)' };
-    return { tx, ty, state: 'grow', label: `Đang lớn (${Garden.leftAt(tx, ty)}s)` };
+    return { tx, ty, state: 'grow', label: `Đang lớn (còn ${leftText(Garden.leftAt(tx, ty))})` };
   },
-  playHoeAnim(x, y) { this.playWaterSplash(x, y); },
   nearPond() { return MapData.world.waterNear(this.me.x, this.me.y, 22); },
   farmAct(ft) {
     const { tx, ty } = ft, cx = tx * 16 + 8, cy = ty * 16 + 12;
@@ -75,40 +74,28 @@ export const farmMethods = {
       return;
     }
     if (ft.state === 'seed') {
-      const owned = SEEDS.filter(sd => Economy.count('seed_' + sd.kind) > 0).map(sd => ({ ...sd, name: `${sd.name} (còn ${Economy.count('seed_' + sd.kind)})` }));
-      owned.push({ kind: '__untill__', name: 'Vun đất lại (trả về cỏ)', desc: 'Lấp ô đất trống này về nền cỏ bình thường', idx: 12 });
-      return openSeedMenu(owned, sd => {
-        if (sd.kind === '__untill__') {
-          if (Garden.untill(tx, ty)) {
-            SFX.play('plant');
-            this.playHoeAnim(cx, cy);
-            this.refreshFarm();
-            say('Đã vun đất lại về nền cỏ!', 2000);
-          }
-          return;
-        }
-        if (!Economy.useItem('seed_' + sd.kind)) return;
-        Garden.plant(tx, ty, sd.kind); SFX.play('plant'); this.refreshFarm();
-        say(`Đã gieo hạt. Đổi sang ${Tool.name('can')} rồi bấm E để tưới nhé!`, 2600);
-      }, owned.length === 1 ? 'Hết hạt giống — chọn để vun lại' : 'Chọn hạt giống hoặc vun đất');
+      const id = Tool.current, name = ITEMS[id]?.name;
+      if (Tool.kind !== 'seed' || !Economy.useItem(id)) return;
+      Garden.plant(tx, ty, id.slice(5)); SFX.play('plant'); this.refreshFarm();
+      return say(Economy.count(id) ? `Đã gieo. Còn ${Economy.count(id)} ${name.toLowerCase()}.` : `Hết ${name.toLowerCase()} rồi!`, 1600);
     }
     if (ft.state === 'water') {
       const res = Garden.waterAt(tx, ty);
       if (!res.ok && res.reason === 'empty') return say('Bình tưới hết nước! Ra giếng hoặc đứng cạnh ao, giữ Bình tưới rồi bấm E để múc nước.', 3000);
-      if (res.ok) { SFX.play('plant'); this.playWaterSplash(cx, cy); this.refreshFarm(); return say(`Đã tưới nước! Bình còn ${res.water}/${Garden.data.maxWater}.`, 2200); }
+      if (res.ok) { SFX.play('plant'); this.fx.splash(cx, cy); this.refreshFarm(); return say(`Đã tưới nước! Bình còn ${res.water}/${Garden.data.maxWater}.`, 2200); }
     }
     if (ft.state === 'harvest') {
       const plot = Garden.get(tx, ty);
       const cropKey = plot ? texKey(this, harvestIconCanvas(plot.kind)) : null;
       const kind = Garden.harvestAt(tx, ty); SFX.play('harvest');
-      playFx(this, 'harvest', cx, cy - 8);
+      this.fx.harvest(cx, cy - 8);
       if (cropKey && this.textures.exists(cropKey)) {
         this.playHarvestPickup(cx, cy - 4, cropKey);
       }
       this.refreshFarm();
       return harvestReward(kind);
     }
-    say(`Cây đã tưới nước, còn ${Garden.leftAt(tx, ty)} giây nữa là thu hoạch!`);
+    say(`Cây đã tưới nước, còn ${leftText(Garden.leftAt(tx, ty))} nữa là thu hoạch!`);
   },
   // Hiệu ứng quả/cây nảy rơi ra đất, bay về người chơi rồi giơ lên đầu cầm 1 nhịp
   playHarvestPickup(x, y, key) {
@@ -175,6 +162,7 @@ export const farmMethods = {
     const seen = new Set(), entries = Garden.entries();
     // cây ăn quả đã lớn có vạt đất riêng ở gốc: không vẽ ô cuốc vuông, ô bên cạnh cũng không nối vào nó
     const trees = new Set(entries.filter(({ tx, ty, t }) => Garden.stageAt(tx, ty) >= 1 && SEEDS.find(s => s.kind === t.kind)?.isTree).map(e => e.tx + ',' + e.ty));
+    let soilDirty = false;
     const bed = (x, y) => Garden.isTilled(x, y) && !trees.has(x + ',' + y);
     for (const { tx, ty, t } of entries) {
       const key = tx + ',' + ty; seen.add(key);
@@ -187,13 +175,13 @@ export const farmMethods = {
       const mask = (bed(tx, ty - 1) ? 1 : 0) | (bed(tx + 1, ty) ? 2 : 0) | (bed(tx, ty + 1) ? 4 : 0) | (bed(tx - 1, ty) ? 8 : 0);
       const sk = tree ? t.kind + st : mask + (t.watered ? 'w' : 'd');
       if (a.sk !== sk) {
-        a.sk = sk;
-        a.soil.setTexture(texKey(this, tree ? treeSoil(t.kind, st) : soilTile(mask, !!t.watered)));
-        if (tree) a.soil.setOrigin(.5, 1).setPosition(tx * 16 + 8, ty * 16 + 23);
-        else a.soil.setOrigin(0).setPosition(tx * 16, ty * 16);
+        a.sk = sk; soilDirty = true;
+        // vạt đất của cây là ảnh riêng; ô cuốc vuông thì gộp chung ở cuối
+        a.bed = tree ? null : { img: soilTile(mask, !!t.watered), x: tx * 16, y: ty * 16 };
+        a.soil.setVisible(tree);
+        // vạt đất của cây tràn sang hàng dưới vài px nên nằm trên ô cuốc
+        if (tree) a.soil.setTexture(texKey(this, treeSoil(t.kind, st))).setOrigin(.5, 1).setPosition(tx * 16 + 8, ty * 16 + 23).setDepth(ty * 16 - 2e3 + 16.5);
       }
-      // vạt đất của cây tràn sang hàng dưới vài px nên nằm trên ô cuốc của hàng đó
-      a.soil.setDepth(ty * 16 - 2e3 + (tree ? 16.5 : tx * .001));
       if (st < 0) {
         a.plant.setVisible(false); a.drop.setVisible(false);
         if (a.sparkle) { a.sparkle.stop(); a.sparkle = null; }
@@ -203,7 +191,7 @@ export const farmMethods = {
       if (a.pk !== pk) { a.pk = pk; a.plant.setTexture(texKey(this, plantCanvas(t.kind, st, t.watered ? 'wet' : 'farm'))); }
       a.plant.setVisible(true).setDepth(ty * 16 + 15);
       if (st === 2 && !a.sparkle) {
-        a.sparkle = playFx(this, 'sparkle', tx * 16 + 8, ty * 16 + 8, { depth: ty * 16 + 22, seed: (tx * 31 + ty * 17) | 0 });
+        a.sparkle = this.fx.sparkle(tx * 16 + 8, ty * 16 + 8, { depth: ty * 16 + 22, seed: (tx * 31 + ty * 17) | 0 });
       } else if (st !== 2 && a.sparkle) {
         a.sparkle.stop(); a.sparkle = null;
       }
@@ -214,6 +202,42 @@ export const farmMethods = {
       if (a.sparkle) { a.sparkle.stop(); a.sparkle = null; }
       a.soil.destroy(); a.plant.destroy(); a.drop.destroy();
       this.farmA.delete(key);
+      soilDirty = true;
+    }
+    if (!soilDirty) return;
+    this.soilImg?.destroy();
+    this.soilImg = this.bakeTiles('farm_soil', [...this.farmA.values()].flatMap(a => a.bed || []), -2e3);
+  },
+  // giữ E rồi đi: cuốc, gieo, tưới liền từng ô trước mặt
+  repeatFarm(ft) {
+    if (G.modal || !keys.has('e') || this.me.mounted || this.me.hoeT > 0 || this._pendingTill) return;
+    if (!ft || !['hoe', 'seed', 'water'].includes(ft.state) || FARM_TOOL[ft.state] !== Tool.kind) return;
+    if (ft.state === 'water' && !Garden.waterLeft()) return;
+    if (this.resolveInteract(this.near(), ft)?.kind === 'farm') this.farmAct(ft);
+  },
+  initFarm() {
+    this.farmA = new Map();
+    this.soilImg = null;
+    this.farmCursor = this.add.rectangle(0, 0, 16, 16, 0xffffff, .16).setStrokeStyle(1, 0xfff6dc, .95).setOrigin(0).setDepth(9e4).setVisible(false);
+    this.gardenerNpc = this.visitors.find(v => v.sprite === 'farmer') || null;
+    this.gardenerHome = { x: 2072, y: 1084 };
+    this.refreshFarm();
+    this.gardenerTask = null;
+    this.gardenerWait = 0;
+    this.gardenerToastAt = 0;
+  },
+  updatePendingTill(dt) {
+    if (this._pendingTill) {
+      this._pendingTill.t -= dt;
+      if (this._pendingTill.t <= 0) {
+        const pt = this._pendingTill;
+        this._pendingTill = null;
+        Garden.till(pt.tx, pt.ty);
+        SFX.play('plant');
+        this.fx.splash(pt.tx * 16 + 8, pt.ty * 16 + 12);
+        this.refreshFarm();
+        say('Đã cuốc đất xong! Chọn một gói hạt trên thanh đồ rồi bấm E để gieo nhé.', 2600);
+      }
     }
   },
 };

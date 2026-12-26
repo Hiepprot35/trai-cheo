@@ -1,14 +1,12 @@
 // cảnh Phố cổ Nhật: đặt vật theo bố cục, chạy hoạt ảnh (noren, đèn lồng, ống tre, khói, thác).
 // Nước, ánh sáng, thời tiết và quầng đèn dùng chung hệ của game.
-// Gió trên tre, phong, lúa và bụi chui được nằm ở ../fx/maps/japanStreet.js, vào map mới tải.
+// Gió trên tre, phong và bụi chui được tự gắn theo tên ảnh (things/behaviors.js); lúa, hồ, đom đóm ở ../fx/maps/japanStreet.js.
 import { G } from '../core/data.js';
-import { JP_LAYOUT, JPW, JPH, JPSTATION, JPRAIL, JPBOUNDS, JPSHOPS, JP_REUSED_BUSHES, jpPins, buildJapanStreet } from '../maps/jpStreet.js';
-import { addRiverGlints } from '../maps/river.js';
-import { SHOP_CATALOGS } from '../systems/economy.js';
-import { addUnderwater } from '../systems/underwater.js';
-import { LEAVES, makeBush, stepBush } from '../systems/bushes.js';
-import { attachMapFx } from '../systems/mapFx.js';
-import { playFx } from '../systems/pixelfx.js';
+import { JP_LAYOUT, JPW, JPH, JPSTATION, JPRAIL, JPBOUNDS, JPSHOPS, JP_REUSED_BUSHES, jpPins, buildJapanStreet } from '../maps/streets/jpStreet.js';
+import { addRiverGlints } from '../maps/farm/river.js';
+import { SHOP_CATALOGS } from '../systems/progress/economy.js';
+import { addUnderwater } from '../systems/effects/underwater.js';
+import { attachMapFx } from '../systems/effects/mapFx.js';
 import { StreetScene } from './base/StreetScene.js';
 
 const TAU = Math.PI * 2;
@@ -48,32 +46,28 @@ export class JapanStreetScene extends StreetScene {
   }
   decorate() {
     this.loops = [];
-    this.plants = [];          // tre và phong: đung đưa theo gió
-    this.shrubs = [];          // bụi và trà: chui qua được
     for (const o of [...objects].sort((a, b) => a.depth - b.depth)) {
       const info = images[o.key];
       const isShrub = /^jps_shrub_/.test(o.key);
       const texKey = isShrub ? JP_REUSED_BUSHES[info.w > 20 ? 1 : 0] : o.key;
-      const im = this.add.image(o.x, o.y, texKey, o.play ? o.play[0][0] : undefined).setOrigin(0.5, 1).setDepth(o.depth);
-      if (isShrub) {
-        const src = this.textures.get(texKey).getSourceImage();
-        im.setScale(Math.min(1, info.w / src.width));
-      }
-      if (isShrub || o.key === 'jps_tea') this.shrubs.push({ im, x: o.x, y: o.y, tea: !isShrub });
-      else if (/^jps_(bamboo|momiji)_/.test(o.key)) this.plants.push({ im, key: texKey, x: o.x, y: o.y, w: info.w, h: info.h, depth: o.depth });
       if (o.play) {
+        const im = this.add.image(o.x, o.y, texKey, o.play[0][0]).setOrigin(0.5, 1).setDepth(o.depth);
         const total = o.play.reduce((sum, [, ms]) => sum + ms, 0);
         // ống tre phải khớp tiếng "cốc", nên chạy đúng chu kỳ của hiệu ứng
         const period = o.key === 'jps_shishi_sheet' ? fx.kon.period * 1000 : total;
         this.loops.push({ im, play: o.play, total, period });
-      } else if (!isShrub) {
-        this.addMinimap(texKey, o.x, o.y);
-        if (info.h >= 30) this.addCover(im, texKey, o.x, o.y, info.w, info.h, o.depth);
+        continue;
       }
+      // bụi thấp nên không che người, không lên bản đồ nhỏ
+      const scale = isShrub ? Math.min(1, info.w / this.imageOf(texKey).width) : 1;
+      this.place(texKey, o.x, o.y, { name: o.key, depth: o.depth, w: info.w, h: info.h, scale, minimap: !isShrub, coverFrom: isShrub ? Infinity : 30 });
     }
 
     // noren và đèn lồng treo trên nhà thì mờ cùng nhà
-    for (const o of this.tall) o.hung = this.loops.map(a => a.im).filter(im => im.depth > o.depth && im.depth < o.depth + 0.5 && Math.abs(im.x - o.x) <= o.w / 2 + 4);
+    for (const t of this.layer.list) {
+      const o = t.occlude;
+      if (o) t.hung = this.loops.map(a => a.im).filter(im => im.depth > o.depth && im.depth < o.depth + 0.5 && Math.abs(im.x - t.x) <= o.hw + 4);
+    }
 
     const [smoke, steam] = fx.smoke;
     this.puffs = [[smoke, depthOf('jps_house_soba'), 0], [steam, depthOf('jps_bench'), 1.5]].map(([s, depth, offset]) => {
@@ -89,14 +83,11 @@ export class JapanStreetScene extends StreetScene {
   }
   addMapFx() {
     attachMapFx(this, 'japanStreet', {
-      plants: this.plants,
-      shrubs: this.shrubs,
       ground: this.textures.get('jps_ground').getSourceImage(),
       background: this.built.bg,
       walkers: () => [this.me, ...this.npcs],
       season: () => G.season,
-      playFx: (name, x, y, opts) => playFx(this, name, x, y, opts),
-      bush: { leaves: LEAVES, make: makeBush, step: (b, walkers, dt) => stepBush(this, b, walkers, dt) },
+      playFx: (name, x, y, opts) => this.fx.play(name, x, y, opts),
     });
   }
   animate() { this.animateStreet(); }

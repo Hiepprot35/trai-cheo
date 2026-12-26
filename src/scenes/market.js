@@ -1,9 +1,9 @@
 // cảnh Chợ làng: đặt quầy, hàng hoá, cây, nhà; chạy hoạt ảnh mái bạt, dây cờ, khói, nước đài phun
 import { G, input } from '../core/data.js';
-import { MARKET_ROAD } from '../maps/bounds.js';
-import { MARKET_LAYOUT, MKW, MKH, MKSTATION, MKRAIL, MKBOUNDS, buildMarket, paintMarket, gameKey, mkPins } from '../maps/market.js';
-import { addLogHouse } from '../maps/logHouses.js';
-import { addUnderwater } from '../systems/underwater.js';
+import { MARKET_ROAD } from '../maps/farm/bounds.js';
+import { MARKET_LAYOUT, MKW, MKH, MKSTATION, MKRAIL, MKBOUNDS, buildMarket, paintMarket, gameKey, mkPins } from '../maps/streets/market.js';
+import { addLogHouse } from '../maps/farm/logHouses.js';
+import { addUnderwater } from '../systems/effects/underwater.js';
 import { say, fade } from '../ui/ui.js';
 import { StreetScene } from './base/StreetScene.js';
 
@@ -38,7 +38,7 @@ export class MarketScene extends StreetScene {
     addUnderwater(this, this.built.bg, { w: MKW, h: MKH, regions: WATER_REGIONS, keyPrefix: 'mk_underwater' });
   }
   decorate() {
-    this.plants = [];
+    this.seasonal = [];        // cây, bụi, hoa đổi ảnh theo mùa
     this.loops = [];
     for (const o of objects) {
       const info = images[o.key];
@@ -54,11 +54,8 @@ export class MarketScene extends StreetScene {
         }
       }
       const key = gameKey(p.name, G.season);
-      const im = this.add.image(p.x, p.y, key).setOrigin(0.5, 1).setDepth(p.depth);
-      const src = this.imageOf(key);
-      this.addMinimap(key, p.x, p.y);
-      const cover = src.height >= 40 ? this.addCover(im, key, p.x, p.y, src.width, src.height, p.depth) : null;
-      if (key !== p.name) this.plants.push({ im, name: p.name, cover });
+      const im = this.place(key, p.x, p.y, { name: p.name, depth: p.depth, coverFrom: 40 });
+      if (key !== p.name) this.seasonal.push({ im, name: p.name });
     }
     this.animate();
   }
@@ -66,9 +63,8 @@ export class MarketScene extends StreetScene {
   onSeason(season) {
     paintMarket(this.built.bg, season, key => this.imageOf(key));
     this.textures.get(this.built.bg.__k).refresh();
-    for (const p of this.plants) {
+    for (const p of this.seasonal) {
       p.im.setTexture(gameKey(p.name, season));
-      if (p.cover) p.cover.key = p.im.texture.key;
     }
   }
   animate() {

@@ -1,9 +1,8 @@
 // menu quán, hạt giống và các cửa hàng
 import { G, keys } from '../core/data.js';
-import { harvestIconCanvas, growFor } from '../systems/garden.js';
-import { Economy, ITEMS, OUTFIT_PRICES, DOG_PRICE, DOG_TYPES, LIVESTOCK_TYPES } from '../systems/economy.js';
-import { Quests } from '../systems/quest.js';
-import { Ranch, typeOfKind } from '../systems/ranchStore.js';
+import { Economy, ITEMS, OUTFIT_PRICES, DOG_PRICE, DOG_TYPES, LIVESTOCK_TYPES } from '../systems/progress/economy.js';
+import { Quests } from '../systems/progress/quest.js';
+import { Ranch, typeOfKind } from '../systems/farm/ranchStore.js';
 import { $, syncCoinsUI, say } from './core.js';
 import { hideComic } from './dialogue.js';
 import { el } from './notes.js';
@@ -14,7 +13,6 @@ const setMenuMode = mode => {
   if (box) box.classList.toggle('wide', !!mode);
   if (list) {
     list.classList.toggle('shopGrid', mode === true || mode === 'shop');
-    list.classList.toggle('seedGrid', mode === 'seed');
   }
 };
 
@@ -33,51 +31,6 @@ const dogPreviewCanvas = t => {
   ctx.drawImage(s.c, Math.round((48 - dw) / 2), 42 - dh, dw, dh);
   return cvs;
 };
-
-/* ---------- menu chọn hạt giống dạng 2 cột ô vuông ---------- */
-const fmtGrowSec = ms => {
-  const s = Math.round(ms / 1000);
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60), r = s % 60;
-  return r ? `${m}p${r}s` : `${m}p`;
-};
-export function openSeedMenu(seeds, onPick, title = 'Chọn hạt giống') {
-  G.modal = true; hideComic(); keys.clear(); G.joy = { x: 0, y: 0 }; menuOpen = true;
-  setMenuMode('seed');
-  $('menuTitle').textContent = title;
-  if ($('menuCoins')) $('menuCoins').style.display = 'none';
-  const list = $('menuList'); list.textContent = '';
-  for (const s of seeds) {
-    const card = el('div', 'seedCard');
-    const sq = el('div', 'seedSq');
-    const cvs = document.createElement('canvas');
-    cvs.width = 24; cvs.height = 24;
-    const ctx = cvs.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    const ic = harvestIconCanvas(s.kind);
-    ctx.drawImage(ic, 0, 0, ic.width, ic.height, 2, 2, 20, 20);
-    sq.append(cvs);
-
-    const info = el('div', 'seedInfo');
-    const meta = el('div', 'seedMeta');
-    const untill = s.kind === '__untill__';
-    // nhãn theo đúng thứ nhận được khi thu hoạch: lúa ra thóc, cây khác ra nông sản bán được
-    if (!untill) {
-      meta.append(
-        el('span', 'seedPrice', s.grain ? `+${s.grain} Thóc` : `Bán +${ITEMS['crop_' + s.kind].sell} Xu`),
-        el('span', 'seedTime', `Chín ${fmtGrowSec(growFor(s.kind)[1])}`)
-      );
-    }
-    const btn = el('button', 'btn', untill ? 'Vun' : 'Trồng');
-    btn.type = 'button';
-    btn.onclick = e => { e.stopPropagation(); closeMenu(); onPick(s); };
-    card.onclick = () => { closeMenu(); onPick(s); };
-    info.append(el('b', '', s.name), el('div', 'sd', s.desc), meta, btn);
-    card.append(sq, info);
-    list.appendChild(card);
-  }
-  $('menu').classList.add('on');
-}
 
 /* ---------- menu chung & cửa hàng mua/bán ---------- */
 let menuOpen = false;

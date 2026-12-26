@@ -12,7 +12,7 @@ const M = require('../codixel_terrain_rebuild/layout.cjs');
 
 module.exports = (P, K) => {
   const T = 16;
-  const sheet = P.load(path.join(__dirname, '../images/buildings/home/output_tileset.png'));
+  const sheet = P.load(path.join(__dirname, '../source/tilesets/output_tileset.png'));
   // tileset xuất ở ô 20px (phóng 1.25 lần); lấy lại lưới 16px
   const tile = (x0, y0) => Array.from({ length: T * T }, (_, i) => {
     const v = sheet.px[(y0 + Math.floor(((i / T) | 0) * 1.25 + .5)) * sheet.w + x0 + Math.floor((i % T) * 1.25 + .5)];
@@ -163,12 +163,11 @@ module.exports = (P, K) => {
       const [lv, hol] = lvG(x, y);
       let c;
       if (road(x, y)) {
-        // lối lát đá: từng phiến 9x7 so le, khe tối ngả tím
-        const row = Math.floor(y / 7), sx = x + (row & 1) * 4 + (hash(row, 3) % 3), col = Math.floor(sx / 9), h = hash(col, row);
-        const ex = ((sx % 9) + 9) % 9, ey = ((y % 7) + 7) % 7, corner = (ex === 1 || ex === 8) && (ey === 1 || ey === 6);
-        const ST = winter ? ['#6a6486', '#9a9ab4', '#c4c8d8', '#e8ecf4'] : ['#5c3a46', '#a08468', '#c2a884', '#e4cea2'];
-        c = hex(ex === 0 || ey === 0 || corner ? ST[0] : ey === 1 || ex === 1 ? ST[3] : ey === 6 || ex === 8 ? ST[1] : h % 4 === 0 ? ST[1] : ST[2]);
-        if (!road(x, y - 2) || !road(x - 2, y)) c = hex(ST[0]);
+        // đất nện: mảng phẳng, loang nhẹ theo vệt chân, mép trên tối vì thấp hơn cỏ
+        const n = noise(x & ~1, y & ~1, 14), [edge, low, mid, high] = PATH;
+        c = n > .68 ? mix(mid, high, .4) : n < .3 ? mix(mid, low, .6) : mid;
+        if (!road(x, y - 2) || !road(x - 2, y)) c = mix(edge, low, .5);
+        else if (!road(x, y - 4)) c = low;
       } else {
         const n = noise(x & ~1, y & ~1, 46);
         c = n > .64 ? mix(BASE, HI, .45) : n < .3 ? mix(BASE, DARK, .35) : BASE;

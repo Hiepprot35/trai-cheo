@@ -2,9 +2,9 @@
 import { hit } from '../../core/data.js';
 import { say } from '../../ui/ui.js';
 import { MapData } from '../../maps/cache.js';
-import { OB } from '../../maps/bounds.js';
+import { OB } from '../../maps/farm/bounds.js';
 import { CHAR_SCALE, Actor } from '../../engine/Actor.js';
-import { moveDog } from '../../systems/pathFollow.js';
+import { moveDog } from '../../systems/nav/pathFollow.js';
 import { MOUNT_NAME, mountCallMethods } from '../base/mountCall.js';
 
 export { MOUNT_NAME };

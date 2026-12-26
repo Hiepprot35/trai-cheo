@@ -1,15 +1,7 @@
 // Bụi rậm chui qua được (xem systems/bushes.js) và thú rừng của sân trại.
 import { G, hit } from '../../core/data.js';
-import { isWalkTile } from '../../maps/outdoor.js';
-import { makeBush, stepBush, dropBush } from '../../systems/bushes.js';
+import { isWalkTile } from '../../maps/farm/outdoor.js';
 
-// cánh hoa bung ra khi lội qua khóm, theo thứ tự cx_flower_0..3
-const PETALS = [
-  ['#6e1420', '#b82834', '#e8483c', '#ff8c6a', '#ffd0b0'],
-  ['#8a2c5c', '#d0528c', '#f47cae', '#ffc0d8', '#ffeaf2'],
-  ['#8a5a10', '#d89a18', '#f8c828', '#ffee80', '#fffad0'],
-  ['#33347a', '#5058b4', '#7884e0', '#b4bcf8', '#e4e8ff'],
-];
 // scare: người lại gần chừng này thì bỏ chạy; range: đi quanh nhà xa nhất; step: tốc độ đổi khung
 const KINDS = {
   deer: { speed: 22, flee: 72, scare: 52, range: 70, shadow: [22, 7], step: 6, walk: [0, 1, 2, 3] },
@@ -26,14 +18,12 @@ const HOMES = [
 ];
 
 export class Wildlife {
-  constructor(scene) {
+  // map khác đưa homes và walkable(x, y) của nó; mặc định là sân trại
+  constructor(scene, { homes = HOMES, walkable = (x, y) => isWalkTile(x / 16 | 0, y / 16 | 0) } = {}) {
     this.scene = scene;
-    this.bushes = this.scene.clearableProps
-      .filter(cp => /^cx_(bush|flower)_/.test(cp.sprite.texture.key))
-      .map(cp => makeBush(cp.sprite, cp.x, cp.y, { cp, hw: cp.sprite.width * .42,
-        petals: cp.kind === 'flower' ? PETALS[+cp.sprite.texture.key.slice(-1)] : null }));
+    this.walkable = walkable;
     this.critters = [];
-    for (const [kind, x, y] of HOMES) {
+    for (const [kind, x, y] of homes) {
       const at = this.freeSpot(x, y);
       if (!at || !this.scene.textures.exists(`wild_${kind}_f0`)) continue;
       const k = KINDS[kind];
@@ -46,11 +36,11 @@ export class Wildlife {
     }
   }
   wildFree(x, y) {
-    return isWalkTile(x / 16 | 0, y / 16 | 0) && !hit(this.scene.getWorldSolids(), x, y, 6, 4);
+    return this.walkable(x, y) && !hit(this.scene.getWorldSolids?.() ?? this.scene.map.solids, x, y, 6, 4);
   }
   // chỗ dừng chân: đi được và không bị tán cây đứng phía trước che khuất
   wildOpen(x, y) {
-    return this.wildFree(x, y) && !this.scene.occluders.some(o => o.im.active && o.sy > y && o.sy - o.h < y - 8 && Math.abs(o.cx - x) < o.hw + 8);
+    return this.wildFree(x, y) && !this.scene.layer.covers(x, y);
   }
   // đường thẳng từ (x0, y0) tới (x1, y1) có đi được suốt không
   wildClear(x0, y0, x1, y1) {
@@ -71,7 +61,7 @@ export class Wildlife {
     let target = null;
     if (a.kind === 'rabbit' || a.kind === 'squirrel') {
       let best = 150;
-      for (const b of this.bushes) {
+      for (const b of this.scene.layer.bushes()) {
         const d = Math.hypot(b.x - a.x, b.y - a.y);
         if (d < best && d > 20 && Math.cos(Math.atan2(b.y - a.y, b.x - a.x) - away) > .3 && this.wildClear(a.x, a.y, b.x, b.y - 2)) { best = d; target = { x: b.x, y: b.y - 2 }; }
       }
@@ -126,18 +116,7 @@ export class Wildlife {
     a.im.setPosition(x, y - Math.round(lift)).setFlipX(a.dir < 0).setDepth(y);
     a.sh.setPosition(x, y - 1).setDepth(y - .5);
   }
-  updateBushes(dt) {
-    const walkers = [this.scene.me, ...this.critters, ...this.scene.dogs];
-    // dọn đồ thì clearableProps thành mảng mới: chỉ lúc đó mới dựng lại tập tra cứu
-    if (this._liveProps !== this.scene.clearableProps) { this._liveProps = this.scene.clearableProps; this._liveSet = new Set(this.scene.clearableProps); }
-    for (let i = this.bushes.length - 1; i >= 0; i--) {
-      const b = this.bushes[i];
-      if (!b.im.active || !this._liveSet.has(b.cp)) { dropBush(b); this.bushes.splice(i, 1); continue; }
-      stepBush(this.scene, b, walkers, dt);
-    }
-  }
   update(dt) {
     for (const a of this.critters) this.updateCritter(a, dt);
-    this.updateBushes(dt);
   }
 }

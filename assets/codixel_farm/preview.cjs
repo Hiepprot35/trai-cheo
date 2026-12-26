@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 
 module.exports = (P, stills, props) => {
   const W = 480, PANEL = 300, H = PANEL * 2 + 4, out = new P.Buf(W, H);
-  const bits = Buffer.from(fs.readFileSync(path.join(__dirname, '../../src/maps/terrain.js'), 'utf8').match(/GRASS_TILE_B64 = '([^']+)'/)[1], 'base64');
+  const bits = Buffer.from(fs.readFileSync(path.join(__dirname, '../../src/maps/farm/terrain.js'), 'utf8').match(/GRASS_TILE_B64 = '([^']+)'/)[1], 'base64');
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = (y % 40) * 64 + (x % 64);
     if (y >= PANEL && y < PANEL + 4) { out.px[y * W + x] = 0xff141a2a; continue; }

@@ -1,0 +1,1125 @@
+{
+ "size": [
+  1152,
+  720
+ ],
+ "layers": [
+  {
+   "key": "grk_ground"
+  },
+  {
+   "key": "grk_shadows"
+  }
+ ],
+ "images": {
+  "grk_ground": {
+   "file": "grk_ground.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "grk_shadows": {
+   "file": "grk_shadows.webp",
+   "w": 1152,
+   "h": 720
+  },
+  "prop_olive_tree_1": {
+   "file": "prop_olive_tree_1.webp",
+   "w": 98,
+   "h": 94
+  },
+  "prop_cypress_1": {
+   "file": "prop_cypress_1.webp",
+   "w": 38,
+   "h": 118
+  },
+  "prop_cypress_0": {
+   "file": "prop_cypress_0.webp",
+   "w": 38,
+   "h": 118
+  },
+  "prop_marble_column": {
+   "file": "prop_marble_column.webp",
+   "w": 32,
+   "h": 88
+  },
+  "prop_marble_column_broken": {
+   "file": "prop_marble_column_broken.webp",
+   "w": 32,
+   "h": 88
+  },
+  "prop_olive_tree_0": {
+   "file": "prop_olive_tree_0.webp",
+   "w": 98,
+   "h": 94
+  },
+  "prop_marble_drum": {
+   "file": "prop_marble_drum.webp",
+   "w": 42,
+   "h": 23
+  },
+  "prop_olive_tree_2": {
+   "file": "prop_olive_tree_2.webp",
+   "w": 98,
+   "h": 94
+  },
+  "grk_theatre": {
+   "file": "grk_theatre.webp",
+   "w": 346,
+   "h": 199
+  },
+  "grk_temple": {
+   "file": "grk_temple.webp",
+   "w": 338,
+   "h": 286
+  },
+  "grk_house_blue": {
+   "file": "grk_house_blue.webp",
+   "w": 134,
+   "h": 148
+  },
+  "prop_amphora_0": {
+   "file": "prop_amphora_0.webp",
+   "w": 22,
+   "h": 33
+  },
+  "prop_amphora_1": {
+   "file": "prop_amphora_1.webp",
+   "w": 22,
+   "h": 33
+  },
+  "prop_amphora_2": {
+   "file": "prop_amphora_2.webp",
+   "w": 22,
+   "h": 33
+  },
+  "grk_house_green": {
+   "file": "grk_house_green.webp",
+   "w": 134,
+   "h": 148
+  },
+  "prop_marble_statue": {
+   "file": "prop_marble_statue.webp",
+   "w": 50,
+   "h": 96
+  },
+  "prop_marble_fountain": {
+   "file": "prop_marble_fountain.webp",
+   "w": 118,
+   "h": 102
+  },
+  "prop_market_stall": {
+   "file": "prop_market_stall.webp",
+   "w": 94,
+   "h": 76
+  },
+  "prop_sail_ship": {
+   "file": "prop_sail_ship.webp",
+   "w": 152,
+   "h": 115
+  },
+  "prop_sail_ship_1": {
+   "file": "prop_sail_ship_1.webp",
+   "w": 152,
+   "h": 115
+  }
+ },
+ "objects": [
+  {
+   "key": "ff_pier",
+   "x": 576,
+   "y": 719,
+   "depth": 2,
+   "solid": []
+  },
+  {
+   "key": "ff_pier",
+   "x": 576,
+   "y": 798,
+   "depth": 2,
+   "solid": []
+  },
+  {
+   "key": "prop_olive_tree_1",
+   "x": 1124,
+   "y": 248,
+   "depth": 248,
+   "solid": [
+    [
+     1117,
+     239,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_2",
+   "x": 866,
+   "y": 252,
+   "depth": 252,
+   "solid": [
+    [
+     856,
+     244,
+     20,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 408,
+   "y": 256,
+   "depth": 260,
+   "solid": [
+    [
+     401,
+     251,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 746,
+   "y": 258,
+   "depth": 262,
+   "solid": [
+    [
+     739,
+     253,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_1",
+   "x": 924,
+   "y": 280,
+   "depth": 280,
+   "solid": [
+    [
+     917,
+     271,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 248,
+   "y": 288,
+   "depth": 292,
+   "solid": [
+    [
+     241,
+     283,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column",
+   "x": 66,
+   "y": 300,
+   "depth": 300,
+   "solid": [
+    [
+     54,
+     290,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 318,
+   "y": 296,
+   "depth": 300,
+   "solid": [
+    [
+     311,
+     291,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 828,
+   "y": 296,
+   "depth": 300,
+   "solid": [
+    [
+     821,
+     291,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 1000,
+   "y": 296,
+   "depth": 300,
+   "solid": [
+    [
+     993,
+     291,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column_broken",
+   "x": 100,
+   "y": 310,
+   "depth": 310,
+   "solid": [
+    [
+     88,
+     300,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_0",
+   "x": 190,
+   "y": 310,
+   "depth": 310,
+   "solid": [
+    [
+     183,
+     301,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_drum",
+   "x": 134,
+   "y": 311,
+   "depth": 316,
+   "solid": [
+    [
+     118,
+     306,
+     32,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 1116,
+   "y": 312,
+   "depth": 316,
+   "solid": [
+    [
+     1109,
+     307,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_2",
+   "x": 1062,
+   "y": 318,
+   "depth": 318,
+   "solid": [
+    [
+     1055,
+     309,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 344,
+   "y": 322,
+   "depth": 326,
+   "solid": [
+    [
+     337,
+     317,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "grk_theatre",
+   "x": 190,
+   "y": 501,
+   "depth": 330,
+   "solid": [
+    [
+     127,
+     306,
+     126,
+     12
+    ],
+    [
+     98,
+     318,
+     184,
+     12
+    ],
+    [
+     79,
+     330,
+     222,
+     12
+    ],
+    [
+     64,
+     342,
+     252,
+     12
+    ],
+    [
+     52,
+     354,
+     276,
+     12
+    ],
+    [
+     43,
+     366,
+     294,
+     12
+    ],
+    [
+     36,
+     378,
+     308,
+     12
+    ],
+    [
+     30,
+     390,
+     320,
+     12
+    ],
+    [
+     26,
+     402,
+     328,
+     12
+    ],
+    [
+     24,
+     414,
+     127,
+     12
+    ],
+    [
+     229,
+     414,
+     127,
+     12
+    ],
+    [
+     23,
+     426,
+     115,
+     12
+    ],
+    [
+     242,
+     426,
+     115,
+     12
+    ],
+    [
+     23,
+     438,
+     110,
+     12
+    ],
+    [
+     247,
+     438,
+     110,
+     12
+    ],
+    [
+     24,
+     450,
+     109,
+     12
+    ],
+    [
+     247,
+     450,
+     109,
+     12
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 858,
+   "y": 326,
+   "depth": 330,
+   "solid": [
+    [
+     851,
+     321,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column",
+   "x": 366,
+   "y": 344,
+   "depth": 344,
+   "solid": [
+    [
+     354,
+     334,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column",
+   "x": 788,
+   "y": 344,
+   "depth": 344,
+   "solid": [
+    [
+     776,
+     334,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "grk_temple",
+   "x": 576,
+   "y": 356,
+   "depth": 362,
+   "solid": [
+    [
+     422,
+     286,
+     308,
+     40
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 24,
+   "y": 368,
+   "depth": 372,
+   "solid": [
+    [
+     17,
+     363,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_1",
+   "x": 286,
+   "y": 374,
+   "depth": 374,
+   "solid": [
+    [
+     275,
+     366,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_2",
+   "x": 820,
+   "y": 380,
+   "depth": 380,
+   "solid": [
+    [
+     810,
+     372,
+     20,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_1",
+   "x": 1134,
+   "y": 380,
+   "depth": 384,
+   "solid": [
+    [
+     1127,
+     375,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_cypress_0",
+   "x": 806,
+   "y": 386,
+   "depth": 390,
+   "solid": [
+    [
+     799,
+     381,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_1",
+   "x": 330,
+   "y": 398,
+   "depth": 398,
+   "solid": [
+    [
+     319,
+     390,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "grk_house_blue",
+   "x": 896,
+   "y": 402,
+   "depth": 404,
+   "solid": [
+    [
+     834,
+     378,
+     124,
+     18
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_0",
+   "x": 822,
+   "y": 407,
+   "depth": 408,
+   "solid": [
+    [
+     816,
+     402,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_1",
+   "x": 470,
+   "y": 410,
+   "depth": 410,
+   "solid": [
+    [
+     459,
+     402,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_2",
+   "x": 684,
+   "y": 410,
+   "depth": 410,
+   "solid": [
+    [
+     674,
+     402,
+     20,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_1",
+   "x": 842,
+   "y": 415,
+   "depth": 416,
+   "solid": [
+    [
+     836,
+     410,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_0",
+   "x": 322,
+   "y": 418,
+   "depth": 418,
+   "solid": [
+    [
+     315,
+     409,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_2",
+   "x": 500,
+   "y": 425,
+   "depth": 426,
+   "solid": [
+    [
+     494,
+     420,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_2",
+   "x": 652,
+   "y": 425,
+   "depth": 426,
+   "solid": [
+    [
+     646,
+     420,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_0",
+   "x": 792,
+   "y": 444,
+   "depth": 444,
+   "solid": [
+    [
+     785,
+     435,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "grk_house_green",
+   "x": 1066,
+   "y": 464,
+   "depth": 466,
+   "solid": [
+    [
+     1004,
+     440,
+     124,
+     18
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_statue",
+   "x": 446,
+   "y": 466,
+   "depth": 468,
+   "solid": [
+    [
+     431,
+     456,
+     30,
+     12
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_statue",
+   "x": 706,
+   "y": 466,
+   "depth": 468,
+   "solid": [
+    [
+     691,
+     456,
+     30,
+     12
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_0",
+   "x": 992,
+   "y": 469,
+   "depth": 470,
+   "solid": [
+    [
+     986,
+     464,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_2",
+   "x": 40,
+   "y": 470,
+   "depth": 470,
+   "solid": [
+    [
+     33,
+     461,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_fountain",
+   "x": 576,
+   "y": 530,
+   "depth": 530,
+   "solid": [
+    [
+     522,
+     492,
+     108,
+     30
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_0",
+   "x": 1114,
+   "y": 536,
+   "depth": 536,
+   "solid": [
+    [
+     1107,
+     527,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_1",
+   "x": 1022,
+   "y": 536,
+   "depth": 536,
+   "solid": [
+    [
+     1015,
+     527,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column",
+   "x": 392,
+   "y": 570,
+   "depth": 570,
+   "solid": [
+    [
+     380,
+     560,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column",
+   "x": 760,
+   "y": 570,
+   "depth": 570,
+   "solid": [
+    [
+     748,
+     560,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_market_stall",
+   "x": 976,
+   "y": 566,
+   "depth": 570,
+   "solid": [
+    [
+     934,
+     554,
+     84,
+     16
+    ]
+   ]
+  },
+  {
+   "key": "prop_market_stall",
+   "x": 868,
+   "y": 570,
+   "depth": 574,
+   "solid": [
+    [
+     826,
+     558,
+     84,
+     16
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_1",
+   "x": 1032,
+   "y": 573,
+   "depth": 574,
+   "solid": [
+    [
+     1026,
+     568,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_amphora_2",
+   "x": 818,
+   "y": 575,
+   "depth": 576,
+   "solid": [
+    [
+     812,
+     570,
+     12,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_2",
+   "x": 44,
+   "y": 576,
+   "depth": 576,
+   "solid": [
+    [
+     37,
+     567,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "cp_crates",
+   "x": 1062,
+   "y": 578,
+   "depth": 578,
+   "solid": [
+    [
+     1052,
+     568,
+     20,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_column_broken",
+   "x": 318,
+   "y": 580,
+   "depth": 580,
+   "solid": [
+    [
+     306,
+     570,
+     24,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "cp_barrel",
+   "x": 1088,
+   "y": 584,
+   "depth": 584,
+   "solid": [
+    [
+     1082,
+     576,
+     12,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "prop_marble_drum",
+   "x": 344,
+   "y": 583,
+   "depth": 588,
+   "solid": [
+    [
+     328,
+     578,
+     32,
+     10
+    ]
+   ]
+  },
+  {
+   "key": "prop_olive_tree_1",
+   "x": 130,
+   "y": 588,
+   "depth": 588,
+   "solid": [
+    [
+     123,
+     579,
+     14,
+     9
+    ]
+   ]
+  },
+  {
+   "key": "prop_flower_cart",
+   "x": 776,
+   "y": 594,
+   "depth": 594,
+   "solid": [
+    [
+     765,
+     586,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_2",
+   "x": 22,
+   "y": 596,
+   "depth": 596,
+   "solid": [
+    [
+     12,
+     588,
+     20,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "cp_rock_1",
+   "x": 1128,
+   "y": 600,
+   "depth": 600,
+   "solid": [
+    [
+     1117,
+     592,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "key": "prop_signpost",
+   "x": 96,
+   "y": 600,
+   "depth": 600,
+   "solid": [
+    [
+     92,
+     594,
+     8,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "ff_boat",
+   "x": 150,
+   "y": 712,
+   "depth": 712,
+   "solid": []
+  },
+  {
+   "key": "prop_sail_ship",
+   "x": 392,
+   "y": 713,
+   "depth": 714,
+   "solid": []
+  },
+  {
+   "key": "prop_sail_ship_1",
+   "x": 880,
+   "y": 717,
+   "depth": 718,
+   "solid": []
+  }
+ ],
+ "solids": [
+  [
+   340,
+   368,
+   170,
+   32
+  ],
+  [
+   642,
+   368,
+   170,
+   32
+  ],
+  [
+   0,
+   648,
+   545,
+   72
+  ],
+  [
+   607,
+   648,
+   545,
+   72
+  ]
+ ]
+}

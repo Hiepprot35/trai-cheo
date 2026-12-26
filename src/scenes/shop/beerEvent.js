@@ -1,10 +1,10 @@
 // Sự kiện quán bia: hai người bạn nhờ chụp ảnh, anh phục vụ mang hoá đơn, chia ba tiền.
 // ShopScene giữ một đối tượng này suốt ván; reset() mỗi lần vào quán.
 import { G } from '../../core/data.js';
-import { Economy } from '../../systems/economy.js';
-import { Quests } from '../../systems/quest.js';
-import { Story } from '../../systems/story.js';
-import { SFX } from '../../systems/sfx.js';
+import { Economy } from '../../systems/progress/economy.js';
+import { Quests } from '../../systems/progress/quest.js';
+import { Story } from '../../systems/progress/story.js';
+import { SFX } from '../../systems/audio/sfx.js';
 import { say, setUse, openMenu, openDialogue } from '../../ui/ui.js';
 import { Actor, CHAR_SCALE } from '../../engine/Actor.js';
 
@@ -50,7 +50,7 @@ export class BeerEvent {
     if (this.camG) this.camG.clear();
     SFX.play('shutter');
     const ev = (this.scene.npcs || []).filter(n => n.beerEvent);
-    for (const n of ev) { n.hop = 0.4; this.scene.burst(n.x, n.y - 10, 4); }
+    for (const n of ev) { n.hop = 0.4; this.scene.fx.love(n.x, n.y - 10, 4); }
     setUse(null);
   }
   afterPhoto() {
@@ -116,7 +116,7 @@ export class BeerEvent {
         bq.state = 'talk';
         bq.hop = 0.35;
         SFX.play('coin');
-        this.scene.burst(bq.x, bq.y - 8, 2);
+        this.scene.fx.love(bq.x, bq.y - 8, 2);
         const w = { speaker: 'Nhân viên quán bia', sprite: 'beer_waiter_i0' };
         const bt = { speaker: 'Người dân làng gốm Bát Tràng', sprite: 'lang_potter' };
         const tr = { speaker: 'Troll', sprite: 'lang_troll' };
@@ -233,7 +233,7 @@ export class BeerEvent {
         });
         return true;
       }
-      this.scene.burst(n.x, n.y - 6, 3);
+      this.scene.fx.love(n.x, n.y - 6, 3);
       openDialogue(n.script, () => {
         this.startPhoto();
       });

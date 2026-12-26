@@ -4,7 +4,7 @@ const { P, dress, tile, base, lip } = require('./soil.cjs');
 const root = path.join(__dirname, '..', '..'), tmp = process.argv[2];
 const sheet = P.load(path.join(tmp, 'Plants.png'));
 const soil = P.load(path.join(tmp, 'plowed_soil.png'));
-const src = fs.readFileSync(path.join(root, 'src/systems/garden.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src/systems/farm/garden/seeds.js'), 'utf8');
 const RECTS = Object.fromEntries([...src.matchAll(/kind: '(\w+)'.*?plantRects: (\[\[.*?\]\])/gs)].map(m => [m[1], JSON.parse(m[2])]));
 const over = (dst, s, x, y) => { for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { const c = s.px[j * s.w + i], a = c >>> 24; if (a > 250) dst.pset(x + i, y + j, c); else if (a) dst.pset(x + i, y + j, P.col(P.mix(P.unpack(dst.get(x + i, y + j)), P.unpack(c), a / 255))); } };
 

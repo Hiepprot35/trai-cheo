@@ -1,12 +1,12 @@
 // Bản vẽ của từng map (canvas nền, vật cản, lưới tìm đường): chỉ dựng khi map được dùng tới, dựng một lần rồi giữ.
 import { W, H, IW, IH } from '../core/data.js';
-import { buildNavGrid } from '../systems/path.js';
-import { OB, CB } from './bounds.js';
-import { buildOutdoor } from './outdoor.js';
-import { buildRoom, buildRoomFloor2 } from './house.js';
-import { CW, CH, buildCafe } from './cafe.js';
-import { buildOffice } from './office.js';
-import { buildYep } from './yep.js';
+import { buildNavGrid } from '../systems/nav/path.js';
+import { OB, CB } from './farm/bounds.js';
+import { buildOutdoor } from './farm/outdoor.js';
+import { buildRoom, buildRoomFloor2 } from './interiors/house.js';
+import { CW, CH, buildCafe } from './interiors/cafe.js';
+import { buildOffice } from './interiors/office.js';
+import { buildYep } from './interiors/yep.js';
 
 const HOUSE_NAV = { x0: 14, x1: IW - 14, y0: 76, y1: IH - 12 };
 const built = {};
